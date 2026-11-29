@@ -412,6 +412,25 @@ a:focus-visible,.btn:focus-visible,.plan-cta:focus-visible,.cta-big:focus-visibl
 .gfoot a svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.4rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.gf-groups .gfoot{gap:.6rem 1.1rem}}
 </style>
+<style>/* youtube band */
+#videos[hidden]{display:none}
+.yt-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:1.8rem 0 0;padding:0}
+.yt-card{height:100%;display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.yt-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--line);border-bottom:1.5px solid var(--ink)}
+.yt-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.yt-play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(20,20,18,.78);display:flex;align-items:center;justify-content:center}
+.yt-play::before{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #FFD100}
+.yt-body{display:flex;flex-direction:column;gap:.4rem;padding:1rem 1.1rem 1.1rem;flex:1}
+.yt-date{margin:0;font-size:var(--fs-label);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.yt-title{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.4rem;letter-spacing:.05em;line-height:1.15}
+.yt-go{margin:auto 0 0;padding-top:.6rem;font-family:var(--f-display);font-size:1.1rem;letter-spacing:.12em}
+.yt-card:hover,.yt-card:focus-visible{background:var(--ink);color:var(--white);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.yt-card:hover .yt-date,.yt-card:focus-visible .yt-date{color:rgba(255,255,255,.75)}
+.yt-card:hover .yt-go,.yt-card:focus-visible .yt-go{color:var(--yellow)}
+.yt-more{margin-top:1.8rem}
+@media(max-width:960px){.yt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.yt-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="hex-bg" aria-hidden="true">    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -547,6 +566,7 @@ a:focus-visible,.btn:focus-visible,.plan-cta:focus-visible,.cta-big:focus-visibl
   <div class="faq"><div class="faq-item"><h3>What is Uncrypto The Crypto™?</h3><p>Uncrypto The Crypto™ by Borghi Consulting™ is a crypto education and portfolio-structuring practice based in Perth, Western Australia, run by co-founders Alessandro and Giulia. We help individuals, families and founders understand what they hold and organise it with a clear framework, the Hive Block Strategy™.</p></div><div class="faq-item"><h3>Are you financial advisers?</h3><p>No. Everything we provide is educational information only. We do not manage money, hold your crypto, trade for you or give personal financial, investment, tax or legal advice. You make your own decisions, and you should speak to a licensed professional about your circumstances.</p></div><div class="faq-item"><h3>Who is it for?</h3><p>People who hold crypto, or want to start, and want structure instead of noise: individuals, families and founders, including people starting from scratch. The free Quick Check shows your next step.</p></div><div class="faq-item"><h3>Can you analyse my crypto portfolio or the market?</h3><p>Yes, as education. The Framework programme includes periodic wallet analysis, and Pathway adds full HQEA™ deployment on your own portfolio. The Hive5 Dispatch newsletter gives regular market context. This analysis maps your position and the market; it is not a recommendation.</p></div><div class="faq-item"><h3>What is the Hive Block Strategy™?</h3><p>It is our framework for organising holdings into five blocks: SEED (security foundation), CORE (conviction holdings), FLOW (operational liquidity), INNOVATION (asymmetric opportunity) and YIELD (income generation). Each block is a structural container, not a fund and not a recommendation.</p></div><div class="faq-item"><h3>What do the four programmes include?</h3><p>Access has one small-group session a month, in groups of 4 to 8. Insight adds one one-to-one session a month. Framework has two one-to-one sessions and periodic wallet analysis. Pathway has three one-to-one sessions and full HQEA™ deployment on your own portfolio. Every programme begins with the Hive Risk Profile™.</p></div><div class="faq-item"><h3>Is there a minimum commitment?</h3><p>Subscriptions run month to month and you can change programme at any time. We suggest staying with any programme for at least 12 weeks.</p></div><div class="faq-item"><h3>How do I get started?</h3><p>Take the 2-minute Quick Check, or book a free 30-minute call. Both are free and open to everyone.</p></div></div>
 </div></section>
 
+<section class="section" id="videos" aria-labelledby="videos-t" hidden><div class="container"><span class="eyebrow">Watch</span><h2 id="videos-t">LATEST VIDEOS</h2><div class="rule"></div><p class="lead">New videos from our YouTube channel.</p><ul class="yt-grid" id="yt-list"><!--YT-CARDS--></ul><div class="yt-more"><a class="btn ghost" href="https://www.youtube.com/@BorghiConsulting" target="_blank" rel="noopener">VISIT THE CHANNEL</a></div></div></section>
 <section class="section alt" id="connect"><div class="container">
   <span class="eyebrow">Stay connected</span><h2>JOIN THE HIVE</h2><div class="rule"></div>
   <p class="lead">Follow the weekly Hive5 Dispatch and our official channels. All free.</p>
@@ -571,5 +591,58 @@ a:focus-visible,.btn:focus-visible,.plan-cta:focus-visible,.cta-big:focus-visibl
   <p>All information provided by <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives is for informational and educational purposes only and should not be interpreted as investment, financial, tax, or legal advice. You are solely responsible for your decisions. Cryptocurrency and digital assets are volatile and involve risk, including total loss. <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives assume no liability for any reliance placed on the information provided.</p></div>
 </div></footer></div>
 <a class="to-top" href="#top" aria-label="Back to the top">&uarr; Top</a>
+<script>
+(function(){
+  /* Latest YouTube videos. youtube-feed.json is refreshed hourly by a GitHub Action from the channel's public feed.
+     The band stays hidden until there is at least one valid video; nothing breaks if the file cannot be loaded. */
+  var FEED_URL = 'youtube-feed.json';
+  var MAX_VIDEOS = 3, TIMEOUT_MS = 8000;
+  var box = document.getElementById('videos'), list = document.getElementById('yt-list');
+  if (!box || !list || !window.fetch) return;
+
+  function okVideo(v){
+    return v && typeof v.id === 'string' && /^[A-Za-z0-9_-]{11}$/.test(v.id) && typeof v.title === 'string' && v.title &&
+      typeof v.url === 'string' && v.url.indexOf('https://www.youtube.com/watch?v=') === 0 &&
+      typeof v.thumb === 'string' && v.thumb.indexOf('https://i.ytimg.com/') === 0;
+  }
+  function fmtDate(sec){
+    if (typeof sec !== 'number' || !isFinite(sec)) return '';
+    try { return new Date(sec * 1000).toLocaleDateString('en-AU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}); }
+    catch (e) { return ''; }
+  }
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function build(v){
+    if (!okVideo(v)) return null;
+    var li = document.createElement('li'), a = el('a', 'yt-card');
+    a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+    var th = el('div', 'yt-thumb'), img = document.createElement('img');
+    img.src = v.thumb; img.alt = ''; img.width = 320; img.height = 180; img.setAttribute('loading', 'lazy');
+    img.addEventListener('error', function(){ if (img.parentNode) img.parentNode.removeChild(img); });
+    th.appendChild(img); th.appendChild(el('span', 'yt-play')); a.appendChild(th);
+    var body = el('div', 'yt-body'), d = fmtDate(v.date);
+    if (d) body.appendChild(el('p', 'yt-date', d));
+    body.appendChild(el('h3', 'yt-title', v.title));
+    var go = el('p', 'yt-go', 'WATCH'); go.appendChild(document.createTextNode(' \u2192')); go.setAttribute('aria-hidden', 'true');
+    body.appendChild(go); a.appendChild(body); li.appendChild(a);
+    return li;
+  }
+
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, TIMEOUT_MS);
+  var opts = {cache: 'no-cache'}; if (ctrl) opts.signal = ctrl.signal;
+  fetch(FEED_URL, opts)
+    .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+    .then(function(data){
+      if (!data || !Array.isArray(data.videos) || !data.videos.length) return;
+      var items = data.videos.slice(0, MAX_VIDEOS).map(build);
+      for (var k = 0; k < items.length; k++) if (!items[k]) return;   /* all-or-nothing */
+      list.textContent = '';
+      items.forEach(function(li){ list.appendChild(li); });
+      box.hidden = false;
+    })
+    .catch(function(){ /* silent: the band stays as it is */ })
+    .then(function(){ clearTimeout(timer); });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,110 @@
+name: Update YouTube feed
+
+# Copies the latest videos of the YouTube channel (title, date, video link, thumbnail link) into youtube-feed.json.
+# Nothing secret is used: the channel feed is public.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+
+      - name: Build youtube-feed.json from the channel feed
+        working-directory: site
+        run: |
+          node --input-type=module - <<'NODE_SCRIPT'
+            // Builds youtube-feed.json from the channel's public YouTube feed.
+            // Runs inside GitHub Actions. Keeps only public card fields (title, date, video link, thumbnail link).
+            // If YouTube cannot be read, the existing file is kept and a warning is logged (the run does not fail).
+            import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+            const CHANNEL_ID = 'UCRvDT5UdAcus8eOLQ6-5hqQ';
+            const FEED_URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNEL_ID;
+            const MAX_VIDEOS = 6;
+            const OUT_FILE = process.env.OUT_FILE || 'youtube-feed.json';
+            const FEED_FILE = process.env.FEED_FILE || '';   // local test input
+
+            function decode(s) {
+              return s
+                .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+                .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+                .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&');
+            }
+            function clean(s, max) {
+              s = decode(String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+              return s.length > max ? s.slice(0, max - 1).trim() + '\u2026' : s;
+            }
+            function tag(block, name) {
+              const m = block.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>'));
+              return m ? m[1] : '';
+            }
+
+            function parseFeed(xml) {
+              if (!/<feed[\s>]/.test(xml)) throw new Error('Not an Atom feed');
+              const videos = [];
+              for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+                const b = m[1];
+                const id = (tag(b, 'yt:videoId').trim().match(/^[A-Za-z0-9_-]{11}$/) || [''])[0];
+                const title = clean(tag(b, 'title'), 160);
+                const time = Date.parse(tag(b, 'published').trim());
+                if (!id || !title || Number.isNaN(time)) continue;
+                videos.push({
+                  id, title, date: Math.floor(time / 1000),
+                  url: 'https://www.youtube.com/watch?v=' + id,
+                  thumb: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'
+                });
+              }
+              videos.sort((a, b) => b.date - a.date);
+              return videos.slice(0, MAX_VIDEOS);
+            }
+
+            async function load() {
+              if (FEED_FILE) return readFileSync(FEED_FILE, 'utf8');
+              const res = await fetch(FEED_URL, { headers: { 'User-Agent': 'hive5-youtube-feed' }, signal: AbortSignal.timeout(20000) });
+              if (!res.ok) throw new Error('YouTube feed request failed: HTTP ' + res.status);
+              return await res.text();
+            }
+
+            async function main() {
+              const videos = parseFeed(await load());
+              if (!videos.length) throw new Error('Feed read but no valid videos found');
+              let previous = null;
+              if (existsSync(OUT_FILE)) { try { previous = JSON.parse(readFileSync(OUT_FILE, 'utf8')).videos; } catch { /* rewrite */ } }
+              if (previous && JSON.stringify(previous) === JSON.stringify(videos)) { console.log('No change (' + videos.length + ' videos)'); return; }
+              writeFileSync(OUT_FILE, JSON.stringify({ updated: new Date().toISOString(), videos }, null, 2) + '\n');
+              console.log('Wrote ' + videos.length + ' videos to ' + OUT_FILE);
+            }
+
+            main().catch(e => { console.log('::warning::YouTube feed not updated: ' + e.message); });
+          NODE_SCRIPT
+
+      - name: Commit if it changed
+        working-directory: site
+        run: |
+          if [ -n "$(git status --porcelain youtube-feed.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add youtube-feed.json
+            git commit -m "Update YouTube feed"
+            git pull --rebase -q origin main
+            git push origin HEAD
+          else
+            echo "youtube-feed.json unchanged"
+          fi
