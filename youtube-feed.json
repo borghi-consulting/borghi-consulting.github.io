@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-29T05:05:37.283Z",
+  "updated": "2026-11-30T16:02:00.635Z",
   "videos": [
+    {
+      "id": "-DbwKMuRMRs",
+      "title": "Where is everything?",
+      "date": 1796014120,
+      "url": "https://www.youtube.com/watch?v=-DbwKMuRMRs",
+      "thumb": "https://i.ytimg.com/vi/-DbwKMuRMRs/mqdefault.jpg"
+    },
+    {
+      "id": "mzSAdzneZo0",
+      "title": "Five Rate Rises",
+      "date": 1796011647,
+      "url": "https://www.youtube.com/watch?v=mzSAdzneZo0",
+      "thumb": "https://i.ytimg.com/vi/mzSAdzneZo0/mqdefault.jpg"
+    },
     {
       "id": "Ju8dzZRjwhQ",
       "title": "AI and Crypto: Same Discipline, Two Worlds",
@@ -28,20 +42,6 @@
       "date": 1795602361,
       "url": "https://www.youtube.com/watch?v=ICS0YhNRDgw",
       "thumb": "https://i.ytimg.com/vi/ICS0YhNRDgw/mqdefault.jpg"
-    },
-    {
-      "id": "I7JqRIUX7eQ",
-      "title": "Bitcoin Below $60K: Is Your Structure Ready?",
-      "date": 1795597357,
-      "url": "https://www.youtube.com/watch?v=I7JqRIUX7eQ",
-      "thumb": "https://i.ytimg.com/vi/I7JqRIUX7eQ/mqdefault.jpg"
-    },
-    {
-      "id": "PtUkJ_AOrH8",
-      "title": "The Stone at the Bottom of the Sea",
-      "date": 1795591891,
-      "url": "https://www.youtube.com/watch?v=PtUkJ_AOrH8",
-      "thumb": "https://i.ytimg.com/vi/PtUkJ_AOrH8/mqdefault.jpg"
     }
   ]
 }
