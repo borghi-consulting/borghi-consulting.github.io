@@ -1,6 +1,13 @@
 {
-  "updated": "2026-11-26T04:48:25.537Z",
+  "updated": "2026-11-30T11:44:35.911Z",
   "posts": [
+    {
+      "title": "Bitcoin's losing streak is testing everyone's patience. Here's how to make waiting a plan, not a freeze.",
+      "description": "",
+      "date": 1796009157,
+      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/7e69fda7-73d8-4243-a05c-0918adb76287/BC__Facebook_Cover_.png",
+      "url": "https://thehive5dispatch.beehiiv.com/p/bitcoin-s-losing-streak-is-testing-everyone-s-patience-here-s-how-to-make-waiting-a-plan-not-a-freez"
+    },
     {
       "title": "Can You Get It Back, and How Fast?",
       "description": "Switching on \"earn\" takes one tap. Getting your money back can take days. Four questions to ask first.",
@@ -77,13 +84,6 @@
       "date": 1792378771,
       "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/7e69fda7-73d8-4243-a05c-0918adb76287/BC__Facebook_Cover_.png",
       "url": "https://thehive5dispatch.beehiiv.com/p/market-consolidation-ledger-scares-and-your-next-move"
-    },
-    {
-      "title": "You Trusted the Wallet. But Who Touched It?",
-      "description": "The Ledger Security Scare: Inside the $102 Million Hardware Wallet Attack",
-      "date": 1792146239,
-      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/f3113934-89df-4ff6-82ed-64ffd1686186/Podvive_Cover.png",
-      "url": "https://thehive5dispatch.beehiiv.com/p/you-trusted-the-wallet-but-who-touched-it"
     }
   ]
 }
