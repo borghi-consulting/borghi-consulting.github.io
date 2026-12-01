@@ -1,6 +1,13 @@
 {
-  "updated": "2026-11-30T16:02:00.635Z",
+  "updated": "2026-12-01T07:12:41.266Z",
   "videos": [
+    {
+      "id": "Yp-wmrKSbDo",
+      "title": "New crypto rules",
+      "date": 1796100567,
+      "url": "https://www.youtube.com/watch?v=Yp-wmrKSbDo",
+      "thumb": "https://i.ytimg.com/vi/Yp-wmrKSbDo/mqdefault.jpg"
+    },
     {
       "id": "-DbwKMuRMRs",
       "title": "Where is everything?",
@@ -35,13 +42,6 @@
       "date": 1795767656,
       "url": "https://www.youtube.com/watch?v=QOAVG2JmhMs",
       "thumb": "https://i.ytimg.com/vi/QOAVG2JmhMs/mqdefault.jpg"
-    },
-    {
-      "id": "ICS0YhNRDgw",
-      "title": "What 'Market Cap' Actually Measures",
-      "date": 1795602361,
-      "url": "https://www.youtube.com/watch?v=ICS0YhNRDgw",
-      "thumb": "https://i.ytimg.com/vi/ICS0YhNRDgw/mqdefault.jpg"
     }
   ]
 }
