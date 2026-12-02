@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-01T07:12:41.266Z",
+  "updated": "2026-12-02T04:55:09.429Z",
   "videos": [
+    {
+      "id": "1tufoNdueWw",
+      "title": "Bitcoin just had its worst month since 2022.",
+      "date": 1796136229,
+      "url": "https://www.youtube.com/watch?v=1tufoNdueWw",
+      "thumb": "https://i.ytimg.com/vi/1tufoNdueWw/mqdefault.jpg"
+    },
+    {
+      "id": "iiN9UlgnqX8",
+      "title": "Legally Theirs, Practically Gone",
+      "date": 1796132326,
+      "url": "https://www.youtube.com/watch?v=iiN9UlgnqX8",
+      "thumb": "https://i.ytimg.com/vi/iiN9UlgnqX8/mqdefault.jpg"
+    },
     {
       "id": "Yp-wmrKSbDo",
       "title": "New crypto rules",
@@ -28,20 +42,6 @@
       "date": 1795848988,
       "url": "https://www.youtube.com/watch?v=Ju8dzZRjwhQ",
       "thumb": "https://i.ytimg.com/vi/Ju8dzZRjwhQ/mqdefault.jpg"
-    },
-    {
-      "id": "G8kZVeYVjIY",
-      "title": "The Bill With a Date",
-      "date": 1795778785,
-      "url": "https://www.youtube.com/watch?v=G8kZVeYVjIY",
-      "thumb": "https://i.ytimg.com/vi/G8kZVeYVjIY/mqdefault.jpg"
-    },
-    {
-      "id": "QOAVG2JmhMs",
-      "title": "One phone, one email",
-      "date": 1795767656,
-      "url": "https://www.youtube.com/watch?v=QOAVG2JmhMs",
-      "thumb": "https://i.ytimg.com/vi/QOAVG2JmhMs/mqdefault.jpg"
     }
   ]
 }
