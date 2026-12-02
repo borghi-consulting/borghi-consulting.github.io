@@ -427,6 +427,35 @@ a:focus-visible,.btn:focus-visible,.cta-big:focus-visible{outline:3px solid var(
 .gfoot a svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.4rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.gf-groups .gfoot{gap:.6rem 1.1rem}}
 </style>
+<style>/* booking-pair v1: one free-chat button per co-founder, with bee avatars */
+.bk-pair{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;vertical-align:middle}
+a.bk,.art a.bk{display:flex;align-items:center;gap:.7rem;min-height:58px;padding:.4rem 1rem .4rem .55rem;border:2px solid #111;background:transparent;color:#111;text-decoration:none;text-align:left;font-family:'DM Sans',system-ui,sans-serif;line-height:1.15;transition:background .2s,color .2s,border-color .2s}
+a.bk:hover,a.bk:focus-visible,.art a.bk:hover{background:#111;color:#fff}
+a.bk:focus-visible{outline:3px solid #00A3E0;outline-offset:3px}
+a.bk img.bk-bee{display:block;flex-shrink:0;width:31px;height:44px;object-fit:contain;transform-origin:50% 85%;animation:bkfly 5.5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.bk-g .bk-bee{animation-delay:-2.75s}
+.bk-t{display:flex;flex-direction:column;gap:2px}
+.bk-k{font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.bk-m{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.06em}
+.bk-go{margin-left:auto;padding-left:.5rem;font-weight:700}
+a.bk.on-dark{background:#FFD100;border-color:#FFD100;color:#000}
+a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD100;border-color:#FFD100}
+.bk-pair.stack,.bk-pair.compact{display:grid;grid-template-columns:minmax(0,1fr)}
+.bk-pair.compact{gap:8px;margin-top:1.4rem}
+.bk-pair.compact a.bk{min-height:48px;padding:.3rem .65rem .3rem .4rem;gap:.5rem}
+.bk-pair.compact a.bk img.bk-bee{width:24px;height:34px}
+.bk-pair.compact .bk-m{font-size:.98rem;letter-spacing:.04em}
+.bk-pair.compact .bk-k{font-size:.56rem;letter-spacing:.1em}
+.card>.bk-pair:last-child{margin-top:auto}
+.bio-head{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .9rem}
+.bio-bees{display:inline-flex;align-items:flex-end;gap:.3rem}
+.bio-head img.bio-bee{display:block;width:auto;height:64px;transform-origin:50% 85%;animation:bkfly 6s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+.bio-bees .bio-bee+.bio-bee{animation-delay:-3s}
+@keyframes bkfly{0%,100%{transform:perspective(240px) translateY(0) rotate(-4deg) rotateY(-14deg)}50%{transform:perspective(240px) translateY(-4px) rotate(3deg) rotateY(14deg)}}
+@media(prefers-reduced-motion:reduce){.bk-bee,.bio-bee{animation:none}}
+@media(max-width:700px){.bk-pair{display:grid;grid-template-columns:minmax(0,1fr);width:100%}}
+@media(max-width:560px){.bio-head img.bio-bee{height:52px}.bk-pair.compact a.bk img.bk-bee{width:22px;height:32px}}
+</style>
 </head>
 <body>
 <div class="gnav" role="banner"><div class="gnav-in"><a class="gnav-logo" href="index.html" aria-label="Home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a><input type="checkbox" id="gnav-toggle" class="gnav-check" aria-label="Open the menu"><label for="gnav-toggle" class="gnav-burger">&#9776; Menu</label><div class="gnav-links" role="navigation" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="insights.html" aria-current="page">Insights</a></li><li><a href="tools.html">Free tools</a></li><li><a href="about.html">About</a></li><li><a class="gnav-cta" href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">Quick Check</a></li></ul></div></div></div>
@@ -443,7 +472,7 @@ a:focus-visible,.btn:focus-visible,.cta-big:focus-visible{outline:3px solid var(
 <section class="section" id="ask"><div class="container" style="text-align:center">
   <span class="eyebrow">Your question</span><h2>NOT FINDING YOUR QUESTION?</h2><div class="rule" style="margin-left:auto;margin-right:auto"></div>
   <p class="lead" style="margin-left:auto;margin-right:auto">Start with the free 2-minute Quick Check, or book a free 30-minute call and ask us directly.</p>
-  <div class="cta-row" style="justify-content:center"><a class="btn" href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">TAKE THE 2-MINUTE QUICK CHECK</a><a class="btn ghost" href="https://calendar.app.google/3esCHEhRyxo4A9hN7" target="_blank" rel="noopener">BOOK A FREE 30-MIN CALL</a></div>
+  <div class="cta-row" style="justify-content:center"><a class="btn" href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">TAKE THE 2-MINUTE QUICK CHECK</a><div class="bk-pair"><a class="bk bk-a" href="https://calendar.app.google/3esCHEhRyxo4A9hN7" target="_blank" rel="noopener"><img class="bk-bee" src="bee-alessandro.webp" width="133" height="192" alt="" loading="lazy" decoding="async"><span class="bk-t"><span class="bk-k">Unlock what&rsquo;s next</span><span class="bk-m">Free 30-minute chat with Alessandro</span></span><span class="bk-go" aria-hidden="true">&rarr;</span></a><a class="bk bk-g" href="https://calendar.app.google/DDAH687Z8kctR2Ve6" target="_blank" rel="noopener"><img class="bk-bee" src="bee-giulia.webp" width="125" height="192" alt="" loading="lazy" decoding="async"><span class="bk-t"><span class="bk-k">Unlock what&rsquo;s next</span><span class="bk-m">Free 30-minute chat with Giulia</span></span><span class="bk-go" aria-hidden="true">&rarr;</span></a></div></div>
 </div></section>
 </main>
 <footer><div class="container">
