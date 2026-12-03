@@ -206,6 +206,8 @@
     panel.querySelector('.ah-x').addEventListener('click', close);
     panel.querySelector('.ah-form').addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (!q) return; input.value = ''; if (isPhone()) input.blur(); answer(q); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    /* phone: touching the answers puts the keyboard away, so nothing is hidden behind it */
+    log.addEventListener('touchstart', function () { if (isPhone() && d.activeElement === input) input.blur(); }, { passive: true });
     log.addEventListener('click', function (e) {
       if (e.target.closest('a') && window.matchMedia('(max-width: 700px)').matches) close();   /* on a phone, show the page */
     });
