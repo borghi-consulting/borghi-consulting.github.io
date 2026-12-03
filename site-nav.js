@@ -89,7 +89,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = 'ask-hive.js'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261203c'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {

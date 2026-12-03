@@ -119,7 +119,8 @@
     var row = el('div', 'ah-row ' + (who === 'me' ? 'ah-me' : 'ah-bot'));
     if (who !== 'me') { row.innerHTML = bee(beeTurn); beeTurn = 1 - beeTurn; }
     var b = el('div', 'ah-msg', html); row.appendChild(b); log.appendChild(row);
-    log.scrollTop = log.scrollHeight;
+    /* a new answer is read from its first line; anything else keeps the bottom in view */
+    log.scrollTop = (who !== 'me' && row.offsetHeight > log.clientHeight * 0.6) ? row.offsetTop - log.offsetTop - 8 : log.scrollHeight;
     return row;
   }
   function typing() { var r = say('<span class="ah-dots" aria-label="Looking through the site"><i></i><i></i><i></i></span>'); beeTurn = 1 - beeTurn; return r; }
@@ -159,25 +160,31 @@
     }).catch(function () { t.remove(); say('Sorry, I could not load the site index. Please try again in a moment.'); });
   }
 
-  /* on a phone the keyboard shrinks the visible area: keep the panel inside it */
+  /* phone: full-screen sheet that follows the visible area above the keyboard; the page behind is locked */
+  function isPhone() { return window.matchMedia('(max-width: 560px)').matches; }
+  var lockY = 0, locked = false;
+  function lock(on) {
+    var b = d.body;
+    if (on && !locked) { lockY = window.scrollY; b.style.position = 'fixed'; b.style.top = -lockY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; locked = true; }
+    else if (!on && locked) { b.style.position = b.style.top = b.style.left = b.style.right = b.style.width = ''; window.scrollTo({ top: lockY, left: 0, behavior: 'instant' }); locked = false; }
+  }
   function fitVV() {
     if (!panel || panel.hidden) return;
-    var v = window.visualViewport, phone = window.matchMedia('(max-width: 560px)').matches;
-    if (!v || !phone) { panel.style.top = panel.style.height = panel.style.bottom = ''; return; }
-    var h = Math.min(v.height, Math.round(window.innerHeight * 0.88));
-    panel.style.bottom = 'auto'; panel.style.height = h + 'px'; panel.style.top = Math.round(v.offsetTop + v.height - h) + 'px';
+    var v = window.visualViewport;
+    if (!isPhone() || !v) { panel.style.top = panel.style.height = ''; return; }
+    panel.style.top = Math.round(v.offsetTop) + 'px'; panel.style.height = Math.round(v.height) + 'px';
   }
   if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitVV); window.visualViewport.addEventListener('scroll', fitVV); }
   window.addEventListener('resize', fitVV);
   function open() {
     if (!panel) build();
-    panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); d.body.classList.add('ah-open');
+    panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); d.body.classList.add('ah-open'); if (isPhone()) lock(true);
     requestAnimationFrame(function () { panel.classList.add('on'); });
-    fitVV(); load(); opened = true; input.focus();
+    fitVV(); load(); opened = true; if (!isPhone()) input.focus(); else panel.querySelector('.ah-x').focus({ preventScroll: true });
   }
   function close() {
     panel.classList.remove('on'); launch.setAttribute('aria-expanded', 'false'); d.body.classList.remove('ah-open');
-    setTimeout(function () { panel.hidden = true; }, 250); launch.focus();
+    lock(false); setTimeout(function () { panel.hidden = true; panel.style.top = panel.style.height = ''; }, 250); launch.focus({ preventScroll: true });
   }
 
   function build() {
@@ -191,12 +198,13 @@
       '<p class="ah-note">Answers come only from the pages of this website. Educational information, not financial advice.</p>';
     d.body.appendChild(panel);
     log = panel.querySelector('.ah-log'); input = panel.querySelector('#ah-q');
-    say('<p>Hi! We are the hive. Ask a question and we will answer from this website, with a link to the exact place to read more.</p>');
+    log.appendChild(el('div', 'ah-hello', '<span class="ah-hello-bees" aria-hidden="true"><img src="' + BEES[0] + '" width="42" height="60" alt=""><img src="' + BEES[1] + '" width="39" height="60" alt=""></span>' +
+      '<p>Ask a question in your own words, or tap one below. Every answer comes from this website, with a link to read more.</p>'));
     var chips = el('div', 'ah-chips');
     STARTERS.forEach(function (s) { var c = el('button', 'ah-chip', esc(s)); c.type = 'button'; c.addEventListener('click', function () { answer(s); }); chips.appendChild(c); });
     log.appendChild(chips);
     panel.querySelector('.ah-x').addEventListener('click', close);
-    panel.querySelector('.ah-form').addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (!q) return; input.value = ''; answer(q); });
+    panel.querySelector('.ah-form').addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); if (!q) return; input.value = ''; if (isPhone()) input.blur(); answer(q); });
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     log.addEventListener('click', function (e) {
       if (e.target.closest('a') && window.matchMedia('(max-width: 700px)').matches) close();   /* on a phone, show the page */
