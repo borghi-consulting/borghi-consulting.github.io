@@ -10,7 +10,8 @@
 
 ## Pages
 - [Home](https://borghi-consulting.github.io/): what we do and where to start
-- [Services and programmes](https://borghi-consulting.github.io/services.html): how we work, the Hive system, what each programme includes
+- [Services and programmes](https://borghi-consulting.github.io/services.html): how we work, the Hive Block Strategy™, what each programme includes
+- [Scenarios](https://borghi-consulting.github.io/scenarios.html): three constructed portfolios mapped with the Hive Block Strategy™ and compared with static portfolios over 28 Jun 2024 – 28 Jun 2026 (Scenario: for example only)
 - [About](https://borghi-consulting.github.io/about.html): why we exist and who we are
 - [Insights](https://borghi-consulting.github.io/insights.html): the latest posts from The Hive5 Dispatch Chronicle Edition™ newsletter
 - [What does diversification mean in crypto?](https://borghi-consulting.github.io/what-does-diversification-mean-in-crypto.html): why spreading risk is harder in crypto, and how the five-block structure organises it
