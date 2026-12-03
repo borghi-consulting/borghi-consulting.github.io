@@ -18,7 +18,8 @@
     'scenarios.html': ['quickcheck', 'call', 'newsletter'], 'about.html': ['call', 'social', 'newsletter'],
     'insights.html': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto.html': ['newsletter', 'telegram', 'social'],
     'tools.html': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history.html': ['newsletter', 'telegram', 'quickcheck'],
-    'gain_loss_calculator.html': ['newsletter', 'telegram', 'quickcheck'], 'glossary.html': ['newsletter', 'telegram', 'quickcheck']
+    'gain_loss_calculator.html': ['newsletter', 'telegram', 'quickcheck'], 'glossary.html': ['newsletter', 'telegram', 'quickcheck'],
+    'faq.html': ['quickcheck', 'call', 'newsletter']
   };
   /* links copied from the live pages */
   var NUDGES = {
@@ -47,7 +48,11 @@
       if (t) t.style.scrollMarginTop = (top + 14) + 'px';
     });
   }
-  /* a link to a question opens its answer: index.html#faq-quick-check */
+  /* the questions moved from the home page to faq.html: old links follow them */
+  if (/^#faq(-|$)/.test(location.hash) && /(^|\/)(index\.html)?$/.test(location.pathname)) {
+    location.replace('faq.html' + (location.hash === '#faq' ? '' : location.hash)); return;
+  }
+  /* a link to a question opens its answer: faq.html#faq-quick-check */
   function openTarget() {
     if (location.hash.length < 2) return;
     var el = d.getElementById(decodeURIComponent(location.hash.slice(1)));
