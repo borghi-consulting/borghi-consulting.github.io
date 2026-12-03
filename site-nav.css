@@ -108,3 +108,16 @@ body.ah-open .nudge{display:none}
 }
 @media(prefers-reduced-motion:reduce){.ah-pair img,.ah-talk,.ah-talk i,.ah-dots i{animation:none}.ah-panel{transition:none}}
 @media print{.ah-launch,.ah-panel{display:none!important}}
+
+/* main menu with eight items: keep one line between 900 and 1199 px */
+@media (min-width:900px) and (max-width:1199px){
+  .gnav .gnav-links ul{gap:.8rem}
+  .gnav .gnav-links a{font-size:.68rem;letter-spacing:.1em;white-space:nowrap}
+  .gnav .gnav-links a.gnav-cta{padding:.55rem .7rem}
+  .gnav .gnav-logo{font-size:1.15rem}
+  .gnav .gnav-logo small{font-size:.55rem;letter-spacing:.16em}
+}
+@media (min-width:1200px) and (max-width:1320px){
+  .gnav .gnav-links ul{gap:1.15rem}
+  .gnav .gnav-links a{letter-spacing:.14em;white-space:nowrap}
+}

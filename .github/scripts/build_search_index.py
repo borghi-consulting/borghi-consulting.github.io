@@ -5,7 +5,7 @@ import html, json, re, sys, os
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: left out)
-    'index.html': 'Home', 'faq.html': 'FAQ', 'services.html': 'Services', 'scenarios.html': 'Scenarios', 'insights.html': 'Insights',
+    'index.html': 'Home', 'faq.html': 'Questions', 'services.html': 'Services', 'scenarios.html': 'Scenarios', 'insights.html': 'Insights',
     'tools.html': 'Free tools', 'about.html': 'About', 'uncrypto_live_and_history.html': 'Live converter',
     'gain_loss_calculator.html': 'Gain / Loss calculator', 'glossary.html': 'Glossary',
     'what-does-diversification-mean-in-crypto.html': 'Guide: diversification',

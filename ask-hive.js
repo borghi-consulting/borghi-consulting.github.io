@@ -113,7 +113,7 @@
   function bee(i) { return '<img class="ah-bee" src="' + BEES[i] + '" width="22" height="32" alt="" decoding="async">'; }
   function short(t, n) { if (t.length <= n) return t; var c = t.slice(0, n), e = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? ')); return e > 80 ? c.slice(0, e + 1) : c.replace(/\s+\S*$/, '') + '…'; }
   function cta(e) { return e.t === 'term' ? 'Open in the glossary' : e.t === 'faq' ? 'Open the full answer' : e.t === 'page' ? 'Open the page' : 'Go to this section'; }
-  function badge(e) { return e.t === 'term' ? 'Glossary' : e.t === 'faq' ? 'FAQ · ' + e.p : e.p; }
+  function badge(e) { return e.t === 'term' ? 'Glossary' : e.t === 'faq' ? (e.p === 'Questions' ? 'Questions people ask us' : 'FAQ · ' + e.p) : e.p; }
 
   function say(html, who) {
     var row = el('div', 'ah-row ' + (who === 'me' ? 'ah-me' : 'ah-bot'));
@@ -200,6 +200,12 @@
     launch.addEventListener('click', function () { if (panel && !panel.hidden) close(); else open(); });
     d.body.appendChild(launch);
     d.body.classList.add('has-ah');
+    /* any element with data-ask-hive opens the panel; a value is asked straight away */
+    d.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-ask-hive]'); if (!t) return;
+      e.preventDefault(); if (!panel || panel.hidden) open();
+      var q = t.getAttribute('data-ask-hive'); if (q) answer(q);
+    });
     var fitW = function () { d.documentElement.style.setProperty('--ah-w', launch.offsetWidth + 'px'); };
     fitW(); window.addEventListener('resize', fitW);
   }
