@@ -21,6 +21,20 @@
 .sc-back[hidden]{display:none}
 /* Terms pages: the contents column starts under the two bars */
 @media(min-width:901px){.toc-sidebar{top:var(--sc-top,106px)!important;height:calc(100vh - var(--sc-top,106px))!important}}
-@media print{.pnav,.sc-back{display:none!important}}
 /* Terms pages force their own anchor offset: align it with the two bars */
 .legal-section,.part-header,#toc{scroll-margin-top:calc(var(--sc-top,106px) + 14px)!important}
+/* One invitation per visit (newsletter or Quick Check) */
+.nudge{position:fixed;right:1rem;bottom:5.2rem;z-index:95;width:min(340px,calc(100vw - 2rem));padding:1.15rem 1.25rem 1.2rem;background:#fff;border:1px solid rgba(0,0,0,.1);border-top:4px solid #FFD100;box-shadow:0 12px 36px rgba(0,0,0,.18);font-family:'DM Sans',system-ui,sans-serif;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.nudge.on{opacity:1;transform:none}
+.nudge-x{position:absolute;top:.35rem;right:.45rem;width:2rem;height:2rem;border:0;background:none;font-size:1.4rem;line-height:1;color:#6f6f6f;cursor:pointer}
+.nudge-x:hover{color:#111}
+.nudge-k{display:block;font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6f6f6f;margin:0 1.6rem .35rem 0}
+.nudge-t{margin:0 0 .35rem;font-family:'Bebas Neue',Impact,sans-serif;font-size:1.45rem;letter-spacing:.04em;line-height:1.1;color:#111}
+.nudge-p{margin:0 0 .9rem;font-size:.85rem;line-height:1.55;color:#3a3a3a}
+.nudge-cta{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;background:#111;color:#fff;font-family:'Bebas Neue',Impact,sans-serif;font-size:1.1rem;letter-spacing:.1em;text-decoration:none;border:2px solid #111}
+.nudge-cta:hover{background:#FFD100;color:#111;border-color:#FFD100}
+.nudge-x:focus-visible,.nudge-cta:focus-visible{outline:3px solid #00A3E0;outline-offset:2px}
+@media(max-width:560px){.nudge{left:1rem;right:1rem;width:auto;bottom:4.8rem}}
+@media(prefers-reduced-motion:reduce){.nudge{transition:none}}
+@media print{.nudge{display:none!important}}
+@media print{.pnav,.sc-back{display:none!important}}
