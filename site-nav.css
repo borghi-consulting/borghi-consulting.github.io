@@ -93,7 +93,7 @@ body.ah-open .nudge{display:none}
 .ah-dots i{width:6px;height:6px;border-radius:50%;background:#111;animation:ahdot 1s infinite}
 .ah-dots i:nth-child(2){animation-delay:.15s}.ah-dots i:nth-child(3){animation-delay:.3s}
 .ah-form{display:flex;gap:6px;padding:.7rem 1rem;border-top:1px solid rgba(0,0,0,.08);background:#fff}
-.ah-form input{flex:1;min-width:0;padding:.65rem .75rem;border:1.5px solid #111;font:500 .9rem 'DM Sans',system-ui,sans-serif;color:#111;background:#fff}
+.ah-form input{flex:1;min-width:0;padding:.65rem .75rem;border:1.5px solid #111;font:500 16px 'DM Sans',system-ui,sans-serif;color:#111;background:#fff}
 .ah-form input:focus{outline:3px solid #00A3E0;outline-offset:1px}
 .ah-form button{width:2.8rem;border:2px solid #111;background:#111;color:#FFD100;font-size:1.2rem;cursor:pointer}
 .ah-form button:hover{background:#FFD100;color:#111}
@@ -121,3 +121,6 @@ body.ah-open .nudge{display:none}
   .gnav .gnav-links ul{gap:1.15rem}
   .gnav .gnav-links a{letter-spacing:.14em;white-space:nowrap}
 }
+
+/* phone: the panel follows the visible area above the keyboard, and the page behind does not scroll */
+@media(max-width:560px){body.ah-open{overflow:hidden}.ah-panel{max-width:100vw;overscroll-behavior:contain}.ah-log{overscroll-behavior:contain}.ah-msg,.ah-links a{overflow-wrap:anywhere}}

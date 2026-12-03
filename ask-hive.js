@@ -28,7 +28,7 @@
     refund: ['cancellation', 'refunds'], privacy: ['personal', 'information', 'data'], advice: ['advisers', 'educational']
   };
   var MARKET = /\b(price|prices|worth|chart|value)\b[^?]*\b(btc|bitcoin|eth|ethereum|sol|solana|xrp|bnb|ltc|litecoin|ada|cardano|link|chainlink|coin|coins|token|crypto)\b|\b(btc|bitcoin|eth|ethereum|solana|xrp|bnb|litecoin|cardano|chainlink)\b[^?]*\b(price|worth|today|now|pump|moon|crash|dump|rally)\b|\b(predict\w*|forecast\w*|prediction|bull run|go up|go down|next week|tomorrow|this year)\b/i;
-  var ADVICE = /\b(should i|shall i|good time|good investment|worth (buying|it)|which coin|what coin|best coin|recommend\w*|buy\w*|sell\w*|invest\w*|tax\w*|legal advice|financial advice for me)\b/i;
+  var ADVICE = /\b(should i|shall i|good time|good investment|worth (buying|it)|which coin|what coin|best coin|recommend\w*|buy\w*|sell\w*|invest\w*|tax\w*|legal advice|financial advice for me|make (some |more |quick |easy )?money|get rich|earn money|quick profit|guaranteed|double my)\b/i;
   /* questions with a clear intent go straight to the right places */
   var INTENTS = [
     [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['faq.html#faq-payments', 'terms_UtC.html#s9']],
@@ -68,7 +68,7 @@
   function load() {
     if (idx) return Promise.resolve(idx);
     if (loading) return loading;
-    loading = fetch('search-index.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    loading = fetch('search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       idx = j.entries.map(function (e) {
         e._ti = tokens(e.ti); e._tx = tokens(e.x + ' ' + (e.k || '')); e._nt = norm(e.ti);
         return e;
@@ -159,11 +159,21 @@
     }).catch(function () { t.remove(); say('Sorry, I could not load the site index. Please try again in a moment.'); });
   }
 
+  /* on a phone the keyboard shrinks the visible area: keep the panel inside it */
+  function fitVV() {
+    if (!panel || panel.hidden) return;
+    var v = window.visualViewport, phone = window.matchMedia('(max-width: 560px)').matches;
+    if (!v || !phone) { panel.style.top = panel.style.height = panel.style.bottom = ''; return; }
+    var h = Math.min(v.height, Math.round(window.innerHeight * 0.88));
+    panel.style.bottom = 'auto'; panel.style.height = h + 'px'; panel.style.top = Math.round(v.offsetTop + v.height - h) + 'px';
+  }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitVV); window.visualViewport.addEventListener('scroll', fitVV); }
+  window.addEventListener('resize', fitVV);
   function open() {
     if (!panel) build();
     panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); d.body.classList.add('ah-open');
     requestAnimationFrame(function () { panel.classList.add('on'); });
-    load(); opened = true; input.focus();
+    fitVV(); load(); opened = true; input.focus();
   }
   function close() {
     panel.classList.remove('on'); launch.setAttribute('aria-expanded', 'false'); d.body.classList.remove('ah-open');
@@ -177,7 +187,7 @@
       '<header class="ah-head"><span class="ah-pair" aria-hidden="true"><img src="' + BEES[0] + '" width="31" height="44" alt=""><img src="' + BEES[1] + '" width="29" height="44" alt=""><b class="ah-talk"><i></i><i></i><i></i></b></span>' +
       '<span class="ah-title"><b>Ask the hive</b><small>Answers from this website</small></span><button type="button" class="ah-x" aria-label="Close">&times;</button></header>' +
       '<div class="ah-log" aria-live="polite"></div>' +
-      '<form class="ah-form" autocomplete="off"><label class="sr-only" for="ah-q">Your question</label><input id="ah-q" type="text" maxlength="160" placeholder="Ask about the method, the programmes, a word…"><button type="submit" aria-label="Send">&rarr;</button></form>' +
+      '<form class="ah-form" autocomplete="off"><label class="sr-only" for="ah-q">Your question</label><input id="ah-q" type="text" maxlength="160" placeholder="Type your question…"><button type="submit" aria-label="Send">&rarr;</button></form>' +
       '<p class="ah-note">Answers come only from the pages of this website. Educational information, not financial advice.</p>';
     d.body.appendChild(panel);
     log = panel.querySelector('.ah-log'); input = panel.querySelector('#ah-q');
