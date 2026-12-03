@@ -14,7 +14,12 @@
 <meta property="og:title" content="Terms &amp; Conditions &amp; Privacy Policy | Uncrypto The Crypto™ by Borghi Consulting™">
 <meta property="og:description" content="Terms and conditions and privacy policy for Uncrypto The Crypto™ by Borghi Consulting™.">
 <meta property="og:url" content="https://borghi-consulting.github.io/terms_UtC.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://borghi-consulting.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uncrypto The Crypto™ by Borghi Consulting™. Structure before speculation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://borghi-consulting.github.io/og-image.jpg">
 <meta name="twitter:title" content="Terms &amp; Conditions &amp; Privacy Policy | Uncrypto The Crypto™ by Borghi Consulting™">
 <meta name="twitter:description" content="Terms and conditions and privacy policy for Uncrypto The Crypto™ by Borghi Consulting™.">
 
@@ -57,7 +62,7 @@
             margin-bottom: 1.2rem;
             font-family: 'DM Sans', sans-serif;
         }
-        header h1 {
+        header h1, header .h1-brand {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(2.8rem, 8vw, 6rem);
             letter-spacing: 0.06em;
@@ -65,7 +70,7 @@
             color: var(--white);
             margin-bottom: 0.3rem;
         }
-        header h1 span { color: var(--yellow); }
+        header h1 span, header .h1-brand span { color: var(--yellow); }
         .header-script {
             font-family: 'Dancing Script', cursive;
             color: var(--azure);
@@ -388,7 +393,7 @@
         .legal-section, .part-header { scroll-margin-top: 80px !important; }
         #toc { scroll-margin-top: 60px; }
         @media (max-width: 900px) { .toc-sidebar { height: auto !important; } }
-        @media (max-width: 600px) { .topnav { padding: 0.6rem 1rem; } .topnav .logo { font-size: 1.15rem; } header { padding-top: calc(3rem + var(--navh)) !important; } header h1:first-of-type { font-size: clamp(1.6rem, 8.5vw, 2.6rem) !important; letter-spacing: 0.03em; } }
+        @media (max-width: 600px) { .topnav { padding: 0.6rem 1rem; } .topnav .logo { font-size: 1.15rem; } header { padding-top: calc(3rem + var(--navh)) !important; } header .h1-brand { font-size: clamp(1.6rem, 8.5vw, 2.6rem) !important; letter-spacing: 0.03em; } }
     
 /* ===== global navigation: the same on every page ===== */
 .gnav,.gnav *{box-sizing:border-box}
@@ -431,6 +436,8 @@
 .gfoot a:hover{opacity:.7}
 .onpage{margin-top:1.6rem;font-size:.85rem;color:inherit;opacity:.9}
 .onpage a{font-weight:700;color:inherit;margin:0 .35rem}
+header .h1-brand{font-weight:700}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;padding:.7rem 1rem;background:#111;color:#FFD100;font:700 .85rem/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none}.skip-link:focus{left:1rem;top:.6rem;outline:3px solid #00A3E0;outline-offset:2px}
 </style>
 <style>/* site-footer v1 */
 .gf-groups{max-width:960px;margin:1.2rem auto 2rem;text-align:center}
@@ -439,8 +446,12 @@
 .gfoot a svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.4rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.gf-groups .gfoot{gap:.6rem 1.1rem}}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borghi-consulting.github.io/terms_UtC.html#page", "url": "https://borghi-consulting.github.io/terms_UtC.html", "name": "Terms & Conditions & Privacy Policy | Uncrypto The Crypto™ by Borghi Consulting™", "description": "Terms and conditions and privacy policy for Uncrypto The Crypto™ by Borghi Consulting™.", "inLanguage": "en", "isPartOf": {"@id": "https://borghi-consulting.github.io/#website"}, "publisher": {"@id": "https://borghi-consulting.github.io/#org"}, "breadcrumb": {"@id": "https://borghi-consulting.github.io/terms_UtC.html#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://borghi-consulting.github.io/terms_UtC.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://borghi-consulting.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Terms & Conditions & Privacy Policy", "item": "https://borghi-consulting.github.io/terms_UtC.html"}]}]}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- HEX BACKGROUND -->
 <div class="hex-bg" aria-hidden="true">
@@ -479,7 +490,7 @@
     <!-- HEADER -->
     <header id="top"><p class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Terms: Uncrypto The Crypto™</span></p>
         <div class="header-abn">Uncrypto The Crypto™ by Borghi Consulting™ &nbsp;|&nbsp; ABN 77 502 124 916</div>
-        <h1>UNCRYPTO THE CRYPTO<span>™</span></h1>
+        <p class="h1-brand">UNCRYPTO THE CRYPTO<span>™</span></p>
         <span class="header-script"><strong style="font-weight:700">by Borghi Consulting™</strong></span>
         <div class="header-divider"></div>
         <h1 style="font-size: clamp(2rem,6vw,4rem); margin-bottom:1rem;">Terms &amp; Conditions <span>&amp;</span> Privacy Policy</h1>
@@ -559,7 +570,7 @@
         </nav>
 
         <!-- MAIN CONTENT -->
-        <main class="main-content">
+        <main id="main" tabindex="-1" class="main-content">
 
             <div class="intro-paragraph">
                 This document governs the entire relationship between you (the "Client") and Borghi Consulting™ operating through its Uncrypto The Crypto™ division. It encompasses both the Terms &amp; Conditions of service and the Privacy Policy applicable to all information collected and processed in connection with your engagement. By accessing, subscribing to, or otherwise using any service offered under the Uncrypto The Crypto™ brand, you agree to be bound by all provisions set out herein.
