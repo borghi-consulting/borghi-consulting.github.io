@@ -403,6 +403,35 @@ a:focus-visible,.btn:focus-visible,.plan-cta:focus-visible,.cta-big:focus-visibl
 .onpage{margin-top:1.6rem;font-size:.85rem;color:inherit;opacity:.9}
 .onpage a{font-weight:700;color:inherit;margin:0 .35rem}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:2000;padding:.7rem 1rem;background:#111;color:#FFD100;font:700 .85rem/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none}.skip-link:focus{left:1rem;top:.6rem;outline:3px solid #00A3E0;outline-offset:2px}
+/* reviews + case histories */
+.rv-score{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.8rem}
+.rv-badge{display:flex;align-items:baseline;gap:.5rem;padding:.6rem 1rem;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);text-decoration:none;font-size:.9rem}
+.rv-badge b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;letter-spacing:.04em}
+.rv-badge:hover{background:var(--yellow)}
+.rv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem}
+.rv{background:var(--white);border-top:4px solid var(--yellow);padding:1.3rem 1.3rem 1.1rem;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.rv-stars{color:var(--ink);letter-spacing:.12em;font-size:.95rem}
+.rv-src{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rv blockquote{margin:0 0 1rem;padding:0;border:0}
+.rv blockquote p{margin:0;font-size:1rem;line-height:1.6}
+.rv-who{margin:auto 0 0;display:flex;flex-direction:column;font-size:.85rem;line-height:1.4}
+.rv-who span{color:var(--muted)}
+.rv-note,.ch-note{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+.rv-note a{color:var(--ink);text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.pb-grid{list-style:none;margin:1.6rem 0 2.2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.pb-grid li{border-left:4px solid var(--yellow);padding:.2rem 0 .2rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.pb-grid b{font-size:.95rem}
+.pb-grid span{font-size:.9rem;color:var(--muted)}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:1.4rem}
+.ch{border:1.5px solid var(--ink);background:var(--white);padding:1.5rem}
+.ch-k{margin:0 0 .4rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ch h3{margin:0 0 1rem;font-size:1.6rem}
+.ch h4{margin:1rem 0 .35rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-family:inherit}
+.ch p,.ch li{font-size:.95rem;line-height:1.6;margin:0}
+.ch ul{margin:0;padding-left:1.1rem;list-style:disc}
+.ch li+li{margin-top:.35rem}
+.ch-res{font-weight:700;border-left:4px solid var(--yellow);padding-left:.8rem}
 .faq details.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none}
 .faq details.faq-item summary::-webkit-details-marker{display:none}
 .faq details.faq-item summary h3{margin:0}
@@ -533,7 +562,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
   </div>
   <p class="hero-note">Free and open to everyone. Educational information only, not financial advice.</p>
 </header>
-<nav class="pnav" aria-label="On this page"><ul><li><a href="#what-is">What it is</a></li><li><a href="#explore">Where to go</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#how">Three steps</a></li><li><a href="#blocks">The blocks</a></li><li><a href="#about">Who we are</a></li><li><a href="#videos">Videos</a></li><li><a href="#connect">Join the hive</a></li></ul></nav>
+<nav class="pnav" aria-label="On this page"><ul><li><a href="#what-is">What it is</a></li><li><a href="#explore">Where to go</a></li><li><a href="#programmes">Programmes</a></li><li><a href="#how">Three steps</a></li><li><a href="#blocks">The blocks</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#solved">Results</a></li><li><a href="#about">Who we are</a></li><li><a href="#videos">Videos</a></li><li><a href="#connect">Join the hive</a></li></ul></nav>
 
 
 <!-- VIDEO SLOT (on hold until the lesson is shot) -->
@@ -606,6 +635,21 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
   <div class="honey" role="list" aria-label="The five Hive blocks"><div class="hx c-seed" style="--i:0" role="listitem"><div class="hx-in"><b>SEED Block™</b><span>Security Foundation</span><p>Stable assets and custody: the anchor, activated first.</p></div></div><div class="hx c-core odd" style="--i:1" role="listitem"><div class="hx-in"><b>CORE Block™</b><span>Conviction Holdings</span><p>Long-term foundation: your key assets and their role.</p></div></div><div class="hx c-flow" style="--i:2" role="listitem"><div class="hx-in"><b>FLOW Block™</b><span>Operational Liquidity</span><p>Stablecoins, fiat and dry powder: act with intent.</p></div></div><div class="hx c-innov odd" style="--i:3" role="listitem"><div class="hx-in"><b>INNOVATION Block™</b><span>Asymmetric Opportunity</span><p>Thesis-driven positions with measured exposure.</p></div></div><div class="hx c-yield" style="--i:4" role="listitem"><div class="hx-in"><b>YIELD Block™</b><span>Income Generation</span><p>Staking and income, when market and readiness align.</p></div></div></div>
   <ul class="hx-list"><li><b>SEED Block™</b> · Security Foundation. Stable assets and custody: the anchor, activated first.</li><li><b>CORE Block™</b> · Conviction Holdings. Long-term foundation: your key assets and their role.</li><li><b>FLOW Block™</b> · Operational Liquidity. Stablecoins, fiat and dry powder: act with intent.</li><li><b>INNOVATION Block™</b> · Asymmetric Opportunity. Thesis-driven positions with measured exposure.</li><li><b>YIELD Block™</b> · Income Generation. Staking and income, when market and readiness align.</li></ul>
   <div class="next"><a href="services.html#hive-block-strategy">How the blocks work &rarr;</a></div>
+</div></section>
+
+<section class="section" id="reviews" aria-labelledby="reviews-t"><div class="container">
+  <span class="eyebrow">What clients say</span><h2 id="reviews-t">IN THEIR WORDS</h2><div class="rule"></div>
+  <div class="rv-score"><a class="rv-badge" href="https://share.google/frMY7Q1NJkDhjcDo5" target="_blank" rel="noopener"><b>5.0 ★</b><span>on Google</span></a><a class="rv-badge" href="https://www.facebook.com/uncryptothecrypto/reviews" target="_blank" rel="noopener"><b>100%</b><span>recommend us on Facebook</span></a></div>
+  <ul class="rv-grid"><li class="rv"><div class="rv-top"><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="sr-only">5 out of 5. </span><span class="rv-src">Google · 2026</span></div><blockquote><p>“No one’s ever explained it to me like that before. Straight up, no fluff, no moon-boy hype. … Now I’ve got proper rules. I’m making my own calls, and for the first time, I actually know why I’m pulling the trigger.”</p></blockquote><p class="rv-who"><strong>Paul H.</strong><span>Runs his own business, father of two</span></p></li><li class="rv"><div class="rv-top"><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="sr-only">5 out of 5. </span><span class="rv-src">Facebook · 2023</span></div><blockquote><p>“Alessandro and Giulia brought the exact structure and peace of mind we needed. They helped us organize our digital wallets securely, which was our main priority as a family. … We now feel completely in control of what we are doing.”</p></blockquote><p class="rv-who"><strong>Palaestra</strong><span>Family-run wellness centre</span></p></li><li class="rv"><div class="rv-top"><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="sr-only">5 out of 5. </span><span class="rv-src">Facebook · 2023</span></div><blockquote><p>“Alessandro and Giulia were an absolute lifesaver. They broke everything down beautifully without any confusing jargon.”</p></blockquote><p class="rv-who"><strong>AG Home Living</strong><span>Family-run interior design studio</span></p></li><li class="rv"><div class="rv-top"><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="sr-only">5 out of 5. </span><span class="rv-src">Facebook · 2023</span></div><blockquote><p>“We’re a family business and we’d been messing around with crypto for a little while, but to be honest, we were just spinning our wheels … The guys sorted us out properly.”</p></blockquote><p class="rv-who"><strong>Evans Energy</strong><span>Family business</span></p></li><li class="rv"><div class="rv-top"><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="sr-only">5 out of 5. </span><span class="rv-src">Google · 2026</span></div><blockquote><p>“I always felt like I was aware of anything that was happening. … Great experience and wonderful people!”</p></blockquote><p class="rv-who"><strong>Giulia P.</strong><span>Client</span></p></li></ul>
+  <p class="rv-note">Excerpts from public reviews, as written. <a href="https://share.google/frMY7Q1NJkDhjcDo5" target="_blank" rel="noopener">Read every review on Google</a> or <a href="https://www.facebook.com/uncryptothecrypto/reviews" target="_blank" rel="noopener">on Facebook</a>.</p>
+</div></section>
+
+<section class="section alt" id="solved" aria-labelledby="solved-t"><div class="container">
+  <span class="eyebrow">What we solve</span><h2 id="solved-t">FROM PROBLEM TO STRUCTURE</h2><div class="rule"></div>
+  <p class="lead">The problems people bring us, and what changes once the structure is in place.</p>
+  <ul class="pb-grid"><li><b>Lost, and afraid of making mistakes</b><span>A structure that gives every holding a place, and peace of mind.</span></li><li><b>Chasing whatever was trending</b><span>Written rules, so every decision has a reason you understand.</span></li><li><b>Wallets not organised or secured</b><span>Wallets set up securely, the first priority for a family.</span></li><li><b>Crypto outside the family or business plan</b><span>Crypto placed inside the plan, not next to it.</span></li></ul>
+  <div class="ch-grid"><article class="ch"><p class="ch-k">Case history · James</p><h3>From a still portfolio to an active one</h3><h4>Starting point</h4><p>A portfolio that just sat there: holdings left untouched, with no structure and no plan for gains.</p><h4>What we worked on together</h4><ul><li>Every holding mapped into the Hive Block Strategy™, with Hive Flow Routes™ written in advance.</li><li>Following his route, James took profit on US$10,000 of Bitcoin into USDT, realising a gain of almost US$5,000.</li><li>His YIELD Block™ opened: his Ethereum is staked and produces a passive income.</li><li>A regular accumulation plan (dollar-cost averaging) now runs on its own schedule.</li></ul><h4>Where it stands</h4><p class="ch-res">A realised gain, an income that works for him, and rules he applies on his own.</p></article><article class="ch"><p class="ch-k">Case history · Daniel</p><h3>+114% since 2022, with the structure doing the work</h3><h4>Starting point</h4><p>Holdings without a structure, and no liquidity set aside to protect them.</p><h4>What we worked on together</h4><ul><li>CORE Block™ rebuilt around his conviction holdings; SEED Block™ in place, with liquidity held for protection.</li><li>Every asset placed on the Hive Risk Ladder™, with Hive Flow Routes™ set for gains and for risk.</li><li>Solana and Ethereum staked in the YIELD Block™.</li><li>The INNOVATION Block™ position was taken out, brought back later, and closed when its route said so.</li></ul><h4>Where it stands</h4><p class="ch-res">Portfolio value up 114% since 2022, every move made by Daniel, every move following a rule written in advance.</p></article></div>
+  <p class="ch-note">Real clients; names changed for privacy. Every decision and every transaction was made by the client: we never hold, move or trade anyone’s crypto. Past results do not indicate future results, and every situation is different. Educational information only, not financial advice.</p>
 </div></section>
 
 <section class="section" id="about"><div class="container">

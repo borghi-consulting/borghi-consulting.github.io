@@ -32,6 +32,7 @@
   /* questions with a clear intent go straight to the right places */
   var INTENTS = [
     [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['faq.html#faq-payments', 'terms_UtC.html#s9']],
+    [/\b(reviews?|testimonials?|what (do )?(clients|people) say|case (history|histories|studies)|results?)\b/i, ['index.html#reviews', 'index.html#solved']],
     [/\b(consultan\w*|advis\w*|licensed|who are you)\b/i, ['faq.html#faq-advisers', 'faq.html#faq-what-is', 'about.html']],
     [/\b(consumer|rights|acl|guarantee\w*)\b/i, ['faq.html#faq-consumer-rights', 'terms_UtC.html#s8']],
     [/\b(pause|suspend\w*|holiday)\b/i, ['faq.html#faq-pause', 'terms_UtC.html#s10']],
