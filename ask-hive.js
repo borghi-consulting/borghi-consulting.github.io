@@ -31,11 +31,20 @@
   var ADVICE = /\b(should i|shall i|good time|good investment|worth (buying|it)|which coin|what coin|best coin|recommend\w*|buy\w*|sell\w*|invest\w*|tax\w*|legal advice|financial advice for me)\b/i;
   /* questions with a clear intent go straight to the right places */
   var INTENTS = [
+    [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['index.html#faq-currencies', 'index.html#faq-payments']],
+    [/\b(consumer|rights|acl|guarantee\w*)\b/i, ['index.html#faq-consumer-rights', 'terms_UtC.html#s8']],
+    [/\b(pause|suspend\w*|holiday)\b/i, ['index.html#faq-pause', 'terms_UtC.html#s10']],
+    [/\b(lock.?in|contract|minimum|how long|duration|commit\w*)\b/i, ['index.html#faq-commitment', 'index.html#faq-how-long']],
+    [/\b(reschedul\w*|move (a|my) session|cancel (a|my) session|miss (a|my) session)\b/i, ['index.html#faq-move-session', 'terms_UtC.html#s10']],
+    [/\b(cancel\w*|refund\w*|stop my|end my|leave the programme)\b/i, ['index.html#faq-cancel', 'terms_UtC.html#s10']],
+    [/\b(famil\w*|business\w*|kids|children|partner|company)\b/i, ['index.html#faq-families', 'index.html#faq-who']],
+    [/\b(online|in person|face to face|zoom|meet in person|where are (the )?sessions)\b/i, ['index.html#faq-online', 'index.html#faq-sessions']],
+    [/\b(group|groups|uncrypto access)\b/i, ['index.html#faq-access', 'services.html#programmes']],
+    [/\b(free|quiz|quizzes|free resources?)\b/i, ['index.html#faq-free', 'index.html#faq-tools', 'index.html#faq-quick-check']],
     [/\b(cost|costs|price|prices|pricing|fee|fees|how much|subscription|subscribe to a programme|pay)\b/i, ['index.html#faq-programmes', 'services.html#programmes', 'index.html#faq-commitment']],
-    [/\b(cancel\w*|refund\w*|stop my|end my|leave the programme)\b/i, ['index.html#faq-commitment', 'terms_UtC.html#s10']],
     [/\b(telegram|whatsapp|facebook|instagram|youtube|linkedin|tiktok|social|community|follow)\b/i, ['index.html#faq-follow', 'index.html#connect']],
     [/\b(contact|talk to|speak to|book|call|meeting|email)\b/i, ['index.html#faq-talk-first', 'index.html#faq-start']],
-    [/\b(start|begin|get started|first step|new to crypto|beginner)\b/i, ['index.html#faq-start', 'scenarios.html#start', 'index.html#faq-quick-check']],
+    [/\b(start|begin|get started|first step|new to crypto|beginner)\b/i, ['index.html#faq-start', 'index.html#faq-new-to-crypto', 'scenarios.html#start']],
     [/\b(privacy|private data|my data|personal (data|information|details)|cookies?|tracking)\b/i, ['terms_UtC.html#s28', 'terms_UtC.html#s33', 'terms_UtC.html#s35']],
     [/\b(hold|custody|move|keys)\b.*\b(my|our)\b|\b(my|our)\b.*\b(hold|custody|keys|seed phrase)\b/i, ['index.html#faq-hold-funds']]
   ];
