@@ -3,23 +3,36 @@
    2. Highlights the section you are in.
    3. "Back" returns to the exact point before an in-page jump.
    4. Cookie-free visit statistics (Cloudflare Web Analytics), on once CF_TOKEN is set.
-   5. One gentle invitation per visit, at most once every 30 days: newsletter on learning
-      pages, Quick Check on Scenarios, Services and About, nothing on Terms and pricing. */
+   5. One invitation per page view, chosen by the page: newsletter, Quick Check, 30-minute
+      chat, Telegram or social. Closed: it rests until the browser closes. Used: it rests
+      30 days. Other invitations keep showing. Nothing on the Terms pages. */
 (function () {
   /* ---- settings ---- */
   var CF_TOKEN = '3490d048899e4e669366015dfd65bae3';                       /* Cloudflare Web Analytics site token: paste it here */
-  var NUDGE_DAYS = 30;                     /* days before an invitation can show again */
-  var NUDGE_DEPTH = 0.55;                  /* share of the page read before it shows */
-  var NUDGE_MIN_SECONDS = 15;              /* and at least this long on the page */
-  var PAGES = {                            /* which invitation each page shows */
-    'index.html': 'newsletter', '': 'newsletter', 'insights.html': 'newsletter', 'tools.html': 'newsletter',
-    'uncrypto_live_and_history.html': 'newsletter', 'gain_loss_calculator.html': 'newsletter',
-    'glossary.html': 'newsletter', 'what-does-diversification-mean-in-crypto.html': 'newsletter',
-    'scenarios.html': 'quickcheck', 'services.html': 'quickcheck', 'about.html': 'quickcheck'
+  var USED_DAYS = 30;                      /* an invitation someone used rests this many days */
+  var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
+  var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
+  var PAGES = {                            /* invitations in order of priority, per page */
+    '': ['newsletter', 'quickcheck', 'social'], 'index.html': ['newsletter', 'quickcheck', 'social'],
+    'services.html': ['quickcheck', 'call', 'newsletter'], 'services_pricing.html': ['call', 'quickcheck'],
+    'scenarios.html': ['quickcheck', 'call', 'newsletter'], 'about.html': ['call', 'social', 'newsletter'],
+    'insights.html': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto.html': ['newsletter', 'telegram', 'social'],
+    'tools.html': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history.html': ['newsletter', 'telegram', 'quickcheck'],
+    'gain_loss_calculator.html': ['newsletter', 'telegram', 'quickcheck'], 'glossary.html': ['newsletter', 'telegram', 'quickcheck']
   };
+  /* links copied from the live pages */
   var NUDGES = {
-    newsletter: { k: 'Free newsletter', t: 'Structure before speculation, in your inbox.', p: 'Plain-language posts on crypto structure and risk. Free, and you can unsubscribe at any time.', cta: 'Subscribe', href: 'https://thehive5dispatch.beehiiv.com' },
-    quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. Your answers start your Hive Risk Profile\u2122.', cta: 'Take the Quick Check', href: 'https://forms.gle/SapWaQJCXMnXCYEQA' }
+    newsletter: { k: 'Free newsletter', t: 'Structure before speculation, in your inbox.', p: 'Plain-language posts on crypto structure and risk. Free, and you can unsubscribe at any time.',
+      links: [['Subscribe', 'https://thehive5dispatch.beehiiv.com']] },
+    quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. Your answers start your Hive Risk Profile\u2122.',
+      links: [['Take the Quick Check', 'https://forms.gle/SapWaQJCXMnXCYEQA']] },
+    call: { k: 'Free 30-minute chat', t: 'Talk it through with us.', p: 'Bring your questions and ask us directly. Pick whoever suits you.',
+      links: [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']] },
+    telegram: { k: 'Community', t: 'Join the hive on Telegram.', p: 'Updates from Uncrypto The Crypto\u2122, straight to your phone.',
+      links: [['Open the Telegram channel', 'https://t.me/uncryptothecrypto']] },
+    social: { k: 'Follow us', t: 'Follow Uncrypto The Crypto\u2122.', p: 'Videos, posts and short lessons on the channels you already use.', chips: true,
+      links: [['YouTube', 'https://www.youtube.com/@BorghiConsulting'], ['Instagram', 'https://www.instagram.com/borghiconsulting/'], ['LinkedIn', 'https://www.linkedin.com/company/borghiconsulting'],
+              ['X', 'https://x.com/BConsulting2B'], ['TikTok', 'https://www.tiktok.com/@uncryptothecrypto'], ['Facebook', 'https://www.facebook.com/uncryptothecrypto']] }
   };
   var d = document, root = d.documentElement.style;
   var gnav = d.querySelector('.gnav'), bar = d.querySelector('.pnav');
@@ -67,35 +80,39 @@
     d.body.appendChild(cf);
   }
 
-  /* ---- one invitation per visit ---- */
+  /* ---- one invitation per page view ---- */
   var page = (location.pathname.split('/').pop() || '').toLowerCase();
-  var kind = PAGES[page];
-  var KEY = 'bc-nudge-until';
-  function blocked() { try { return Date.now() < +(localStorage.getItem(KEY) || 0); } catch (e) { return true; } }
-  function rest() { try { localStorage.setItem(KEY, String(Date.now() + NUDGE_DAYS * 864e5)); } catch (e) {} }
-  if (kind && NUDGES[kind] && !blocked()) {
+  function closed(k) { try { return sessionStorage.getItem('bc-closed-' + k) === '1'; } catch (e) { return false; } }
+  function used(k) { try { return Date.now() < +(localStorage.getItem('bc-used-' + k) || 0); } catch (e) { return false; } }
+  function markClosed(k) { try { sessionStorage.setItem('bc-closed-' + k, '1'); } catch (e) {} }
+  function markUsed(k) { try { localStorage.setItem('bc-used-' + k, String(Date.now() + USED_DAYS * 864e5)); } catch (e) {} }
+  var kind = (PAGES[page] || []).filter(function (k) { return NUDGES[k] && !closed(k) && !used(k); })[0];
+  if (kind) {
     var t0 = Date.now(), shown = false;
     var check = function () {
       if (shown) return;
       var de = d.documentElement, depth = (window.scrollY + window.innerHeight) / de.scrollHeight;
       if (depth < NUDGE_DEPTH || (Date.now() - t0) / 1000 < NUDGE_MIN_SECONDS) return;
-      shown = true; window.removeEventListener('scroll', check); show(NUDGES[kind]);
+      shown = true; window.removeEventListener('scroll', check); clearInterval(timer); show(kind, NUDGES[kind]);
     };
     window.addEventListener('scroll', check, { passive: true });
+    var timer = setInterval(check, 1000);     /* also fires for a reader who stops scrolling */
   }
-  function show(n) {
+  function show(k, n) {
     var box = d.createElement('aside');
-    box.className = 'nudge'; box.setAttribute('aria-label', n.k);
+    box.className = 'nudge nudge-' + k; box.setAttribute('aria-label', n.k);
+    var links = n.links.map(function (l) {
+      return '<a class="' + (n.chips ? 'nudge-chip' : 'nudge-cta') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + (n.chips ? '' : ' <span aria-hidden="true">&rarr;</span>') + '</a>';
+    }).join('');
     box.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">&times;</button>' +
       '<span class="nudge-k">' + n.k + '</span><p class="nudge-t">' + n.t + '</p><p class="nudge-p">' + n.p + '</p>' +
-      '<a class="nudge-cta" href="' + n.href + '" target="_blank" rel="noopener">' + n.cta + ' <span aria-hidden="true">&rarr;</span></a>';
+      '<div class="' + (n.chips ? 'nudge-chips' : 'nudge-ctas') + '">' + links + '</div>';
     d.body.appendChild(box);
     requestAnimationFrame(function () { box.classList.add('on'); });
-    rest();
     var close = function () { box.classList.remove('on'); setTimeout(function () { box.remove(); }, 300); d.removeEventListener('keydown', esc); };
-    var esc = function (e) { if (e.key === 'Escape') close(); };
-    box.querySelector('.nudge-x').addEventListener('click', close);
-    box.querySelector('.nudge-cta').addEventListener('click', function () { setTimeout(close, 200); });
+    var esc = function (e) { if (e.key === 'Escape') { markClosed(k); close(); } };
+    box.querySelector('.nudge-x').addEventListener('click', function () { markClosed(k); close(); });
+    box.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { markUsed(k); setTimeout(close, 200); }); });
     d.addEventListener('keydown', esc);
   }
 
