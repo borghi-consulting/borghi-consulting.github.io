@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-02T04:55:09.429Z",
+  "updated": "2026-12-03T05:30:33.550Z",
   "videos": [
+    {
+      "id": "p6KHTYFr2SE",
+      "title": "Seven Days. Every CORE Asset Red.",
+      "date": 1796199275,
+      "url": "https://www.youtube.com/watch?v=p6KHTYFr2SE",
+      "thumb": "https://i.ytimg.com/vi/p6KHTYFr2SE/mqdefault.jpg"
+    },
     {
       "id": "1tufoNdueWw",
       "title": "Bitcoin just had its worst month since 2022.",
@@ -35,13 +42,6 @@
       "date": 1796011647,
       "url": "https://www.youtube.com/watch?v=mzSAdzneZo0",
       "thumb": "https://i.ytimg.com/vi/mzSAdzneZo0/mqdefault.jpg"
-    },
-    {
-      "id": "Ju8dzZRjwhQ",
-      "title": "AI and Crypto: Same Discipline, Two Worlds",
-      "date": 1795848988,
-      "url": "https://www.youtube.com/watch?v=Ju8dzZRjwhQ",
-      "thumb": "https://i.ytimg.com/vi/Ju8dzZRjwhQ/mqdefault.jpg"
     }
   ]
 }
