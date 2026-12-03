@@ -7,7 +7,7 @@
       pages, Quick Check on Scenarios, Services and About, nothing on Terms and pricing. */
 (function () {
   /* ---- settings ---- */
-  var CF_TOKEN = '';                       /* Cloudflare Web Analytics site token: paste it here */
+  var CF_TOKEN = '3490d048899e4e669366015dfd65bae3';                       /* Cloudflare Web Analytics site token: paste it here */
   var NUDGE_DAYS = 30;                     /* days before an invitation can show again */
   var NUDGE_DEPTH = 0.55;                  /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 15;              /* and at least this long on the page */
@@ -62,7 +62,7 @@
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {
     var cf = d.createElement('script');
-    cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.type = 'module'; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
     d.body.appendChild(cf);
   }
