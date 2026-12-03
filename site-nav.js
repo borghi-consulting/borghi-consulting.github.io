@@ -47,6 +47,17 @@
       if (t) t.style.scrollMarginTop = (top + 14) + 'px';
     });
   }
+  /* a link to a question opens its answer: index.html#faq-quick-check */
+  function openTarget() {
+    if (location.hash.length < 2) return;
+    var el = d.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    var det = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if (det && !det.open) { det.open = true; el.scrollIntoView({ block: 'start' }); }
+  }
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
@@ -71,6 +82,9 @@
     if (!stack.length) back.hidden = true;
   });
 
+
+  /* ---- Ask the hive: the site assistant, loaded after the page ---- */
+  var ah = d.createElement('script'); ah.src = 'ask-hive.js'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {

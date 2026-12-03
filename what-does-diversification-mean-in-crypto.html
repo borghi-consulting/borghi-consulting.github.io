@@ -415,6 +415,15 @@ a:focus-visible,.btn:focus-visible,.cta-big:focus-visible{outline:3px solid var(
 .onpage{margin-top:1.6rem;font-size:.85rem;color:inherit;opacity:.9}
 .onpage a{font-weight:700;color:inherit;margin:0 .35rem}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:2000;padding:.7rem 1rem;background:#111;color:#FFD100;font:700 .85rem/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none}.skip-link:focus{left:1rem;top:.6rem;outline:3px solid #00A3E0;outline-offset:2px}
+.art details.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none}
+.art details.faq-item summary::-webkit-details-marker{display:none}
+.art details.faq-item summary h3{margin:0}
+.art details.faq-item summary::after{content:"+";flex-shrink:0;width:2rem;height:2rem;display:grid;place-items:center;border:1.5px solid var(--ink);font-weight:700;font-size:1.1rem;transition:background .2s,color .2s}
+.art details.faq-item[open] summary::after{content:"\2212";background:var(--ink);color:var(--yellow)}
+.art details.faq-item summary:hover h3{color:var(--azure)}
+.art details.faq-item summary:focus-visible{outline:3px solid var(--azure);outline-offset:4px}
+.art .faq-a{padding:.7rem 3rem 0 0}
+.art .faq-a a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
 </style>
 <style>/* site-footer v1 */
 .gf-groups{max-width:960px;margin:1.2rem auto 2rem;text-align:center}
@@ -526,11 +535,11 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
 
 
   <h2 id="faq">Frequently asked questions</h2>
-  <div class="faq-item"><h3>Is holding many different tokens the same as being diversified?</h3><p>No. If most of them react to the same shifts in sentiment, or all sit on the same platform, one event can still affect all of them. The RBA noted in 2022 that crypto market value is heavily concentrated in a small number of larger assets.</p></div>
-  <div class="faq-item"><h3>Does diversification protect me from losing money?</h3><p>It can reduce the effect of one holding failing, but it does not remove risk or guarantee any outcome. Moneysmart says crypto-assets are high-risk and very volatile, and that you should be prepared to lose everything you put in.</p></div>
-  <div class="faq-item"><h3>Are stablecoins a safe way to diversify?</h3><p>Not automatically. “Stablecoin” describes an aim to hold a steady value, not a guarantee. The RBA noted in 2022 that redemption is not legally guaranteed for some stablecoins and that algorithmic designs are inherently fragile. Moneysmart calls the word a marketing term.</p></div>
-  <div class="faq-item"><h3>How many crypto assets do I need to be diversified?</h3><p>There is no correct number. What matters more is the job each holding does, how the holdings relate to one another, and how and where they are kept.</p></div>
-  <div class="faq-item"><h3>Is the Hive Block Strategy™ financial advice?</h3><p>No. It is an educational framework for organising holdings by purpose. It does not recommend assets or forecast the market, and it is not personal financial advice.</p></div>
+  <details class="faq-item" id="faq-is-holding-many-different-tokens-the-same-as-bei"><summary><h3>Is holding many different tokens the same as being diversified?</h3></summary><div class="faq-a"><p>No. If most of them react to the same shifts in sentiment, or all sit on the same platform, one event can still affect all of them. The RBA noted in 2022 that crypto market value is heavily concentrated in a small number of larger assets.</p></div></details>
+  <details class="faq-item" id="faq-does-diversification-protect-me-from-losing-mone"><summary><h3>Does diversification protect me from losing money?</h3></summary><div class="faq-a"><p>It can reduce the effect of one holding failing, but it does not remove risk or guarantee any outcome. Moneysmart says crypto-assets are high-risk and very volatile, and that you should be prepared to lose everything you put in.</p></div></details>
+  <details class="faq-item" id="faq-are-stablecoins-a-safe-way-to-diversify"><summary><h3>Are stablecoins a safe way to diversify?</h3></summary><div class="faq-a"><p>Not automatically. “Stablecoin” describes an aim to hold a steady value, not a guarantee. The RBA noted in 2022 that redemption is not legally guaranteed for some stablecoins and that algorithmic designs are inherently fragile. Moneysmart calls the word a marketing term.</p></div></details>
+  <details class="faq-item" id="faq-how-many-crypto-assets-do-i-need-to-be-diversifi"><summary><h3>How many crypto assets do I need to be diversified?</h3></summary><div class="faq-a"><p>There is no correct number. What matters more is the job each holding does, how the holdings relate to one another, and how and where they are kept.</p></div></details>
+  <details class="faq-item" id="faq-is-the-hive-block-strategy-financial-advice"><summary><h3>Is the Hive Block Strategy™ financial advice?</h3></summary><div class="faq-a"><p>No. It is an educational framework for organising holdings by purpose. It does not recommend assets or forecast the market, and it is not personal financial advice.</p></div></details>
 
   <h2 id="sources">Where this guide comes from</h2>
   <ul class="bul"><li>ASIC Moneysmart, <a href="https://moneysmart.gov.au/how-to-invest/diversification" rel="noopener">Diversification</a> (accessed 19 November 2026).</li><li>ASIC Moneysmart, <a href="https://moneysmart.gov.au/investment-warnings/crypto-assets" rel="noopener">Crypto assets</a> (accessed 19 November 2026).</li><li>Reserve Bank of Australia, <a href="https://www.rba.gov.au/publications/fsr/2022/oct/pdf/box-a-financial-stability-risks-from-crypto-assets.pdf" rel="noopener">Financial Stability Review, October 2022, Box A: Financial Stability Risks from Crypto-assets</a> (accessed 19 November 2026). Figures and observations are from 2022.</li><li>Our own framework: <a href="services.html#hive-block-strategy">Hive Block Strategy™</a> and <a href="services.html#hive-system">how the system fits together</a>.</li></ul>

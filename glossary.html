@@ -449,6 +449,10 @@ body{padding-top:60px}
 .tag-hive { background: #FFF6CC; color: #111; border: 1px solid #FFD100; }
 .sidebar { top: calc(var(--sc-top, 106px) + 16px); }
 .letter-group { scroll-margin-top: calc(var(--sc-top, 106px) + 12px); }
+.term-card { scroll-margin-top: calc(var(--sc-top, 106px) + 16px); }
+.term-card.flash { animation: termflash 2.2s ease-out; }
+@keyframes termflash { 0%, 30% { background: #FFF6CC; box-shadow: -10px 0 0 #FFD100; } 100% { background: transparent; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .term-card.flash { animation: none; background: #FFF6CC; } }
 </style>
 <style>/* site-footer v1 */
 .gf-groups{max-width:960px;margin:1.2rem auto 2rem;text-align:center}
@@ -676,6 +680,24 @@ function highlight(text, query) {
   return escaped.replace(re, '<mark>$1</mark>');
 }
 
+function slug(n) { return n.toLowerCase().replace(/[™®]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+
+/* open a term from a link: glossary.html#term-flow-block */
+function goToTerm() {
+  if (!location.hash.startsWith('#term-')) return;
+  if (activeFilter !== 'all' || activeSearch) {
+    activeFilter = 'all'; activeSearch = '';
+    const box = document.getElementById('search'); if (box) box.value = '';
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+    render();
+  }
+  const el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  el.scrollIntoView({ block: 'start' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+window.addEventListener('hashchange', goToTerm);
+
 function render() {
   const container = document.getElementById('glossary-container');
   const q = activeSearch.toLowerCase().trim();
@@ -701,7 +723,7 @@ function render() {
     return `<div class="letter-group" id="letter-${l}">
       <div class="letter-heading">${l}</div>
       ${group.map(t => `
-        <div class="term-card" data-tag="${t.tag}">
+        <div class="term-card" data-tag="${t.tag}" id="term-${slug(t.name)}">
           <div class="term-header">
             <span class="term-name">${highlight(t.name, q)}</span>
             <span class="term-tag ${tagClasses[t.tag]}">${tagLabels[t.tag]}</span>
@@ -756,6 +778,7 @@ document.querySelectorAll('.filter-pill').forEach(function (btn) {
 
 var allLink = document.querySelector('.pnav [data-filter="all"]'); if (allLink) allLink.setAttribute('aria-current', 'true');
 render();
+goToTerm();
 </script>
 <script src="site-nav.js" defer></script>
 </body>
