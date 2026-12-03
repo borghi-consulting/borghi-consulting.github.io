@@ -1,0 +1,26 @@
+/* Site navigation, shared by every page: section bar ("On this page"), current section, Back button.
+   Uncrypto The Crypto™ by Borghi Consulting™ */
+.pnav{position:sticky;top:var(--gnav-h,60px);z-index:50;background:rgba(245,247,250,.97);border-bottom:1px solid rgba(0,0,0,.09);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:'DM Sans',system-ui,sans-serif}
+.pnav ul{display:flex;align-items:center;gap:.25rem 1.3rem;max-width:1100px;margin:0 auto;padding:.7rem 2rem;overflow-x:auto;white-space:nowrap;list-style:none;scrollbar-width:thin}
+.pnav li{flex-shrink:0;margin:0;padding:0}
+.pnav li::before,.pnav li::after{content:none!important}
+.pnav a{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:#5f5f5f;border-bottom:2px solid transparent;padding:.2rem 0;line-height:1.4}
+.pnav a:hover,.pnav a[aria-current="true"]{color:#111;border-bottom-color:#FFD100}
+.pnav a:focus-visible{outline:3px solid #00A3E0;outline-offset:3px}
+.pnav .pnav-up a{color:#111;border:1.5px solid #111;padding:.3rem .65rem}
+.pnav .pnav-up a:hover{background:#111;color:#FFD100;border-color:#111}
+.pnav .pnav-sep{width:1px;height:1.2rem;background:rgba(0,0,0,.2)}
+.pnav .pnav-ext a{color:#0081b3}
+.pnav .pnav-ext a::after{content:" \2192"}
+.pnav .pnav-k{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9a9a9a}
+@media(max-width:780px){.pnav ul{padding:.6rem 1.25rem;gap:.25rem 1.1rem}}
+/* Back: returns to the exact point before an in-page jump */
+.sc-back{position:fixed;left:1rem;bottom:1rem;z-index:90;padding:.7rem 1.1rem;background:#FFD100;color:#000;border:2px solid #000;font-family:'Bebas Neue',Impact,sans-serif;font-size:1.05rem;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.sc-back:hover{background:#000;color:#FFD100}
+.sc-back:focus-visible{outline:3px solid #00A3E0;outline-offset:3px}
+.sc-back[hidden]{display:none}
+/* Terms pages: the contents column starts under the two bars */
+@media(min-width:901px){.toc-sidebar{top:var(--sc-top,106px)!important;height:calc(100vh - var(--sc-top,106px))!important}}
+@media print{.pnav,.sc-back{display:none!important}}
+/* Terms pages force their own anchor offset: align it with the two bars */
+.legal-section,.part-header,#toc{scroll-margin-top:calc(var(--sc-top,106px) + 14px)!important}

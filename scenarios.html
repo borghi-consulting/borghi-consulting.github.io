@@ -483,15 +483,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
 .hv-route{display:grid;grid-template-columns:150px 22px 1fr;gap:.4rem;align-items:start;padding:.7rem 0;border-top:1px solid var(--line);font-size:var(--fs-small);line-height:1.6}
 .hv-rn{font-weight:700;letter-spacing:.04em}.hv-ar{font-weight:700}
 /* in-page navigation and start paths */
-.sc-back{position:fixed;left:1rem;bottom:1rem;z-index:90;padding:.7rem 1.1rem;background:var(--yellow);color:var(--black);border:2px solid var(--black);font-family:var(--f-display);font-size:1.05rem;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.sc-back:hover{background:var(--black);color:var(--yellow)}
-.sc-back:focus-visible{outline:3px solid var(--azure);outline-offset:3px}
-.sc-back[hidden]{display:none}
 
-.sc-subnav{position:sticky;top:var(--gnav-h,60px);z-index:50;background:rgba(245,247,250,.97);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.sc-subnav ul{display:flex;gap:.2rem 1.3rem;max-width:1060px;margin:0 auto;padding:.65rem 2rem;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
-.sc-subnav a{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;padding:.2rem 0}
-.sc-subnav a:hover,.sc-subnav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--yellow)}
 main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 .sc-paths{margin-top:2rem}
 .sc-steps{margin:1.2rem 0 0;padding-left:1.3rem;list-style:decimal;max-width:820px}
@@ -501,7 +493,7 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 .sc-cases a:hover,.sc-cases a:focus-visible{background:var(--ink);color:var(--white)}
 .sc-cases b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.3rem;letter-spacing:.05em;line-height:1.15;margin-bottom:.3rem}
 .sc-cases span{display:block;font-size:var(--fs-small);line-height:1.5}
-@media(max-width:780px){.sc-cases{grid-template-columns:1fr}.sc-subnav ul{padding:.6rem 1.25rem}}
+@media(max-width:780px){.sc-cases{grid-template-columns:1fr}}
 /* case histories */
 .sc-t{min-width:520px}
 .sc-t td{text-align:left!important}
@@ -555,6 +547,7 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borghi-consulting.github.io/scenarios.html#page", "url": "https://borghi-consulting.github.io/scenarios.html", "name": "Scenarios: Structure Shown on a Portfolio | Uncrypto The Crypto™", "description": "Three portfolios, one method: how the Hive Block Strategy™ gives a portfolio its structure, set against simple static portfolios.", "inLanguage": "en", "isPartOf": {"@id": "https://borghi-consulting.github.io/#website"}, "publisher": {"@id": "https://borghi-consulting.github.io/#org"}, "breadcrumb": {"@id": "https://borghi-consulting.github.io/scenarios.html#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://borghi-consulting.github.io/scenarios.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://borghi-consulting.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Scenarios: Structure Shown on a Portfolio", "item": "https://borghi-consulting.github.io/scenarios.html"}]}]}
 </script>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -562,7 +555,7 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 <div class="wrap" id="top">
 <main id="main" tabindex="-1">
 <header class="hero"><p class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Scenarios</span></p><p class="hero-eyebrow">UNCRYPTO THE CRYPTO™ — <em>Scenarios</em></p><h1>SCENARIOS</h1><div class="rule"></div><p class="hero-body">Three portfolios, one method. How the Hive Block Strategy™ gives a portfolio its structure, set against simple static portfolios.</p></header>
-<nav class="sc-subnav" aria-label="On this page"><ul><li><a href="#start">Start here</a></li><li><a href="#from-zero">From nothing</a></li><li><a href="#from-existing">Existing portfolio</a></li><li><a href="#method">The method</a></li><li><a href="#comparison">How we compare</a></li><li><a href="#scenario-1">Case 1</a></li><li><a href="#scenario-2">Case 2</a></li><li><a href="#scenario-3">Case 3</a></li><li><a href="#scope">Scope</a></li></ul></nav>
+<nav class="pnav" aria-label="On this page"><ul><li><a href="#start">Start here</a></li><li><a href="#from-zero">From nothing</a></li><li><a href="#from-existing">Existing portfolio</a></li><li><a href="#method">The method</a></li><li><a href="#comparison">How we compare</a></li><li><a href="#scenario-1">Case 1</a></li><li><a href="#scenario-2">Case 2</a></li><li><a href="#scenario-3">Case 3</a></li><li><a href="#scope">Scope</a></li></ul></nav>
 <section class="section" id="intro" aria-labelledby="intro-t"><div class="container"><span class="eyebrow">Introduction</span><h2 id="intro-t">STRUCTURE, SHOWN ON A PORTFOLIO</h2><div class="rule"></div><p class="lead">Most people in crypto don’t lack information. They lack structure. These scenarios show what the Hive Block Strategy™ does about it: it takes a portfolio that grew without a plan and gives every holding a block, a role and a destination. Three portfolios, three starting points, one method, each set against a simple static portfolio so the difference in structure is easy to see.</p><p style="margin-top:1.4rem"><span class="sc-chip">Scenario: for example only</span></p></div></section>
 <section class="section alt" id="start" aria-labelledby="start-t"><div class="container">
 <span class="eyebrow">Start here</span><h2 id="start-t">WHERE DO YOU START?</h2><div class="rule"></div>
@@ -782,18 +775,8 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 </div></footer></div>
 <a class="to-top" href="#top" aria-label="Back to the top">&uarr; Top</a>
 <script>
-(function(){var l=document.querySelectorAll('.sc-subnav a');if(!('IntersectionObserver' in window)||!l.length)return;var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;var k=m[id]||(id.indexOf('scenario-')===0?m[id.split('-').slice(0,2).join('-')]:null);if(!k)return;l.forEach(function(a){a.removeAttribute('aria-current')});k.setAttribute('aria-current','true');if(k.scrollIntoView&&k.parentNode.parentNode.scrollWidth>k.parentNode.parentNode.clientWidth){k.parentNode.parentNode.scrollLeft=k.offsetLeft-20}}})},{rootMargin:'-130px 0px -60% 0px'});
-document.querySelectorAll('main section[id]').forEach(function(s){if(m[s.id])o.observe(s)});})();
+
 (function(){
-/* measure the fixed header and the page bar so the sticky bars stack exactly */
-function fit(){var g=document.querySelector('.gnav'),n=document.querySelector('.sc-subnav');if(!g||!n)return;var r=document.documentElement.style;r.setProperty('--gnav-h',g.offsetHeight+'px');r.setProperty('--sc-top',(g.offsetHeight+n.offsetHeight)+'px');}
-fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
-/* Back: return to the exact point before an in-page jump */
-var b=document.createElement('button');b.type='button';b.className='sc-back';b.hidden=true;b.innerHTML='&larr; Back';b.setAttribute('aria-label','Back to where you were');document.body.appendChild(b);
-var st=[];
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;st.push(window.scrollY);if(st.length>20)st.shift();b.hidden=false;});
-b.addEventListener('click',function(){if(!st.length)return;var y=st.pop();window.scrollTo({top:y,behavior:'smooth'});if(!st.length)b.hidden=true;});
 /* current part inside each case history */
 if(!('IntersectionObserver' in window))return;
 document.querySelectorAll('.sc-casenav').forEach(function(nav){var links=nav.querySelectorAll('a'),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
@@ -801,5 +784,6 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInter
 Object.keys(map).forEach(function(id){var h=document.getElementById(id);if(h)o.observe(h)});});
 })();
 </script>
+<script src="site-nav.js" defer></script>
 </body>
 </html>

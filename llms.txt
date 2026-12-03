@@ -18,7 +18,7 @@
 - [Free tools](https://borghi-consulting.github.io/tools.html): the three free tools
 - [Live converter and price history](https://borghi-consulting.github.io/uncrypto_live_and_history.html): free tool
 - [Gain / Loss Symmetry Calculator](https://borghi-consulting.github.io/gain_loss_calculator.html): free tool
-- [Crypto glossary](https://borghi-consulting.github.io/glossary.html): plain-language definitions
+- [Crypto glossary](https://borghi-consulting.github.io/glossary.html): plain-language definitions of crypto terms and of the Hive Block Strategy™ method
 - [Terms and privacy, Uncrypto The Crypto™](https://borghi-consulting.github.io/terms_UtC.html)
 - [Terms and privacy, Managing The Management™](https://borghi-consulting.github.io/terms_MtM.html)
 
