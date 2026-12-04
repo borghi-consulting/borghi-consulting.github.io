@@ -1,0 +1,9 @@
+// Cloudflare Workers static-assets config for the Borghi Consulting site.
+// GitHub stays the source of truth: every push to main is deployed by Workers Builds.
+{
+  "name": "borghi-consulting",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./"
+  }
+}

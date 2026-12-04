@@ -1,0 +1,6 @@
+# Files that must not be published on Cloudflare (same syntax as .gitignore).
+.git
+.github
+wrangler.jsonc
+.assetsignore
+nft-collection.json
