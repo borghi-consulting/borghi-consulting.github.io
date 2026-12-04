@@ -3,7 +3,7 @@
    built from the published pages and loaded only when someone opens the panel. */
 (function () {
   var d = document;
-  var BEES = ['bee-alessandro.webp', 'bee-giulia.webp'];
+  var BEES = ['/bee-alessandro.webp', '/bee-giulia.webp'];
   var LINKS = {
     converter: 'uncrypto_live_and_history#converter', history: 'uncrypto_live_and_history#history',
     quick: 'https://forms.gle/SapWaQJCXMnXCYEQA',
@@ -69,7 +69,7 @@
   function load() {
     if (idx) return Promise.resolve(idx);
     if (loading) return loading;
-    loading = fetch('search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    loading = fetch('/search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       idx = j.entries.map(function (e) {
         e._ti = tokens(e.ti); e._tx = tokens(e.x + ' ' + (e.k || '')); e._nt = norm(e.ti);
         return e;
@@ -125,7 +125,7 @@
     return row;
   }
   function typing() { var r = say('<span class="ah-dots" aria-label="Looking through the site"><i></i><i></i><i></i></span>'); beeTurn = 1 - beeTurn; return r; }
-  function link(u, t, ext, sub) { return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + ' <span aria-hidden="true">&rarr;</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>'; }
+  function link(u, t, ext, sub) { if (!/^(https?:|mailto:|\/)/.test(u)) u = '/' + u; return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + ' <span aria-hidden="true">&rarr;</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>'; }
 
   function answer(q) {
     say(esc(q), 'me');

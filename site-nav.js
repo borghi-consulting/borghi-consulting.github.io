@@ -60,8 +60,31 @@
     var det = el.tagName === 'DETAILS' ? el : el.closest('details');
     if (det && !det.open) { det.open = true; el.scrollIntoView({ block: 'start' }); }
   }
+  /* keep a linked section in place while fonts and images finish loading:
+     the browser jumps once, then the layout can still move under it */
+  var settleTimer = null, userMoved = false;
+  function settle(delay) {
+    if (location.hash.length < 2) return;
+    var el = d.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    clearTimeout(settleTimer); userMoved = false;
+    var end = Date.now() + 2500;
+    (function tick() {
+      if (userMoved) return;
+      var want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      var top = el.getBoundingClientRect().top;
+      var atBottom = window.innerHeight + window.scrollY >= d.documentElement.scrollHeight - 2;
+      if (Math.abs(top - want) > 6 && !(atBottom && top > want)) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (Date.now() < end) settleTimer = setTimeout(tick, 200);
+    })();
+  }
+  ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true });
+  });
   openTarget();
-  window.addEventListener('hashchange', openTarget);
+  window.addEventListener('hashchange', function () { openTarget(); setTimeout(settle, 700); });
+  window.addEventListener('load', function () { settle(); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { settle(); });
 
   fit();
   window.addEventListener('resize', fit);
@@ -89,7 +112,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261204b'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261204c'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {

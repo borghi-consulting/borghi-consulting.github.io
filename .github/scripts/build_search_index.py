@@ -15,7 +15,7 @@ def url(page):  # clean URLs: about.html -> about, index.html -> /
     return '/' if page == 'index.html' else page[:-5]
 
 
-SKIP_IDS = {'top', 'main', 'ask', 'toc', 'glossary-tools'}
+SKIP_IDS = {'top', 'main', 'ask', 'toc', 'glossary-tools', 'menu', 'alpha-index', 'glossary-container', 'no-results'}
 
 
 def text(fragment):
@@ -31,6 +31,16 @@ def snippet(t, n=300):
     cut = t[:n]
     end = max(cut.rfind('. '), cut.rfind('? '), cut.rfind('! '))
     return (cut[:end + 1] if end > 120 else cut.rsplit(' ', 1)[0] + '…').strip()
+
+
+def inner(src, pos, tag):
+    """Content of the element whose opening tag ends at pos, up to its matching closing tag."""
+    depth = 1
+    for t in re.finditer(r'<(/?)%s\b[^>]*>' % tag, src[pos:]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return src[pos:pos + t.start()]
+    return src[pos:pos + 20000]
 
 
 def slug(name):
@@ -59,23 +69,35 @@ for page, label in PAGES.items():
     for fid, q, a in re.findall(r'<details class="faq-item" id="([^"]+)"><summary><h3>(.*?)</h3></summary>(.*?)</details>', main, re.S):
         a = re.sub(r'(\s*<a [^>]*>[^<]*</a>\.?\s*)+(</p>)?\s*(</div>)?\s*$', '', a.strip())   # drop the closing "Read more" style links
         entries.append({'t': 'faq', 'ti': text(q), 'x': text(a), 'u': ('/#' + fid) if page == 'index.html' else f'{url(page)}#{fid}', 'p': label})
-    # sections with an id and a heading
+    # sections with an id and their own heading (the heading must sit inside the element,
+    # before any nested block with its own id, so a link never lands on the wrong part)
     for m in re.finditer(r'<(section|div)\b[^>]*\bid="([^"]+)"[^>]*>', main):
-        sid = m.group(2)
+        tag, sid = m.group(1), m.group(2)
         if sid in SKIP_IDS or sid.startswith(('faq-', 'term-', 'scenario-1-', 'scenario-2-', 'scenario-3-', 'letter-')):
             continue
-        start = m.end()
-        nxt = re.search(r'<(section|div)\b[^>]*\bclass="[^"]*\b(section|legal-section|part-header)\b[^"]*"[^>]*\bid="', main[start:])
-        body = main[start:start + (nxt.start() if nxt else 20000)]
-        h = re.search(r'<h[23][^>]*>(.*?)</h[23]>', body, re.S)
+        body = inner(main, m.end(), tag)
+        child = re.search(r'<(section|div)\b[^>]*\bid="', body)
+        own = body[:child.start()] if child else body
+        h = re.search(r'<h[23][^>]*>(.*?)</h[23]>', own, re.S)
         if not h:
             continue
         title = text(h.group(1))
-        eyebrow = re.search(r'class="eyebrow">(.*?)</span>', body[:600], re.S)
+        eyebrow = re.search(r'class="eyebrow">(.*?)</span>', own[:h.start()], re.S)
         rest = text(body[h.end():])
         if len(rest) < 40:
             continue
         entries.append({'t': 'section', 'ti': title, 'x': snippet(rest), 'u': ('/#' + sid) if page == 'index.html' else f'{url(page)}#{sid}', 'p': label, 'k': text(eyebrow.group(1)) if eyebrow else ''})
+    # headings that carry their own id (long-form guides): text runs to the next h2
+    for m in re.finditer(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>(.*?)(?=<h2\b|</main>|<footer\b|$)', main, re.S):
+        sid = m.group(1)
+        if sid in SKIP_IDS or sid in ('faq', 'sources') or sid.endswith('-t'):
+            continue
+        if any(e['p'] == label and e['ti'] == text(m.group(2)) for e in entries):
+            continue  # the section that holds this heading is already indexed
+        rest = text(m.group(3))
+        if len(rest) < 40:
+            continue
+        entries.append({'t': 'section', 'ti': text(m.group(2)), 'x': snippet(rest), 'u': f'{url(page)}#{sid}', 'p': label, 'k': ''})
     # the page itself
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     dsc = re.search(r'<meta name="description" content="([^"]*)"', s)
