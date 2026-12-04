@@ -42,16 +42,14 @@ def main():
     count_word = WORDS.get(n, str(n))
 
     facts = [
-        ("Collection", data["collection"]),
-        ("Created by", "Borghi Consulting&trade;"),
-        ("Network", esc(data["chain"])),
-        ("Characters", str(n)),
-        ("Edition", esc(data["edition"])),
-        ("Available now", "%d of each character" % avail),
-        ("Created", esc(data["created"])),
+        ("Collection", esc(data["collection"]), "#seals", "See the seals"),
+        ("Characters", str(n), "#seals", "Meet them"),
+        ("Network", esc(data["chain"]), "glossary.html#term-ethereum-eth", "What is Ethereum?"),
+        ("Edition", "Limited", "#nft-unique", "What this means"),
     ]
-    facts_html = '<dl class="nft-facts">' + "".join(
-        "<div><dt>%s</dt><dd>%s</dd></div>" % (k, v if "&trade;" in v else esc(v)) for k, v in facts) + "</dl>"
+    facts_html = '<div class="nft-facts" role="group" aria-label="The collection at a glance">' + "".join(
+        '<a class="nft-fact" href="%s"><span class="nf-k">%s</span><span class="nf-v">%s</span><span class="nf-go">%s <span aria-hidden="true">&rarr;</span></span></a>' % (href, k, v, go)
+        for k, v, href, go in facts) + "</div>"
 
     cards = []
     for it in items:
