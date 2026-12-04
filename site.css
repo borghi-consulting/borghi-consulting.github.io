@@ -4,13 +4,14 @@
    Version it like the other shared files: site.css?v=YYYYMMDDx */
 
 :root{
-  --r-xs:6px;       /* chips, small buttons, inputs */
-  --r-sm:10px;      /* buttons, list rows */
-  --r-md:14px;      /* cards and panels */
-  --r-lg:20px;      /* large boxes */
+  --r-xs:8px;       /* small elements */
+  --r-sm:14px;      /* list rows */
+  --r-md:22px;      /* cards and panels */
+  --r-lg:28px;      /* large boxes */
+  --r-pill:999px;   /* every button */
   --soft-line:rgba(17,17,17,.08);
-  --sh-1:0 1px 2px rgba(17,17,17,.04),0 6px 18px rgba(17,17,17,.06);
-  --sh-2:0 2px 4px rgba(17,17,17,.05),0 14px 34px rgba(17,17,17,.10);
+  --sh-1:none;
+  --sh-2:0 18px 40px rgba(17,17,17,.10);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 
@@ -36,7 +37,8 @@
 .rule-box,.about-quote,.pb-grid li{border-radius:0 var(--r-sm) var(--r-sm) 0}
 
 /* ---- buttons and links styled as buttons ---- */
-.btn,.cta-big,.plan-cta,.nudge-cta,a.bk,.art a.bk{border-radius:var(--r-sm)}
+.btn,.cta-big,.plan-cta,.nudge-cta,a.bk,.art a.bk,.gnav-links a.gnav-cta{border-radius:var(--r-pill)}
+.cta-big,.plan-cta{padding-left:1.4rem;padding-right:1.4rem}
 .btn,.cta-big,.plan-cta,a.bk{transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s var(--ease)}
 @media (hover:hover){.btn:hover,.cta-big:hover,.plan-cta:hover,a.bk:hover{transform:translateY(-1px);box-shadow:var(--sh-1)}}
 .chips li,.nudge-chip,.rv-badge{border-radius:999px}
@@ -45,7 +47,7 @@
 /* ---- menus and list rows ---- */
 .menu-list a{border-radius:var(--r-sm);border-color:var(--soft-line);box-shadow:0 1px 2px rgba(17,17,17,.04)}
 .chan a{border-radius:var(--r-sm);border-width:1px;border-color:var(--soft-line);box-shadow:0 1px 2px rgba(17,17,17,.04)}
-.gnav-links a.gnav-cta,.nav-menu,.gnav-burger{border-radius:var(--r-xs)}
+.nav-menu,.gnav-burger{border-radius:var(--r-pill)}
 .gnav-links{border-radius:0 0 var(--r-md) var(--r-md)}
 
 /* ---- video cards ---- */
@@ -81,3 +83,14 @@
 @media (prefers-reduced-motion:reduce){
   .card,.rv,.ch,.steps3 li,.hde li,.plan,.btn,.cta-big,.plan-cta,a.bk,.yt-card{transition:none!important;transform:none!important}
 }
+
+/* ---- v2: flat surfaces, bigger and tighter headlines ---- */
+.card,.layer:not(.dk),.ch,.stage,.steps3 li,.hde li,.rv,.menu-box,.plan:not(.feat):not(.plan-plus),.yt-card,.glance,.cmp-wrap{border-color:transparent;background-color:#fff}
+.alt .card,.alt .layer:not(.dk),.alt .rv{background-color:#fff}
+h2{letter-spacing:.01em!important}
+@media (min-width:900px){section h2{font-size:clamp(2.8rem,4.6vw,4.4rem)}}
+/* on white sections the cards take a light grey fill, so they never vanish */
+.alt .card:not(.dk2),.alt .layer:not(.dk),.alt .rv,.alt .ch,.alt .stage,.alt .steps3 li,.alt .hde li,.alt .plan:not(.feat):not(.plan-plus),.alt .yt-card,.alt .glance,.alt .menu-box{background-color:#F1F3F6}
+.alt .chan a,.alt .menu-list a,.alt .private{background-color:#fff;border-color:transparent}
+.alt .cmp-wrap{background-color:#F1F3F6}
+.plans .plan.plan-plus{border-color:transparent;background:#FFF4C2}
