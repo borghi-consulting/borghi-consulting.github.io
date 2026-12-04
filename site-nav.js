@@ -2,7 +2,9 @@
    1. Measures the fixed header and the section bar so sticky elements stack exactly.
    2. Highlights the section you are in.
    3. "Back" returns to the exact point before an in-page jump.
-   4. Cookie-free visit statistics (Cloudflare Web Analytics), on once CF_TOKEN is set.
+   4. Cookie consent: a first-visit banner and a "Cookie settings" panel. Visit statistics
+      (Cloudflare Web Analytics) load only after an opt-in; remembering invitations for
+      30 days needs the "preferences" opt-in. The choice is kept 12 months.
    5. One invitation per page view, chosen by the page: newsletter, Quick Check, 30-minute
       chat, Telegram or social. Closed: it rests until the browser closes. Used: it rests
       30 days. Other invitations keep showing. Nothing on the Terms pages. */
@@ -114,20 +116,75 @@
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
   var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261204c'; ah.defer = true; d.body.appendChild(ah);
 
-  /* ---- cookie-free statistics ---- */
-  if (CF_TOKEN) {
+  /* ---- cookie consent ---- */
+  var CONSENT_KEY = 'bc-consent', CONSENT_DAYS = 365, consent = null;
+  try { consent = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); } catch (e) {}
+  if (consent && !(consent.v === 1 && Date.now() < consent.until)) consent = null;
+  var cfLoaded = false;
+  function loadStats() {
+    if (cfLoaded || !CF_TOKEN) return; cfLoaded = true;
     var cf = d.createElement('script');
     cf.type = 'module'; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
     d.body.appendChild(cf);
   }
+  function saveConsent(stats, prefs) {
+    var hadStats = consent && consent.stats;
+    consent = { v: 1, stats: !!stats, prefs: !!prefs, until: Date.now() + CONSENT_DAYS * 864e5 };
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(consent)); } catch (e) {}
+    if (!prefs) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('bc-used-') === 0) localStorage.removeItem(k); }); } catch (e) {} }
+    if (stats) loadStats();
+    if (hadStats && !stats) location.reload();     /* a loaded statistics script stops only with a reload */
+    startNudges();
+  }
+  function consentUI(open) {
+    var old = d.querySelector('.cc'); if (old) old.remove();
+    var box = d.createElement('section');
+    box.className = 'cc' + (open ? ' cc-open' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'cc-t');
+    var st = consent ? consent.stats : false, pr = consent ? consent.prefs : false;
+    box.innerHTML = '<p class="cc-t" id="cc-t">Cookies and your privacy</p>' +
+      '<p class="cc-p">We use what the site needs to work. With your OK we also count visits (Cloudflare Web Analytics, no advertising, no cross-site tracking) and remember the invitations you have used. ' +
+      '<a href="/terms_UtC#s36">Privacy Policy, section 36</a>.</p>' +
+      '<div class="cc-opts">' +
+      '<label class="cc-o"><input type="checkbox" checked disabled><span><b>Necessary</b> Always on: your cookie choice and the site assistant.</span></label>' +
+      '<label class="cc-o"><input type="checkbox" name="stats"' + (st ? ' checked' : '') + '><span><b>Statistics</b> Anonymous visit counts.</span></label>' +
+      '<label class="cc-o"><input type="checkbox" name="prefs"' + (pr ? ' checked' : '') + '><span><b>Preferences</b> Remember invitations you used for 30 days.</span></label></div>' +
+      '<div class="cc-b"><button type="button" class="cc-btn cc-all">Accept all</button><button type="button" class="cc-btn cc-min">Necessary only</button>' +
+      '<button type="button" class="cc-btn cc-save">Save my choice</button><button type="button" class="cc-link cc-more" aria-expanded="false">Choose</button></div>';
+    d.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add('on'); });
+    var done = function (a, b) { saveConsent(a, b); box.classList.remove('on'); setTimeout(function () { box.remove(); }, 300); };
+    box.querySelector('.cc-all').addEventListener('click', function () { done(true, true); });
+    box.querySelector('.cc-min').addEventListener('click', function () { done(false, false); });
+    box.querySelector('.cc-save').addEventListener('click', function () {
+      done(box.querySelector('[name=stats]').checked, box.querySelector('[name=prefs]').checked);
+    });
+    box.querySelector('.cc-more').addEventListener('click', function () { box.classList.add('cc-open'); this.setAttribute('aria-expanded', 'true'); });
+    if (open) box.querySelector('[name=stats]').focus();
+  }
+  window.bcCookieSettings = function () { consentUI(true); };
+  d.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-cookie-settings]');
+    if (t) { e.preventDefault(); consentUI(true); }
+  });
+  var foot = d.querySelector('footer');
+  if (foot && !d.querySelector('[data-cookie-settings]')) {
+    var cs = d.createElement('p'); cs.className = 'cc-foot';
+    cs.innerHTML = '<button type="button" data-cookie-settings>Cookie settings</button>';
+    foot.appendChild(cs);
+  }
+  if (consent) { if (consent.stats) loadStats(); } else consentUI(false);
 
   /* ---- one invitation per page view ---- */
   var page = (location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');  /* clean URLs: /about and /about.html */
   function closed(k) { try { return sessionStorage.getItem('bc-closed-' + k) === '1'; } catch (e) { return false; } }
-  function used(k) { try { return Date.now() < +(localStorage.getItem('bc-used-' + k) || 0); } catch (e) { return false; } }
+  function store() { return consent && consent.prefs ? localStorage : sessionStorage; }   /* 30-day memory only with the preferences opt-in */
+  function used(k) { try { return Date.now() < +(store().getItem('bc-used-' + k) || 0); } catch (e) { return false; } }
   function markClosed(k) { try { sessionStorage.setItem('bc-closed-' + k, '1'); } catch (e) {} }
-  function markUsed(k) { try { localStorage.setItem('bc-used-' + k, String(Date.now() + USED_DAYS * 864e5)); } catch (e) {} }
+  function markUsed(k) { try { store().setItem('bc-used-' + k, String(Date.now() + USED_DAYS * 864e5)); } catch (e) {} }
+  var nudgesOn = false;
+  function startNudges() {
+  if (nudgesOn) return; nudgesOn = true;
   var kind = (PAGES[page] || []).filter(function (k) { return NUDGES[k] && !closed(k) && !used(k); })[0];
   if (kind) {
     var t0 = Date.now(), shown = false;
@@ -140,6 +197,8 @@
     window.addEventListener('scroll', check, { passive: true });
     var timer = setInterval(check, 1000);     /* also fires for a reader who stops scrolling */
   }
+  }
+  if (consent) startNudges();               /* otherwise it starts once the cookie choice is made */
   function show(k, n) {
     var box = d.createElement('aside');
     box.className = 'nudge nudge-' + k; box.setAttribute('aria-label', n.k);
