@@ -30,6 +30,10 @@ def region(text, name, body):
     return pat.sub(lambda m: m.group(1) + "\n" + body + "\n" + m.group(2), text)
 
 
+def item_url(data, it):
+    return "https://opensea.io/item/ethereum/%s/%d" % (data["contract"], it["token_id"])
+
+
 def main():
     data = json.loads((ROOT / "nft-collection.json").read_text(encoding="utf-8"))
     items = data["items"]
@@ -62,9 +66,10 @@ def main():
             '<article class="nft-card" id="%s" style="--c:%s">'
             '<div class="nft-tile"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></div>'
             '<div class="nft-body"><h3>%s</h3>%s<dl class="nft-traits">%s</dl>'
-            '<details><summary>Read the story</summary>%s</details></div></article>'
+            '<details><summary>Read the story</summary>%s</details>'
+            '<a class="nft-link" href="%s" target="_blank" rel="noopener" aria-label="View %s on OpenSea (opens in a new tab)">View on OpenSea <span aria-hidden="true">&rarr;</span></a></div></article>'
             % (esc(it["slug"]), esc(it["bg"]), esc(it["image"]), it["width"], it["height"], esc(it["alt"]),
-               esc(it["name"]), tagline, traits, story))
+               esc(it["name"]), tagline, traits, story, esc(item_url(data, it)), esc(it["name"])))
     cards_html = '<div class="nft-grid">' + "".join(cards) + "</div>"
 
     page = "%s/collection.html" % SITE
@@ -85,7 +90,7 @@ def main():
                  {"@type": "ListItem", "position": i + 1, "item": {
                      "@type": "VisualArtwork", "@id": "%s#%s" % (page, it["slug"]), "name": it["name"],
                      "description": " ".join(([it["tagline"]] if it.get("tagline") else []) + it["story"][:1]),
-                     "image": "%s/%s" % (SITE, it["image"]), "creator": {"@id": SITE + "/#org"},
+                     "url": item_url(data, it), "image": "%s/%s" % (SITE, it["image"]), "creator": {"@id": SITE + "/#org"},
                      "artform": "Digital illustration"}}
                  for i, it in enumerate(items)]},
         ],
