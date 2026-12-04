@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-03T05:30:33.550Z",
+  "updated": "2026-12-04T06:15:53.231Z",
   "videos": [
+    {
+      "id": "FJOgn_3jUyM",
+      "title": "Bitcoin Fell 13.5% Over a Warning",
+      "date": 1796359089,
+      "url": "https://www.youtube.com/watch?v=FJOgn_3jUyM",
+      "thumb": "https://i.ytimg.com/vi/FJOgn_3jUyM/mqdefault.jpg"
+    },
+    {
+      "id": "Fnsj7_kaJEc",
+      "title": "Fifth Rate Rise. Same Books?",
+      "date": 1796352091,
+      "url": "https://www.youtube.com/watch?v=Fnsj7_kaJEc",
+      "thumb": "https://i.ytimg.com/vi/Fnsj7_kaJEc/mqdefault.jpg"
+    },
     {
       "id": "p6KHTYFr2SE",
       "title": "Seven Days. Every CORE Asset Red.",
@@ -28,20 +42,6 @@
       "date": 1796100567,
       "url": "https://www.youtube.com/watch?v=Yp-wmrKSbDo",
       "thumb": "https://i.ytimg.com/vi/Yp-wmrKSbDo/mqdefault.jpg"
-    },
-    {
-      "id": "-DbwKMuRMRs",
-      "title": "Where is everything?",
-      "date": 1796014120,
-      "url": "https://www.youtube.com/watch?v=-DbwKMuRMRs",
-      "thumb": "https://i.ytimg.com/vi/-DbwKMuRMRs/mqdefault.jpg"
-    },
-    {
-      "id": "mzSAdzneZo0",
-      "title": "Five Rate Rises",
-      "date": 1796011647,
-      "url": "https://www.youtube.com/watch?v=mzSAdzneZo0",
-      "thumb": "https://i.ytimg.com/vi/mzSAdzneZo0/mqdefault.jpg"
     }
   ]
 }
