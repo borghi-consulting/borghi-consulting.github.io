@@ -1,0 +1,256 @@
+{
+ "collection": "Naughty Seal",
+ "slug": "naughty-seal",
+ "url": "https://opensea.io/collection/naughty-seal",
+ "chain": "Ethereum",
+ "created": "October 2024",
+ "edition_size": 50,
+ "items": [
+  {
+   "slug": "seal-train",
+   "name": "Seal Train",
+   "bg": "#F9DF70",
+   "tagline": "Frost-Pumped. Penguin-Lifting. Arctic Legend.",
+   "story": [
+    "Brace yourself for Seal Train, the frosty gym freak who pumps iron on ice. Perched on a slick slab, he lifts a barbell in one flipper and a squirming penguin in the other because why not?",
+    "With a wink, a grin, and biceps glistening under the northern lights, he turns every rep into a spectacle. Muscle? Check. Mischief? Double check. This beast never skips iceberg day."
+   ],
+   "traits": {
+    "Flipper skill": "Dual Lift (Barbell + Penguin)",
+    "Mood": "Cocky & Cold",
+    "Habitat": "Iceberg Gymnasium",
+    "Special move": "Arctic Flexplosion"
+   },
+   "image": "nft/seal-train.webp",
+   "width": 475,
+   "height": 474,
+   "alt": "Seal Train, a cartoon seal in a flat cap and tank top, lifting a kettlebell with a penguin on it"
+  },
+  {
+   "slug": "wrench-whisperer",
+   "name": "Wrench Whisperer",
+   "bg": "#EC71B1",
+   "tagline": "Bold. Brilliant. Bolted.",
+   "story": [
+    "With grease on her flippers and brilliance in her blood. Born where rust reigns and engines groan, she's not here to ask how it broke she's here to make it better than new.",
+    "Every rig she touches runs smoother, louder, and with a little extra bite.",
+    "Whether it's a leaking pipeline or a leaky excuse, she'll tighten it up and shut it down."
+   ],
+   "traits": {
+    "Flipper skill": "One-Wrench Revamp",
+    "Mood": "Sharp & Unapologetic",
+    "Habitat": "Deep Sea Docks",
+    "Special move": "Turbo Torque Slam"
+   },
+   "image": "nft/wrench-whisperer.webp",
+   "width": 462,
+   "height": 706,
+   "alt": "Wrench Whisperer, a cartoon seal in a hard hat and green work shirt holding a wrench"
+  },
+  {
+   "slug": "seal-pirate",
+   "name": "Seal Pirate",
+   "bg": "#4295AF",
+   "tagline": "Scourge of the Icy Seas",
+   "story": [
+    "Hoist the sails Seal Pirate's on deck and he's not here to parley. This slick outlaw scans the horizon with battered binoculars, hunting whatever glitters. He doesn't follow treasure maps he burns them.",
+    "Hook in flipper, grin locked in, and tales of cold-water heists on his back. Gold? He takes it. Glory? He lives it. Your loot? Say goodbye."
+   ],
+   "traits": {
+    "Flipper skill": "Hook Swipe & Scope Scan",
+    "Mood": "Rowdy & Ruthless",
+    "Habitat": "Frostbite Bay",
+    "Special move": "Arctic Plunderstorm"
+   },
+   "image": "nft/seal-pirate.webp",
+   "width": 446,
+   "height": 457,
+   "alt": "Seal Pirate, a cartoon seal with a pirate hat, eye patch, red bandana and a hook"
+  },
+  {
+   "slug": "rolling-rogue",
+   "name": "Rolling Rogue",
+   "bg": "#E93F25",
+   "tagline": "",
+   "story": [
+    "Silent on entry. Savage in the scramble. Esca flows like water but chokes like a vice. Draped in a weathered white gi and a black belt worn thin by wars on the mat, he's calm, coiled, and always five moves ahead.",
+    "He doesn't talk. He transitions. He doesn't flex. He finishes. Eyes locked. Posture perfect. Every breath deliberate. This seal rolls with purpose, honor, and pressure you don't want to feel."
+   ],
+   "traits": {
+    "Flipper skill": "No-Gi Neck Snare",
+    "Mood": "Stoic & Surgical",
+    "Habitat": "Tatami + Tidebreak",
+    "Special move": "Seal Hook Reversal"
+   },
+   "image": "nft/rolling-rogue.webp",
+   "width": 413,
+   "height": 522,
+   "alt": "Rolling Rogue, a cartoon seal in a white judo gi and black belt, kneeling in a ready stance"
+  },
+  {
+   "slug": "silent-interrogater",
+   "name": "Silent Interrogater",
+   "bg": "#7F31D8",
+   "tagline": "Sharp. Silent. Relentless.",
+   "story": [
+    "The fedora's sharp. The stare's sharper. He walks the alleys of Web3 with a trench coat full of secrets and a magnifying glass that sees through lies and ledger entries alike.",
+    "Once part of a forgotten task force, he now works alone tracking scammers, hunting seed phrases, exposing the shadows behind every smiling PFP. No badge. No backup. Just questions you don't want asked."
+   ],
+   "traits": {
+    "Flipper skill": "Forensic Breakdown",
+    "Mood": "Silent & Suspicious",
+    "Habitat": "Blockchain Backstreets",
+    "Special move": "Ledger Lockdown"
+   },
+   "image": "nft/silent-interrogater.webp",
+   "width": 413,
+   "height": 494,
+   "alt": "Silent Interrogater, a cartoon seal detective in a fedora and yellow trench coat holding a magnifying glass"
+  },
+  {
+   "slug": "healing-hurricane",
+   "name": "Healing Hurricane",
+   "bg": "#F1A93B",
+   "tagline": "Grace. Grit. Glow.",
+   "story": [
+    "Scrubs on, sass loaded she is calm and the storm. Platinum-blonde precision meets whirlwind energy in this seal who heals, handles, and holds it all together (barely, but beautifully).",
+    "She balances tantrums, trauma, and TikToks with nurse-grade stamina and influencer-grade flair. Whether she's calming nervous systems or calling out BS, and always showing up raw, radiant, and ready to roll."
+   ],
+   "traits": {
+    "Flipper skill": "Triple-Triage Tempo",
+    "Mood": "Grounded & Glorious",
+    "Habitat": "Hospital Hallways + Insta Stories",
+    "Special move": "Code Sass Red"
+   },
+   "image": "nft/healing-hurricane.webp",
+   "width": 415,
+   "height": 849,
+   "alt": "Healing Hurricane, a cartoon seal nurse with blonde hair, blue scrubs and a clipboard"
+  },
+  {
+   "slug": "grudge",
+   "name": "Grudge",
+   "bg": "#6DE5B9",
+   "tagline": "Stubborn. Scorned. Unstoppable.",
+   "story": [
+    "Once the backbone of undersea construction, now the face of cold-blooded comeback. Grudge isn't just swinging a hammer he's rewriting the plans in pure spite.",
+    "Cut from the crew that stole his dreams, he now stomps across abandoned sites, every nail he drives echoing with payback.",
+    "He doesn't build by the rules anymore. He builds on rage. And every strike brings him closer to revenge."
+   ],
+   "traits": {
+    "Flipper skill": "Hammer Slam Justice",
+    "Mood": "Bitter & Unbreakable",
+    "Habitat": "Abandoned Deepwater Sites",
+    "Special move": "Blueprint Breakdown"
+   },
+   "image": "nft/grudge.webp",
+   "width": 438,
+   "height": 491,
+   "alt": "Grudge, a scowling cartoon seal in a hard hat and orange overalls holding a hammer"
+  },
+  {
+   "slug": "glam-hustler",
+   "name": "Glam Hustler",
+   "bg": "#BABDEA",
+   "tagline": "Stylish. Savage. Strategic.",
+   "story": [
+    "She lifts, she builds, she blends her greens with goals—Multitasking maven who runs on healthy shacks and unapologetic ambition.",
+    "She navigates workouts, work calls, and toddler meltdowns like she's headlining a morning show. Her brow stays arched, her content stays viral, and her hustle never drops the beat.",
+    "She doesn't chase balance she defines it."
+   ],
+   "traits": {
+    "Flipper skill": "Multitask Mayhem",
+    "Mood": "Fierce & Flawless",
+    "Habitat": "Home-Gym Headquarters",
+    "Special move": "Glam Slam Surge"
+   },
+   "image": "nft/glam-hustler.webp",
+   "width": 448,
+   "height": 575,
+   "alt": "Glam Hustler, a cartoon seal with red hair in a pink workout set sipping a green smoothie"
+  },
+  {
+   "slug": "blazing-guardian",
+   "name": "Blazing Guardian",
+   "bg": "#75FBFD",
+   "tagline": "Relentless. Scorched. Unstoppable.",
+   "story": [
+    "When chaos ignites, Seal Inferno charges in no questions, just action. Draped in scorched red gear and clutching a battle-worn axe, he moves through flames like they owe him something.",
+    "His snarl? Not rage—focus. His silence? Louder than sirens. From the blockchain firestorm of '23 to the ash of fallen crypto empires, he's seen it all… and kept going.",
+    "He protects what's his and burns the rest."
+   ],
+   "traits": {
+    "Flipper skill": "Axe Precision",
+    "Mood": "Intense & Unforgiving",
+    "Habitat": "Fire Zones & Fallout Sites",
+    "Special move": "Firewall Fury"
+   },
+   "image": "nft/blazing-guardian.webp",
+   "width": 422,
+   "height": 496,
+   "alt": "Blazing Guardian, a cartoon seal firefighter in a yellow helmet and red gear holding an axe"
+  },
+  {
+   "slug": "ruthless-remedy",
+   "name": "Ruthless Remedy",
+   "bg": "#EA33F5",
+   "tagline": "Clinical. Unforgiving. Unlicensed.",
+   "story": [
+    "He doesn't knock. He doesn't ask. He enters with a syringe in one flipper and finality in the other.",
+    "Expelled from every marine medical board? Confirmed. Practices under his own code? Always.",
+    "There's no waiting room, no second opinion just one chance to survive his cure. You don't request an appointment. You earn one."
+   ],
+   "traits": {
+    "Flipper skill": "Surgical Strike",
+    "Mood": "Silent & Surgical",
+    "Habitat": "Underground Clinics & Labs",
+    "Special move": "Judgment Injection"
+   },
+   "image": "nft/ruthless-remedy.webp",
+   "width": 412,
+   "height": 490,
+   "alt": "Ruthless Remedy, a cartoon seal doctor in a white coat and nurse cap holding a syringe"
+  },
+  {
+   "slug": "seal-circus",
+   "name": "Seal Circus",
+   "bg": "#56BCF8",
+   "tagline": "Sinister. Haunting. Mesmerizing.",
+   "story": [
+    "The tent's silent. The spotlight flickers. And there he is Seal Circus, balanced on a rusted pedestal, staring straight through you. His once-cute red nose glows faintly now… like a warning.",
+    "That grin? Crooked. That stare? Endless. Every move glitches reality, every blink dares you to look away."
+   ],
+   "traits": {
+    "Flipper skill": "Haunted Balloon",
+    "Mood": "Disturbed Delight",
+    "Habitat": "Forgotten Circus Ring",
+    "Special move": "The Stare"
+   },
+   "image": "nft/seal-circus.webp",
+   "width": 415,
+   "height": 499,
+   "alt": "Seal Circus, a cartoon seal clown with red curly hair, a red nose and a ruffled collar, hand raised"
+  },
+  {
+   "slug": "bleeding-gourmet",
+   "name": "Bleeding Gourmet",
+   "bg": "#93D768",
+   "tagline": "Tragic. Tender. Unforgiving.",
+   "story": [
+    "Once the ocean's brightest culinary star, now a haunted master of flavor and failure.",
+    "His apron's a canvas of spilled secrets. His cleaver? Rusted, but revered. After the infamous banquet that shattered his legacy, he roams ruined kitchens with hollow eyes and hands that still remember greatness.",
+    "Each dish is laced with heartbreak, each bite a bittersweet echo of what was. This isn't fine dining it's emotional alchemy on a plate."
+   ],
+   "traits": {
+    "Flipper skill": "Cleaver Precision",
+    "Mood": "Melancholic & Masterful",
+    "Habitat": "Ghost Kitchens of the Deep",
+    "Special move": "Tear-Infused Reduction"
+   },
+   "image": "nft/bleeding-gourmet.webp",
+   "width": 388,
+   "height": 492,
+   "alt": "Bleeding Gourmet, a sad cartoon seal chef in a stained jacket and chef's hat holding a cleaver"
+  }
+ ]
+}

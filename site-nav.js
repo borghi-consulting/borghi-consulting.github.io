@@ -19,7 +19,7 @@
     'insights.html': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto.html': ['newsletter', 'telegram', 'social'],
     'tools.html': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history.html': ['newsletter', 'telegram', 'quickcheck'],
     'gain_loss_calculator.html': ['newsletter', 'telegram', 'quickcheck'], 'glossary.html': ['newsletter', 'telegram', 'quickcheck'],
-    'faq.html': ['quickcheck', 'call', 'newsletter']
+    'faq.html': ['quickcheck', 'call', 'newsletter'], 'collection.html': ['newsletter', 'telegram', 'social']
   };
   /* links copied from the live pages */
   var NUDGES = {
@@ -89,7 +89,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261203d'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261204a'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {
