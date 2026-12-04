@@ -10,7 +10,7 @@
       30 days. Other invitations keep showing. Nothing on the Terms pages. */
 (function () {
   /* ---- settings ---- */
-  var CF_TOKEN = '3490d048899e4e669366015dfd65bae3';                       /* Cloudflare Web Analytics site token: paste it here */
+  var CF_TOKEN = '5a4a93a41f68414b8f08f4e0ef65087a';                       /* Cloudflare Web Analytics site token (borghiconsulting.com); automatic injection must stay OFF so consent is respected */
   var USED_DAYS = 30;                      /* an invitation someone used rests this many days */
   var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
