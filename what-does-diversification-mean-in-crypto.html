@@ -373,39 +373,10 @@ a:focus-visible,.btn:focus-visible,.cta-big:focus-visible{outline:3px solid var(
 .copy{margin-top:1.6rem;font-size:var(--fs-label);color:var(--muted)}
 @media(max-width:700px){.cta-row .btn{width:100%}.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl tr{padding:.9rem 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:.1rem 0}.tbl td:first-child{white-space:normal}.tbl td:nth-child(2){font-size:var(--fs-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}}
 
-/* ===== global navigation: the same on every page ===== */
-.gnav,.gnav *{box-sizing:border-box}
-.gnav{--g-ink:#111;--g-muted:#6f6f6f;--g-line:rgba(0,0,0,.1);--g-accent:#00A3E0;--g-yellow:#FFD100;position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(245,247,250,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--g-line);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.4}
-.gnav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;padding:.55rem 2rem;max-width:1400px;margin:0 auto}
-.gnav ul{list-style:none;margin:0;padding:0}
-.gnav-logo{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.4rem;letter-spacing:.1em;color:var(--g-ink);line-height:1;text-decoration:none;white-space:nowrap}
-.gnav-logo span{color:var(--g-accent)}
-.gnav-logo small{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--g-muted);margin-top:4px}
-.gnav-links ul{display:flex;align-items:center;gap:1.6rem}
-.gnav-links a{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--g-ink);border-bottom:2px solid transparent;padding:.3rem 0}
-.gnav-links a:hover,.gnav-links a[aria-current="page"]{border-bottom-color:var(--g-yellow)}
-.gnav-links a.gnav-cta{background:var(--g-ink);color:#fff;padding:.6rem 1rem;border:2px solid var(--g-ink)}
-.gnav-links a.gnav-cta:hover{background:var(--g-yellow);border-color:var(--g-yellow);color:#111}
-.gnav-check{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.gnav-burger{display:none;cursor:pointer;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--g-ink);border:1.5px solid var(--g-ink);padding:.5rem .9rem;white-space:nowrap}
-.gnav a:focus-visible,.gnav-check:focus-visible+.gnav-burger{outline:3px solid #00A3E0;outline-offset:3px}
-@media(min-width:900px) and (max-width:1199px){.gnav-links ul{gap:1.2rem}.gnav-in{padding-left:1.25rem;padding-right:1.25rem}}
-@media(max-width:1023px){
- .gnav-in{padding:.5rem 1rem}
- .gnav-burger{display:inline-block;padding:.45rem .7rem;letter-spacing:.14em}
- .gnav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--g-line);box-shadow:0 14px 28px rgba(0,0,0,.1);padding:.4rem 1rem 1.1rem}
- .gnav-check:checked~.gnav-links{display:block}
- .gnav-links ul{display:grid;gap:0}
- .gnav-links a{display:block;padding:.95rem .2rem;border-bottom:1px solid var(--g-line)}
- .gnav-links a[aria-current="page"]{border-bottom-color:var(--g-yellow)}
- .gnav-links li:last-child a.gnav-cta{margin-top:.9rem;text-align:center;border-bottom:2px solid var(--g-ink)}
-}
-@media(max-width:899px){
- .gnav-logo{font-size:1rem;letter-spacing:.06em}
- .gnav-logo small{font-size:.55rem;letter-spacing:.16em}
-}
-@media(max-width:420px){.gnav-logo{font-size:.82rem;letter-spacing:.03em}.gnav-logo small{letter-spacing:.1em}.gnav-burger{padding:.4rem .6rem}}
-@media(max-width:340px){.gnav-logo{font-size:.7rem}.gnav-logo small{display:none}.gnav-in{gap:.5rem}}
+
+
+
+
 .crumbs{font-size:.8rem;letter-spacing:.04em;color:inherit;opacity:.85;margin:0 0 1rem}
 .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .crumbs span[aria-current]{font-weight:700}
@@ -461,11 +432,46 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
 @media(max-width:700px){.bk-pair{display:grid;grid-template-columns:minmax(0,1fr);width:100%}}
 @media(max-width:560px){.bio-head img.bio-bee{height:52px}.bk-pair.compact a.bk img.bk-bee{width:22px;height:32px}}
 </style>
-<link rel="stylesheet" href="site-nav.css?v=20261205b">
+<link rel="stylesheet" href="site-nav.css?v=20261205c">
+<link rel="stylesheet" href="/site.css?v=20261205c">
 </head>
-<body>
+<body class="vb">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="gnav" role="banner"><div class="gnav-in"><a class="gnav-logo" href="/" aria-label="Home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a><input type="checkbox" id="gnav-toggle" class="gnav-check" aria-label="Open the menu"><label for="gnav-toggle" class="gnav-burger">&#9776; Menu</label><div class="gnav-links" role="navigation" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="services">Services</a></li><li><a href="scenarios">Scenarios</a></li><li><a href="insights" aria-current="page">Insights</a></li><li><a href="tools">Free tools</a></li><li><a href="about">About</a></li><li><a href="faq">Questions</a></li><li><a href="collection">Naughty Seal</a></li><li><a class="gnav-cta" href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">Quick Check</a></li></ul></div></div></div>
+<header class="gnav" id="gnav"><div class="gnav-in">
+  <a class="gnav-logo" href="/" aria-label="Uncrypto The Crypto™ by Borghi Consulting™, home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a>
+  <nav class="mx-nav" id="mx-nav" aria-label="Main">
+    <ul class="mx-menu">
+      <li class="mx-item"><button type="button" class="mx-trigger" aria-expanded="false" aria-controls="mx-learn">Learn</button>
+        <div class="mx-panel" id="mx-learn"><ul class="mx-grid">
+          <li><a href="insights"><span class="mx-ic ic-y" aria-hidden="true">IN</span><span class="mx-t"><b>Insights</b><i>Plain-language answers to the questions people ask about crypto.</i></span></a></li>
+          <li><a href="scenarios"><span class="mx-ic ic-a" aria-hidden="true">SC</span><span class="mx-t"><b>Scenarios</b><i>Three portfolios, one method: structure shown on a portfolio.</i></span></a></li>
+          <li><a href="tools"><span class="mx-ic ic-k" aria-hidden="true">FT</span><span class="mx-t"><b>Free tools</b><i>Live converter and price history, Gain / Loss calculator, glossary.</i></span></a></li>
+          <li><a href="glossary"><span class="mx-ic ic-l" aria-hidden="true">GL</span><span class="mx-t"><b>Glossary</b><i>The crypto terms you will meet, and the words of our method.</i></span></a></li>
+          <li><a href="faq"><span class="mx-ic ic-y" aria-hidden="true">Q</span><span class="mx-t"><b>Questions</b><i>How we work, programmes, payments and your rights.</i></span></a></li>
+          <li><a href="https://thehive5dispatch.beehiiv.com" target="_blank" rel="noopener"><span class="mx-ic ic-a" aria-hidden="true">H5</span><span class="mx-t"><b>Hive5 Dispatch</b><i>Our weekly newsletter. Free.</i></span></a></li>
+        </ul><p class="mx-foot"><span>New here?</span><a href="/#what-is">Start with what we do &rarr;</a></p></div></li>
+      <li class="mx-item"><button type="button" class="mx-trigger" aria-expanded="false" aria-controls="mx-work">Work with us</button>
+        <div class="mx-panel" id="mx-work"><ul class="mx-grid">
+          <li><a href="services"><span class="mx-ic ic-k" aria-hidden="true">SV</span><span class="mx-t"><b>Services</b><i>How we work, the Hive Block Strategy™ and the four programmes.</i></span></a></li>
+          <li><a href="/#solved"><span class="mx-ic ic-y" aria-hidden="true">CH</span><span class="mx-t"><b>Case histories</b><i>Real client paths, from problem to structure.</i></span></a></li>
+          <li><a href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener"><span class="mx-ic ic-a" aria-hidden="true">QC</span><span class="mx-t"><b>Quick Check</b><i>2 minutes, free. It starts your Hive Risk Profile™.</i></span></a></li>
+          <li><a href="/#how"><span class="mx-ic ic-l" aria-hidden="true">3</span><span class="mx-t"><b>Three steps</b><i>From a free start to your first session.</i></span></a></li>
+        </ul><p class="mx-foot"><span>Free 30-minute chat with</span><span><a href="https://calendar.app.google/3esCHEhRyxo4A9hN7" target="_blank" rel="noopener">Alessandro</a> · <a href="https://calendar.app.google/DDAH687Z8kctR2Ve6" target="_blank" rel="noopener">Giulia</a></span></p></div></li>
+      <li class="mx-item"><button type="button" class="mx-trigger" aria-expanded="false" aria-controls="mx-about">About</button>
+        <div class="mx-panel" id="mx-about"><ul class="mx-grid">
+          <li><a href="about"><span class="mx-ic ic-y" aria-hidden="true">AG</span><span class="mx-t"><b>About us</b><i>Why we exist, and who Alessandro and Giulia are.</i></span></a></li>
+          <li><a href="/#reviews"><span class="mx-ic ic-a" aria-hidden="true">5★</span><span class="mx-t"><b>Reviews</b><i>What clients say, in their words.</i></span></a></li>
+          <li><a href="collection"><span class="mx-ic ic-k" aria-hidden="true">NS</span><span class="mx-t"><b>Naughty Seal</b><i>Our NFT collection of twelve cartoon seals.</i></span></a></li>
+          <li><a href="/#connect"><span class="mx-ic ic-l" aria-hidden="true">JH</span><span class="mx-t"><b>Join the hive</b><i>Newsletter, Telegram, Facebook group and WhatsApp.</i></span></a></li>
+        </ul></div></li>
+      <li><a class="mx-link" href="faq">Questions</a></li>
+    </ul>
+  </nav>
+  <div class="gnav-ctas">
+    <a class="pill y sm" href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">Quick Check</a>
+    <button type="button" class="mx-burger" aria-expanded="false" aria-controls="mx-nav"><i aria-hidden="true"></i><span>Menu</span></button>
+  </div>
+</div></header>
 <div class="wrap" id="top">
 <main id="main" tabindex="-1">
 <header class="hero art-hero">
@@ -557,14 +563,21 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
   </div>
 </div></article>
 </main>
-<footer><div class="container">
-  <h2>THANK YOU</h2><span class="script">Alessandro &amp; Giulia</span>
-  <p class="foot-brand">Uncrypto The Crypto™ by Borghi Consulting™ — Structure Before Speculation</p>
-  <div class="gf-groups" role="navigation" aria-label="Footer"><p class="gf-label">Explore</p><div class="gfoot"><a href="/">Home</a><a href="services">Services</a><a href="scenarios">Scenarios</a><a href="insights">Insights</a><a href="tools">Free tools</a><a href="about">About</a><a href="faq">Questions</a><a href="collection">Naughty Seal</a><a href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">Quick Check</a></div><p class="gf-label">Legal</p><div class="gfoot"><a href="terms_UtC">Terms: Uncrypto The Crypto™</a><a href="terms_MtM">Terms: Managing The Management™</a><a href="terms_UtC#privacy">Privacy Policy</a></div><p class="gf-label">Follow</p><div class="gfoot"><a href="https://www.youtube.com/@BorghiConsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8" /> <path d="M10 9l5 3l-5 3l0 -6" /></svg>YouTube</a><a href="https://www.instagram.com/borghiconsulting/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg>Instagram</a><a href="https://www.tiktok.com/@uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg>TikTok</a><a href="https://www.linkedin.com/company/borghiconsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg>LinkedIn</a><a href="https://x.com/BConsulting2B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>X</a><a href="https://www.facebook.com/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook</a></div><p class="gf-label">Community</p><div class="gfoot"><a href="https://t.me/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg>Telegram channel</a><a href="https://whatsapp.com/channel/0029VbBU2QfHbFV6K93Rki3Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>WhatsApp updates</a><a href="https://www.facebook.com/share/g/14QjBqbLdYQ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook group</a><a href="https://thehive5dispatch.beehiiv.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg>Newsletter</a></div></div>
-  <div class="disc"><h3>Disclaimer</h3>
+<footer class="foot"><div class="wrapx">
+  <div class="foot-top">
+    <div><p class="foot-thanks">Thank you</p><span class="script">Alessandro &amp; Giulia</span>
+      <p class="foot-brand">Uncrypto The Crypto™ by Borghi Consulting™ — Structure Before Speculation</p></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="services">Services</a></li><li><a href="scenarios">Scenarios</a></li><li><a href="insights">Insights</a></li><li><a href="tools">Free tools</a></li><li><a href="about">About</a></li><li><a href="faq">Questions</a></li><li><a href="collection">Naughty Seal</a></li><li><a href="https://forms.gle/SapWaQJCXMnXCYEQA" target="_blank" rel="noopener">Quick Check</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="terms_UtC">Terms: Uncrypto The Crypto™</a></li><li><a href="terms_MtM">Terms: Managing The Management™</a></li><li><a href="terms_UtC#privacy">Privacy Policy</a></li><li><button type="button" class="foot-cc" data-cookie-settings>Cookie settings</button></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@BorghiConsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8" /> <path d="M10 9l5 3l-5 3l0 -6" /></svg>YouTube</a></li><li><a href="https://www.instagram.com/borghiconsulting/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg>Instagram</a></li><li><a href="https://www.tiktok.com/@uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg>TikTok</a></li><li><a href="https://www.linkedin.com/company/borghiconsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg>LinkedIn</a></li><li><a href="https://x.com/BConsulting2B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>X</a></li><li><a href="https://www.facebook.com/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="https://t.me/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg>Telegram channel</a></li><li><a href="https://whatsapp.com/channel/0029VbBU2QfHbFV6K93Rki3Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>WhatsApp updates</a></li><li><a href="https://www.facebook.com/share/g/14QjBqbLdYQ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook group</a></li><li><a href="https://thehive5dispatch.beehiiv.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg>Newsletter</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="foot-disc"><h2>Disclaimer</h2>
   <p>All information provided by <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives is for informational and educational purposes only and should not be interpreted as investment, financial, tax, or legal advice. You are solely responsible for your decisions. Cryptocurrency and digital assets are volatile and involve risk, including total loss. <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives assume no liability for any reliance placed on the information provided.</p></div>
 </div></footer></div>
 <a class="to-top" href="#top" aria-label="Back to the top">&uarr; Top</a>
-<script src="site-nav.js?v=20261205b" defer></script>
+<script src="site-nav.js?v=20261205c" defer></script>
 </body>
 </html>

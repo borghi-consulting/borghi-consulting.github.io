@@ -5,6 +5,7 @@
    4. Cookie consent: a first-visit banner and a "Cookie settings" panel. Visit statistics
       (Cloudflare Web Analytics) load only after an opt-in; remembering invitations for
       30 days needs the "preferences" opt-in. The choice is kept 12 months.
+   6. v3 header: dropdown groups, mobile menu, carousels, scrolled state, back-to-top.
    5. One invitation per page view, chosen by the page: newsletter, Quick Check, 30-minute
       chat, Telegram or social. Closed: it rests until the browser closes. Used: it rests
       30 days. Other invitations keep showing. Nothing on the Terms pages. */
@@ -216,6 +217,71 @@
     box.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { markUsed(k); setTimeout(close, 200); }); });
     d.addEventListener('keydown', esc);
   }
+
+  /* ---- v3 header: dropdown menu, mobile menu, carousels, header state ---- */
+  (function () {
+  /* dropdown menu, mobile menu, carousels, header state. No dependencies. */
+  var body = d.body, head = d.getElementById('gnav');
+  var triggers = [].slice.call(d.querySelectorAll('.mx-trigger'));
+  var burger = d.querySelector('.mx-burger');
+  var desk = window.matchMedia('(min-width:1024px)');
+  function closeAll(except) { triggers.forEach(function (t) { if (t !== except) t.setAttribute('aria-expanded', 'false'); }); }
+  triggers.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = t.getAttribute('aria-expanded') === 'true' && Date.now() - (t._hov || 0) > 400;   /* a click right after hover keeps it open */
+      closeAll(t); t.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+    var item = t.parentNode, timer;
+    item.addEventListener('mouseenter', function () { if (!desk.matches) return; clearTimeout(timer); if (t.getAttribute('aria-expanded') !== 'true') t._hov = Date.now(); closeAll(t); t.setAttribute('aria-expanded', 'true'); });
+    item.addEventListener('mouseleave', function () { if (!desk.matches) return; timer = setTimeout(function () { t.setAttribute('aria-expanded', 'false'); }, 160); });
+  });
+  function setMenu(open) {
+    body.classList.toggle('mx-open', open);
+    if (burger) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); burger.querySelector('span').textContent = open ? 'Close' : 'Menu'; }
+    if (!open) closeAll();
+  }
+  if (burger) burger.addEventListener('click', function () { setMenu(!body.classList.contains('mx-open')); });
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest('.mx-item')) closeAll();
+    var a = e.target.closest('.mx-nav a');
+    if (a) setMenu(false);
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = triggers.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0];
+    closeAll(); if (body.classList.contains('mx-open')) { setMenu(false); burger.focus(); } else if (open) open.focus();
+  });
+  desk.addEventListener('change', function () { setMenu(false); });
+
+  /* carousels: arrow buttons appear only when the row overflows */
+  [].slice.call(d.querySelectorAll('.rail-nav')).forEach(function (nav) {
+    var rail = d.getElementById(nav.getAttribute('data-rail'));
+    if (!rail) return;
+    var btns = nav.querySelectorAll('.rail-btn');
+    function upd() {
+      var max = rail.scrollWidth - rail.clientWidth;
+      nav.hidden = max < 8;
+      btns[0].disabled = rail.scrollLeft < 8; btns[1].disabled = rail.scrollLeft > max - 8;
+    }
+    [].forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var card = rail.firstElementChild, step = card ? card.getBoundingClientRect().width + 16 : rail.clientWidth * .8;
+        rail.scrollBy({ left: step * +b.getAttribute('data-dir'), behavior: 'smooth' });
+      });
+    });
+    rail.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+  });
+
+  /* header border and back-to-top once the reader scrolls */
+  var top = d.querySelector('.to-top');
+  function onScroll() {
+    var y = window.scrollY;
+    if (head) head.classList.toggle('scrolled', y > 8);
+    if (top) top.classList.toggle('on', y > 900);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  })();
 
   if (!bar || !('IntersectionObserver' in window)) return;
   var links = [].slice.call(bar.querySelectorAll('a[href^="#"]:not([data-filter])')), map = {};
