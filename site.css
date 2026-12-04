@@ -1,0 +1,83 @@
+/* site.css — shared visual layer (soft edges, lighter borders, depth).
+   Loaded after each page's own styles, so it only refines them.
+   Brand hexagons, colours and typography are untouched.
+   Version it like the other shared files: site.css?v=YYYYMMDDx */
+
+:root{
+  --r-xs:6px;       /* chips, small buttons, inputs */
+  --r-sm:10px;      /* buttons, list rows */
+  --r-md:14px;      /* cards and panels */
+  --r-lg:20px;      /* large boxes */
+  --soft-line:rgba(17,17,17,.08);
+  --sh-1:0 1px 2px rgba(17,17,17,.04),0 6px 18px rgba(17,17,17,.06);
+  --sh-2:0 2px 4px rgba(17,17,17,.05),0 14px 34px rgba(17,17,17,.10);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---- cards and panels: rounded, soft shadow instead of hard borders ---- */
+.card,.layer,.plan,.stage,.how-card,.steps3 li,.hde li,.rv,.ch,.callout,.route,.system,.menu-box,.private,.rule-box,.about-quote{
+  border-radius:var(--r-md);
+}
+.card,.layer:not(.dk),.ch{border-color:var(--soft-line);box-shadow:var(--sh-1)}
+/* cards with a coloured top edge keep it: only the other sides are softened */
+.stage,.steps3 li,.hde li,.rv,.menu-box{
+  border-left-color:var(--soft-line);border-right-color:var(--soft-line);border-bottom-color:var(--soft-line);box-shadow:var(--sh-1);
+}
+.ch{border-width:1px}
+.card,.rv,.ch,.steps3 li,.hde li,.plan,.how-card{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media (hover:hover){
+  .card:hover,.rv:hover,.ch:hover,.steps3 li:hover,.hde li:hover,.plan:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+}
+.plans{gap:1rem;background:transparent}
+.plan{box-shadow:var(--sh-1);overflow:hidden}
+.plan.feat{box-shadow:var(--sh-2)}
+.how-card{border-style:solid;border-color:var(--soft-line);background:rgba(255,255,255,.7)}
+.zones li{border-radius:0 var(--r-xs) var(--r-xs) 0}
+.rule-box,.about-quote,.pb-grid li{border-radius:0 var(--r-sm) var(--r-sm) 0}
+
+/* ---- buttons and links styled as buttons ---- */
+.btn,.cta-big,.plan-cta,.nudge-cta,a.bk,.art a.bk{border-radius:var(--r-sm)}
+.btn,.cta-big,.plan-cta,a.bk{transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media (hover:hover){.btn:hover,.cta-big:hover,.plan-cta:hover,a.bk:hover{transform:translateY(-1px);box-shadow:var(--sh-1)}}
+.chips li,.nudge-chip,.rv-badge{border-radius:999px}
+.chips li{padding-left:.8rem;padding-right:.8rem}
+
+/* ---- menus and list rows ---- */
+.menu-list a{border-radius:var(--r-sm);border-color:var(--soft-line);box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.chan a{border-radius:var(--r-sm);border-width:1px;border-color:var(--soft-line);box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.gnav-links a.gnav-cta,.nav-menu,.gnav-burger{border-radius:var(--r-xs)}
+.gnav-links{border-radius:0 0 var(--r-md) var(--r-md)}
+
+/* ---- video cards ---- */
+.yt-card{border-radius:var(--r-md);overflow:hidden;border-width:1px;border-color:var(--soft-line);box-shadow:var(--sh-1);background:#fff}
+.yt-thumb{border-bottom:0}
+@media (hover:hover){.yt-card:hover{box-shadow:var(--sh-2)}}
+
+/* ---- tables ---- */
+.cmp-wrap{border-radius:var(--r-md);border-color:var(--soft-line);box-shadow:var(--sh-1)}
+.cmp tbody tr:not(.cat):nth-child(even) td,.cmp tbody tr:not(.cat):nth-child(even) th.rh{background:#f8fafc}
+.glance{
+  border-top:0;background:#fff;border-radius:var(--r-md);box-shadow:var(--sh-1);
+  padding:.4rem 1.6rem;column-gap:1.5rem;
+}
+.glance dt,.glance dd{border-color:var(--soft-line)}
+.glance dd:last-of-type{border-bottom:0}
+@media (max-width:640px){.glance{padding:.4rem 1.1rem}}
+
+/* ---- questions (FAQ accordions) ---- */
+.faq-item:first-child{border-top-width:1px;border-top-color:var(--soft-line)}
+.faq-item{border-top-color:var(--soft-line)}
+.faq details.faq-item summary::after{border-radius:50%;border-width:1px}
+
+/* ---- floating controls (Ask the hive, Top, Back, invitations) ---- */
+.ah-launch,.to-top,.sc-back{border-radius:999px;box-shadow:var(--sh-2)}
+.nudge{border-radius:var(--r-md);box-shadow:var(--sh-2)}
+.ah-panel{border-radius:var(--r-lg) var(--r-lg) 0 0}
+@media (min-width:701px){.ah-panel{border-radius:var(--r-lg)}}
+
+/* keep text clear of the floating buttons at the bottom of small screens */
+@media (max-width:700px){footer{padding-bottom:6rem}}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.rv,.ch,.steps3 li,.hde li,.plan,.btn,.cta-big,.plan-cta,a.bk,.yt-card{transition:none!important;transform:none!important}
+}
