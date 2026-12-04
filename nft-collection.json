@@ -4,7 +4,6 @@
   "url": "https://opensea.io/collection/naughty-seal",
   "chain": "Ethereum",
   "created": "October 2024",
-  "edition_size": 50,
   "items": [
     {
       "slug": "seal-train",
@@ -361,5 +360,7 @@
       "token_id": 24
     }
   ],
-  "contract": "0xb49478548e46c2765cb4fb6b8aa3ce110c4181a6"
+  "contract": "0xb49478548e46c2765cb4fb6b8aa3ce110c4181a6",
+  "edition": "Limited and numbered, for a limited time",
+  "available_per_character": 10
 }

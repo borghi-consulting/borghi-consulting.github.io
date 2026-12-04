@@ -38,8 +38,7 @@ def main():
     data = json.loads((ROOT / "nft-collection.json").read_text(encoding="utf-8"))
     items = data["items"]
     n = len(items)
-    size = int(data["edition_size"])
-    total = n * size
+    avail = int(data["available_per_character"])
     count_word = WORDS.get(n, str(n))
 
     facts = [
@@ -47,7 +46,8 @@ def main():
         ("Created by", "Borghi Consulting&trade;"),
         ("Network", esc(data["chain"])),
         ("Characters", str(n)),
-        ("Editions", "%d of each, %d in total" % (size, total)),
+        ("Edition", esc(data["edition"])),
+        ("Available now", "%d of each character" % avail),
         ("Created", esc(data["created"])),
     ]
     facts_html = '<dl class="nft-facts">' + "".join(
