@@ -13,13 +13,13 @@
   var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
   var PAGES = {                            /* invitations in order of priority, per page */
-    '': ['newsletter', 'quickcheck', 'social'], 'index.html': ['newsletter', 'quickcheck', 'social'],
-    'services.html': ['quickcheck', 'call', 'newsletter'], 'services_pricing.html': ['call', 'quickcheck'],
-    'scenarios.html': ['quickcheck', 'call', 'newsletter'], 'about.html': ['call', 'social', 'newsletter'],
-    'insights.html': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto.html': ['newsletter', 'telegram', 'social'],
-    'tools.html': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history.html': ['newsletter', 'telegram', 'quickcheck'],
-    'gain_loss_calculator.html': ['newsletter', 'telegram', 'quickcheck'], 'glossary.html': ['newsletter', 'telegram', 'quickcheck'],
-    'faq.html': ['quickcheck', 'call', 'newsletter'], 'collection.html': ['newsletter', 'telegram', 'social']
+    '': ['newsletter', 'quickcheck', 'social'], 'index': ['newsletter', 'quickcheck', 'social'],
+    'services': ['quickcheck', 'call', 'newsletter'], 'services_pricing': ['call', 'quickcheck'],
+    'scenarios': ['quickcheck', 'call', 'newsletter'], 'about': ['call', 'social', 'newsletter'],
+    'insights': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto': ['newsletter', 'telegram', 'social'],
+    'tools': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history': ['newsletter', 'telegram', 'quickcheck'],
+    'gain_loss_calculator': ['newsletter', 'telegram', 'quickcheck'], 'glossary': ['newsletter', 'telegram', 'quickcheck'],
+    'faq': ['quickcheck', 'call', 'newsletter'], 'collection': ['newsletter', 'telegram', 'social']
   };
   /* links copied from the live pages */
   var NUDGES = {
@@ -48,11 +48,11 @@
       if (t) t.style.scrollMarginTop = (top + 14) + 'px';
     });
   }
-  /* the questions moved from the home page to faq.html: old links follow them */
-  if (/^#faq(-|$)/.test(location.hash) && /(^|\/)(index\.html)?$/.test(location.pathname)) {
-    location.replace('faq.html' + (location.hash === '#faq' ? '' : location.hash)); return;
+  /* the questions moved from the home page to faq: old links follow them */
+  if (/^#faq(-|$)/.test(location.hash) && /(^|\/)(index(\.html)?)?$/.test(location.pathname)) {
+    location.replace('/faq' + (location.hash === '#faq' ? '' : location.hash)); return;
   }
-  /* a link to a question opens its answer: faq.html#faq-quick-check */
+  /* a link to a question opens its answer: faq#faq-quick-check */
   function openTarget() {
     if (location.hash.length < 2) return;
     var el = d.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -89,7 +89,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261204a'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = 'ask-hive.js?v=20261204b'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie-free statistics ---- */
   if (CF_TOKEN) {
@@ -100,7 +100,7 @@
   }
 
   /* ---- one invitation per page view ---- */
-  var page = (location.pathname.split('/').pop() || '').toLowerCase();
+  var page = (location.pathname.split('/').pop() || '').toLowerCase().replace(/\.html$/, '');  /* clean URLs: /about and /about.html */
   function closed(k) { try { return sessionStorage.getItem('bc-closed-' + k) === '1'; } catch (e) { return false; } }
   function used(k) { try { return Date.now() < +(localStorage.getItem('bc-used-' + k) || 0); } catch (e) { return false; } }
   function markClosed(k) { try { sessionStorage.setItem('bc-closed-' + k, '1'); } catch (e) {} }

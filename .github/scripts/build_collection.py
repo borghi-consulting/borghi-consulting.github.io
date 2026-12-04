@@ -44,7 +44,7 @@ def main():
     facts = [
         ("Collection", esc(data["collection"]), "#seals", "See the seals"),
         ("Characters", str(n), "#seals", "Meet them"),
-        ("Network", esc(data["chain"]), "glossary.html#term-ethereum-eth", "What is Ethereum?"),
+        ("Network", esc(data["chain"]), "glossary#term-ethereum-eth", "What is Ethereum?"),
         ("Edition", "Limited", "#nft-unique", "What this means"),
     ]
     facts_html = '<div class="nft-facts" role="group" aria-label="The collection at a glance">' + "".join(
@@ -78,7 +78,7 @@ def main():
                esc(it["slug"]), esc(it["slug"]), esc(it["bg"]), esc(it["slug"]), name, tagline, story, url, name))
     cards_html = '<div class="nft-grid">' + "".join(cards) + "</div>"
 
-    page = "%s/collection.html" % SITE
+    page = "%s/collection" % SITE
     ld = {
         "@context": "https://schema.org",
         "@graph": [

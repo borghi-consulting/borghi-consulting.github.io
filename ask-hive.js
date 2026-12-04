@@ -5,10 +5,10 @@
   var d = document;
   var BEES = ['bee-alessandro.webp', 'bee-giulia.webp'];
   var LINKS = {
-    converter: 'uncrypto_live_and_history.html#converter', history: 'uncrypto_live_and_history.html#history',
+    converter: 'uncrypto_live_and_history#converter', history: 'uncrypto_live_and_history#history',
     quick: 'https://forms.gle/SapWaQJCXMnXCYEQA',
     chatA: 'https://calendar.app.google/3esCHEhRyxo4A9hN7', chatG: 'https://calendar.app.google/DDAH687Z8kctR2Ve6',
-    advisers: 'faq.html#faq-advisers'
+    advisers: 'faq#faq-advisers'
   };
   var STARTERS = ['What is the Hive Block Strategy™?', 'How do I get started?', 'What are the Hive Flow Routes™?',
     'Do you hold my crypto?', 'What is the Quick Check?', 'What are the Scenarios?'];
@@ -31,25 +31,25 @@
   var ADVICE = /\b(should i|shall i|good time|good investment|worth (buying|it)|which coin|what coin|best coin|recommend\w*|buy\w*|sell\w*|invest\w*|tax\w*|legal advice|financial advice for me|make (some |more |quick |easy )?money|get rich|earn money|quick profit|guaranteed|double my)\b/i;
   /* questions with a clear intent go straight to the right places */
   var INTENTS = [
-    [/\b(nfts?|naughty seals?|opensea|cartoon seals?|mascot)\b/i, ['collection.html']],
-    [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['faq.html#faq-payments', 'terms_UtC.html#s9']],
-    [/\b(reviews?|testimonials?|what (do )?(clients|people) say|case (history|histories|studies)|results?)\b/i, ['index.html#reviews', 'index.html#solved']],
-    [/\b(consultan\w*|advis\w*|licensed|who are you)\b/i, ['faq.html#faq-advisers', 'faq.html#faq-what-is', 'about.html']],
-    [/\b(consumer|rights|acl|guarantee\w*)\b/i, ['faq.html#faq-consumer-rights', 'terms_UtC.html#s8']],
-    [/\b(pause|suspend\w*|holiday)\b/i, ['faq.html#faq-pause', 'terms_UtC.html#s10']],
-    [/\b(lock.?in|contract|minimum|how long|duration|commit\w*)\b/i, ['faq.html#faq-commitment', 'services.html#programmes']],
-    [/\b(reschedul\w*|move (a|my) session|cancel (a|my) session|miss (a|my) session)\b/i, ['faq.html#faq-move-session', 'terms_UtC.html#s10']],
-    [/\b(cancel\w*|refund\w*|stop my|end my|leave the programme)\b/i, ['faq.html#faq-cancel', 'terms_UtC.html#s10']],
-    [/\b(famil\w*|business\w*|kids|children|partner|company)\b/i, ['faq.html#faq-families', 'faq.html#faq-who']],
-    [/\b(online|in person|face to face|zoom|meet in person|where are (the )?sessions)\b/i, ['faq.html#faq-online', 'faq.html#faq-sessions']],
-    [/\b(group|groups|uncrypto access)\b/i, ['faq.html#faq-access', 'services.html#programmes']],
-    [/\b(free|quiz|quizzes|free resources?)\b/i, ['faq.html#faq-free', 'tools.html', 'faq.html#faq-follow']],
-    [/\b(cost|costs|price|prices|pricing|fee|fees|how much|subscription|subscribe to a programme|pay)\b/i, ['faq.html#faq-programmes', 'services.html#programmes', 'faq.html#faq-commitment']],
-    [/\b(telegram|whatsapp|facebook|instagram|youtube|linkedin|tiktok|social|community|follow)\b/i, ['faq.html#faq-follow', 'index.html#connect']],
-    [/\b(contact|talk to|speak to|book|call|meeting|email)\b/i, ['faq.html#faq-start', 'faq.html#still']],
-    [/\b(start|begin|get started|first step|new to crypto|beginner)\b/i, ['faq.html#faq-start', 'faq.html#faq-experience', 'scenarios.html#start']],
-    [/\b(privacy|private data|my data|personal (data|information|details)|cookies?|tracking)\b/i, ['terms_UtC.html#s28', 'terms_UtC.html#s33', 'terms_UtC.html#s35']],
-    [/\b(hold|custody|move|keys)\b.*\b(my|our)\b|\b(my|our)\b.*\b(hold|custody|keys|seed phrase)\b/i, ['faq.html#faq-hold-funds']]
+    [/\b(nfts?|naughty seals?|opensea|cartoon seals?|mascot)\b/i, ['collection']],
+    [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['faq#faq-payments', 'terms_UtC#s9']],
+    [/\b(reviews?|testimonials?|what (do )?(clients|people) say|case (history|histories|studies)|results?)\b/i, ['/#reviews', '/#solved']],
+    [/\b(consultan\w*|advis\w*|licensed|who are you)\b/i, ['faq#faq-advisers', 'faq#faq-what-is', 'about']],
+    [/\b(consumer|rights|acl|guarantee\w*)\b/i, ['faq#faq-consumer-rights', 'terms_UtC#s8']],
+    [/\b(pause|suspend\w*|holiday)\b/i, ['faq#faq-pause', 'terms_UtC#s10']],
+    [/\b(lock.?in|contract|minimum|how long|duration|commit\w*)\b/i, ['faq#faq-commitment', 'services#programmes']],
+    [/\b(reschedul\w*|move (a|my) session|cancel (a|my) session|miss (a|my) session)\b/i, ['faq#faq-move-session', 'terms_UtC#s10']],
+    [/\b(cancel\w*|refund\w*|stop my|end my|leave the programme)\b/i, ['faq#faq-cancel', 'terms_UtC#s10']],
+    [/\b(famil\w*|business\w*|kids|children|partner|company)\b/i, ['faq#faq-families', 'faq#faq-who']],
+    [/\b(online|in person|face to face|zoom|meet in person|where are (the )?sessions)\b/i, ['faq#faq-online', 'faq#faq-sessions']],
+    [/\b(group|groups|uncrypto access)\b/i, ['faq#faq-access', 'services#programmes']],
+    [/\b(free|quiz|quizzes|free resources?)\b/i, ['faq#faq-free', 'tools', 'faq#faq-follow']],
+    [/\b(cost|costs|price|prices|pricing|fee|fees|how much|subscription|subscribe to a programme|pay)\b/i, ['faq#faq-programmes', 'services#programmes', 'faq#faq-commitment']],
+    [/\b(telegram|whatsapp|facebook|instagram|youtube|linkedin|tiktok|social|community|follow)\b/i, ['faq#faq-follow', '/#connect']],
+    [/\b(contact|talk to|speak to|book|call|meeting|email)\b/i, ['faq#faq-start', 'faq#still']],
+    [/\b(start|begin|get started|first step|new to crypto|beginner)\b/i, ['faq#faq-start', 'faq#faq-experience', 'scenarios#start']],
+    [/\b(privacy|private data|my data|personal (data|information|details)|cookies?|tracking)\b/i, ['terms_UtC#s28', 'terms_UtC#s33', 'terms_UtC#s35']],
+    [/\b(hold|custody|move|keys)\b.*\b(my|our)\b|\b(my|our)\b.*\b(hold|custody|keys|seed phrase)\b/i, ['faq#faq-hold-funds']]
   ];
   var HELLO = /^\s*(hi|hello|hey|ciao|g'?day|good (morning|afternoon|evening))\b/i;
 
@@ -145,7 +145,7 @@
           var r = search(q);
           if (!r.length || r[0].s < 3 || r[0].cov < 0.5) {
             say('<p>I could not find that on the site. Try other words, or ask us directly:</p><div class="ah-links">' +
-              link(LINKS.chatA, 'Chat with Alessandro', true) + link(LINKS.chatG, 'Chat with Giulia', true) + link('glossary.html', 'Browse the glossary') + '</div>');
+              link(LINKS.chatA, 'Chat with Alessandro', true) + link(LINKS.chatG, 'Chat with Giulia', true) + link('glossary', 'Browse the glossary') + '</div>');
           } else {
             var top = r[0].e, seen = {}, rel = [];
             seen[top.u] = 1;

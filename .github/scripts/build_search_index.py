@@ -11,6 +11,10 @@ PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: 
     'what-does-diversification-mean-in-crypto.html': 'Guide: diversification',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
+def url(page):  # clean URLs: about.html -> about, index.html -> /
+    return '/' if page == 'index.html' else page[:-5]
+
+
 SKIP_IDS = {'top', 'main', 'ask', 'toc', 'glossary-tools'}
 
 
@@ -46,7 +50,7 @@ for line in arr.strip()[1:-1].strip().split('\n'):
         continue
     obj = json.loads(re.sub(r'([{,]\s*)(letter|name|tag|def|note): ', r'\1"\2": ', line))
     note = obj.get('note') or ''
-    entries.append({'t': 'term', 'ti': obj['name'], 'x': obj['def'] + (' ' + note if note else ''), 'u': 'glossary.html#term-' + slug(obj['name']), 'p': 'Glossary', 'g': obj['tag']})
+    entries.append({'t': 'term', 'ti': obj['name'], 'x': obj['def'] + (' ' + note if note else ''), 'u': 'glossary#term-' + slug(obj['name']), 'p': 'Glossary', 'g': obj['tag']})
 
 for page, label in PAGES.items():
     s = open(os.path.join(ROOT, page), encoding='utf-8').read()
@@ -54,7 +58,7 @@ for page, label in PAGES.items():
     # FAQ answers
     for fid, q, a in re.findall(r'<details class="faq-item" id="([^"]+)"><summary><h3>(.*?)</h3></summary>(.*?)</details>', main, re.S):
         a = re.sub(r'(\s*<a [^>]*>[^<]*</a>\.?\s*)+(</p>)?\s*(</div>)?\s*$', '', a.strip())   # drop the closing "Read more" style links
-        entries.append({'t': 'faq', 'ti': text(q), 'x': text(a), 'u': f'{page}#{fid}', 'p': label})
+        entries.append({'t': 'faq', 'ti': text(q), 'x': text(a), 'u': ('/#' + fid) if page == 'index.html' else f'{url(page)}#{fid}', 'p': label})
     # sections with an id and a heading
     for m in re.finditer(r'<(section|div)\b[^>]*\bid="([^"]+)"[^>]*>', main):
         sid = m.group(2)
@@ -71,11 +75,11 @@ for page, label in PAGES.items():
         rest = text(body[h.end():])
         if len(rest) < 40:
             continue
-        entries.append({'t': 'section', 'ti': title, 'x': snippet(rest), 'u': f'{page}#{sid}', 'p': label, 'k': text(eyebrow.group(1)) if eyebrow else ''})
+        entries.append({'t': 'section', 'ti': title, 'x': snippet(rest), 'u': ('/#' + sid) if page == 'index.html' else f'{url(page)}#{sid}', 'p': label, 'k': text(eyebrow.group(1)) if eyebrow else ''})
     # the page itself
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     dsc = re.search(r'<meta name="description" content="([^"]*)"', s)
-    entries.append({'t': 'page', 'ti': text(t.group(1)).split(' | ')[0], 'x': html.unescape(dsc.group(1)) if dsc else '', 'u': page, 'p': label})
+    entries.append({'t': 'page', 'ti': text(t.group(1)).split(' | ')[0], 'x': html.unescape(dsc.group(1)) if dsc else '', 'u': url(page), 'p': label})
 
 # drop duplicates by link, keep the first (terms and FAQ before sections)
 seen, out = set(), []
