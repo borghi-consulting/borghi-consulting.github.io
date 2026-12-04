@@ -52,6 +52,10 @@ def main():
     cards = []
     for it in items:
         traits = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(k), esc(v)) for k, v in it["traits"].items())
+        lv = it.get("level")
+        if lv:  # the card's strength: one little accessory icon per point
+            traits = ('<div class="nft-level"><dt>%s</dt><dd><img src="%s" width="%d" height="%d" alt="%s: %d %s" loading="lazy" decoding="async"></dd></div>'
+                      % (esc(lv["label"]), esc(lv["image"]), lv["width"], lv["height"], esc(lv["label"]), lv["count"], esc(lv["icon"]))) + traits
         tagline = '<p class="nft-tag">%s</p>' % esc(it["tagline"]) if it.get("tagline") else ""
         story = "".join("<p>%s</p>" % esc(p) for p in it["story"])
         cards.append(

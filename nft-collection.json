@@ -12,7 +12,7 @@
    "bg": "#F9DF70",
    "tagline": "Frost-Pumped. Penguin-Lifting. Arctic Legend.",
    "story": [
-    "Brace yourself for Seal Train, the frosty gym freak who pumps iron on ice. Perched on a slick slab, he lifts a barbell in one flipper and a squirming penguin in the other because why not?",
+    "Brace yourself for Seal Train, the frosty gym freak who pumps iron on ice. Perched on a slick slab, he lifts a barbell in one flipper and a squirming penguin in the other, because why not?",
     "With a wink, a grin, and biceps glistening under the northern lights, he turns every rep into a spectacle. Muscle? Check. Mischief? Double check. This beast never skips iceberg day."
    ],
    "traits": {
@@ -24,7 +24,15 @@
    "image": "nft/seal-train.webp",
    "width": 475,
    "height": 474,
-   "alt": "Seal Train, a cartoon seal in a flat cap and tank top, lifting a kettlebell with a penguin on it"
+   "alt": "Seal Train, a cartoon seal in a flat cap and tank top, lifting a kettlebell with a penguin on it",
+   "level": {
+    "label": "Strength level",
+    "count": 5,
+    "icon": "kettlebells",
+    "image": "nft/level-seal-train.webp",
+    "width": 256,
+    "height": 56
+   }
   },
   {
    "slug": "wrench-whisperer",
@@ -32,7 +40,7 @@
    "bg": "#EC71B1",
    "tagline": "Bold. Brilliant. Bolted.",
    "story": [
-    "With grease on her flippers and brilliance in her blood. Born where rust reigns and engines groan, she's not here to ask how it broke she's here to make it better than new.",
+    "With grease on her flippers and brilliance in her blood, she was born where rust reigns and engines groan. She's not here to ask how it broke; she's here to make it better than new.",
     "Every rig she touches runs smoother, louder, and with a little extra bite.",
     "Whether it's a leaking pipeline or a leaky excuse, she'll tighten it up and shut it down."
    ],
@@ -45,7 +53,15 @@
    "image": "nft/wrench-whisperer.webp",
    "width": 462,
    "height": 706,
-   "alt": "Wrench Whisperer, a cartoon seal in a hard hat and green work shirt holding a wrench"
+   "alt": "Wrench Whisperer, a cartoon seal in a hard hat and green work shirt holding a wrench",
+   "level": {
+    "label": "Tech IQ",
+    "count": 4,
+    "icon": "gears",
+    "image": "nft/level-wrench-whisperer.webp",
+    "width": 250,
+    "height": 56
+   }
   },
   {
    "slug": "seal-pirate",
@@ -53,7 +69,7 @@
    "bg": "#4295AF",
    "tagline": "Scourge of the Icy Seas",
    "story": [
-    "Hoist the sails Seal Pirate's on deck and he's not here to parley. This slick outlaw scans the horizon with battered binoculars, hunting whatever glitters. He doesn't follow treasure maps he burns them.",
+    "Hoist the sails: Seal Pirate's on deck, and he's not here to parley. This slick outlaw scans the horizon with battered binoculars, hunting whatever glitters. He doesn't follow treasure maps; he burns them.",
     "Hook in flipper, grin locked in, and tales of cold-water heists on his back. Gold? He takes it. Glory? He lives it. Your loot? Say goodbye."
    ],
    "traits": {
@@ -65,15 +81,23 @@
    "image": "nft/seal-pirate.webp",
    "width": 446,
    "height": 457,
-   "alt": "Seal Pirate, a cartoon seal with a pirate hat, eye patch, red bandana and a hook"
+   "alt": "Seal Pirate, a cartoon seal with a pirate hat, eye patch, red bandana and a hook",
+   "level": {
+    "label": "Strength level",
+    "count": 4,
+    "icon": "sabres",
+    "image": "nft/level-seal-pirate.webp",
+    "width": 104,
+    "height": 56
+   }
   },
   {
    "slug": "rolling-rogue",
    "name": "Rolling Rogue",
    "bg": "#E93F25",
-   "tagline": "",
+   "tagline": "Calm. Coiled. Controlled.",
    "story": [
-    "Silent on entry. Savage in the scramble. Esca flows like water but chokes like a vice. Draped in a weathered white gi and a black belt worn thin by wars on the mat, he's calm, coiled, and always five moves ahead.",
+    "Silent on entry. Savage in the scramble. His escapes flow like water, but his chokes hold like a vice. Draped in a weathered white gi and a black belt worn thin by wars on the mat, he's calm, coiled, and always five moves ahead.",
     "He doesn't talk. He transitions. He doesn't flex. He finishes. Eyes locked. Posture perfect. Every breath deliberate. This seal rolls with purpose, honor, and pressure you don't want to feel."
    ],
    "traits": {
@@ -85,7 +109,15 @@
    "image": "nft/rolling-rogue.webp",
    "width": 413,
    "height": 522,
-   "alt": "Rolling Rogue, a cartoon seal in a white judo gi and black belt, kneeling in a ready stance"
+   "alt": "Rolling Rogue, a cartoon seal in a white judo gi and black belt, kneeling in a ready stance",
+   "level": {
+    "label": "Grapple level",
+    "count": 4,
+    "icon": "belts",
+    "image": "nft/level-rolling-rogue.webp",
+    "width": 467,
+    "height": 56
+   }
   },
   {
    "slug": "silent-interrogater",
@@ -94,7 +126,7 @@
    "tagline": "Sharp. Silent. Relentless.",
    "story": [
     "The fedora's sharp. The stare's sharper. He walks the alleys of Web3 with a trench coat full of secrets and a magnifying glass that sees through lies and ledger entries alike.",
-    "Once part of a forgotten task force, he now works alone tracking scammers, hunting seed phrases, exposing the shadows behind every smiling PFP. No badge. No backup. Just questions you don't want asked."
+    "Once part of a forgotten task force, he now works alone, tracking scammers, hunting seed phrases, and exposing the shadows behind every smiling PFP. No badge. No backup. Just questions you don't want asked."
    ],
    "traits": {
     "Flipper skill": "Forensic Breakdown",
@@ -105,7 +137,15 @@
    "image": "nft/silent-interrogater.webp",
    "width": 413,
    "height": 494,
-   "alt": "Silent Interrogater, a cartoon seal detective in a fedora and yellow trench coat holding a magnifying glass"
+   "alt": "Silent Interrogater, a cartoon seal detective in a fedora and yellow trench coat holding a magnifying glass",
+   "level": {
+    "label": "Detection level",
+    "count": 5,
+    "icon": "magnifying glasses",
+    "image": "nft/level-silent-interrogater.webp",
+    "width": 241,
+    "height": 56
+   }
   },
   {
    "slug": "healing-hurricane",
@@ -113,8 +153,8 @@
    "bg": "#F1A93B",
    "tagline": "Grace. Grit. Glow.",
    "story": [
-    "Scrubs on, sass loaded she is calm and the storm. Platinum-blonde precision meets whirlwind energy in this seal who heals, handles, and holds it all together (barely, but beautifully).",
-    "She balances tantrums, trauma, and TikToks with nurse-grade stamina and influencer-grade flair. Whether she's calming nervous systems or calling out BS, and always showing up raw, radiant, and ready to roll."
+    "Scrubs on, sass loaded, she is the calm and the storm. Platinum-blonde precision meets whirlwind energy in this seal who heals, handles, and holds it all together (barely, but beautifully).",
+    "She balances tantrums, trauma, and TikToks with nurse-grade stamina and influencer-grade flair. Whether she's calming nervous systems or calling out BS, she's always showing up raw, radiant, and ready to roll."
    ],
    "traits": {
     "Flipper skill": "Triple-Triage Tempo",
@@ -125,7 +165,15 @@
    "image": "nft/healing-hurricane.webp",
    "width": 415,
    "height": 849,
-   "alt": "Healing Hurricane, a cartoon seal nurse with blonde hair, blue scrubs and a clipboard"
+   "alt": "Healing Hurricane, a cartoon seal nurse with blonde hair, blue scrubs and a clipboard",
+   "level": {
+    "label": "Heart level",
+    "count": 5,
+    "icon": "hearts",
+    "image": "nft/level-healing-hurricane.webp",
+    "width": 357,
+    "height": 56
+   }
   },
   {
    "slug": "grudge",
@@ -133,7 +181,7 @@
    "bg": "#6DE5B9",
    "tagline": "Stubborn. Scorned. Unstoppable.",
    "story": [
-    "Once the backbone of undersea construction, now the face of cold-blooded comeback. Grudge isn't just swinging a hammer he's rewriting the plans in pure spite.",
+    "Once the backbone of undersea construction, now the face of a cold-blooded comeback. Grudge isn't just swinging a hammer; he's rewriting the plans in pure spite.",
     "Cut from the crew that stole his dreams, he now stomps across abandoned sites, every nail he drives echoing with payback.",
     "He doesn't build by the rules anymore. He builds on rage. And every strike brings him closer to revenge."
    ],
@@ -146,7 +194,15 @@
    "image": "nft/grudge.webp",
    "width": 438,
    "height": 491,
-   "alt": "Grudge, a scowling cartoon seal in a hard hat and orange overalls holding a hammer"
+   "alt": "Grudge, a scowling cartoon seal in a hard hat and orange overalls holding a hammer",
+   "level": {
+    "label": "Strength level",
+    "count": 5,
+    "icon": "nails",
+    "image": "nft/level-grudge.webp",
+    "width": 113,
+    "height": 56
+   }
   },
   {
    "slug": "glam-hustler",
@@ -154,9 +210,9 @@
    "bg": "#BABDEA",
    "tagline": "Stylish. Savage. Strategic.",
    "story": [
-    "She lifts, she builds, she blends her greens with goals—Multitasking maven who runs on healthy shacks and unapologetic ambition.",
+    "She lifts, she builds, she blends her greens with goals. A multitasking maven, she runs on healthy snacks and unapologetic ambition.",
     "She navigates workouts, work calls, and toddler meltdowns like she's headlining a morning show. Her brow stays arched, her content stays viral, and her hustle never drops the beat.",
-    "She doesn't chase balance she defines it."
+    "She doesn't chase balance; she defines it."
    ],
    "traits": {
     "Flipper skill": "Multitask Mayhem",
@@ -167,7 +223,15 @@
    "image": "nft/glam-hustler.webp",
    "width": 448,
    "height": 575,
-   "alt": "Glam Hustler, a cartoon seal with red hair in a pink workout set sipping a green smoothie"
+   "alt": "Glam Hustler, a cartoon seal with red hair in a pink workout set sipping a green smoothie",
+   "level": {
+    "label": "Influence level",
+    "count": 4,
+    "icon": "phones",
+    "image": "nft/level-glam-hustler.webp",
+    "width": 158,
+    "height": 56
+   }
   },
   {
    "slug": "blazing-guardian",
@@ -175,8 +239,8 @@
    "bg": "#75FBFD",
    "tagline": "Relentless. Scorched. Unstoppable.",
    "story": [
-    "When chaos ignites, Seal Inferno charges in no questions, just action. Draped in scorched red gear and clutching a battle-worn axe, he moves through flames like they owe him something.",
-    "His snarl? Not rage—focus. His silence? Louder than sirens. From the blockchain firestorm of '23 to the ash of fallen crypto empires, he's seen it all… and kept going.",
+    "When chaos ignites, Blazing Guardian charges in: no questions, just action. Draped in scorched red gear and clutching a battle-worn axe, he moves through flames like they owe him something.",
+    "His snarl? Not rage, but focus. His silence? Louder than sirens. From the blockchain firestorm of '23 to the ash of fallen crypto empires, he's seen it all… and kept going.",
     "He protects what's his and burns the rest."
    ],
    "traits": {
@@ -188,7 +252,15 @@
    "image": "nft/blazing-guardian.webp",
    "width": 422,
    "height": 496,
-   "alt": "Blazing Guardian, a cartoon seal firefighter in a yellow helmet and red gear holding an axe"
+   "alt": "Blazing Guardian, a cartoon seal firefighter in a yellow helmet and red gear holding an axe",
+   "level": {
+    "label": "Courage level",
+    "count": 4,
+    "icon": "flames",
+    "image": "nft/level-blazing-guardian.webp",
+    "width": 162,
+    "height": 56
+   }
   },
   {
    "slug": "ruthless-remedy",
@@ -198,7 +270,7 @@
    "story": [
     "He doesn't knock. He doesn't ask. He enters with a syringe in one flipper and finality in the other.",
     "Expelled from every marine medical board? Confirmed. Practices under his own code? Always.",
-    "There's no waiting room, no second opinion just one chance to survive his cure. You don't request an appointment. You earn one."
+    "There's no waiting room and no second opinion, just one chance to survive his cure. You don't request an appointment. You earn one."
    ],
    "traits": {
     "Flipper skill": "Surgical Strike",
@@ -209,7 +281,15 @@
    "image": "nft/ruthless-remedy.webp",
    "width": 412,
    "height": 490,
-   "alt": "Ruthless Remedy, a cartoon seal doctor in a white coat and nurse cap holding a syringe"
+   "alt": "Ruthless Remedy, a cartoon seal doctor in a white coat and nurse cap holding a syringe",
+   "level": {
+    "label": "Precision level",
+    "count": 5,
+    "icon": "syringes",
+    "image": "nft/level-ruthless-remedy.webp",
+    "width": 109,
+    "height": 56
+   }
   },
   {
    "slug": "seal-circus",
@@ -217,8 +297,8 @@
    "bg": "#56BCF8",
    "tagline": "Sinister. Haunting. Mesmerizing.",
    "story": [
-    "The tent's silent. The spotlight flickers. And there he is Seal Circus, balanced on a rusted pedestal, staring straight through you. His once-cute red nose glows faintly now… like a warning.",
-    "That grin? Crooked. That stare? Endless. Every move glitches reality, every blink dares you to look away."
+    "The tent's silent. The spotlight flickers. And there he is: Seal Circus, balanced on a rusted pedestal, staring straight through you. His once-cute red nose glows faintly now… like a warning.",
+    "That grin? Crooked. That stare? Endless. Every move glitches reality; every blink dares you to look away."
    ],
    "traits": {
     "Flipper skill": "Haunted Balloon",
@@ -229,7 +309,15 @@
    "image": "nft/seal-circus.webp",
    "width": 415,
    "height": 499,
-   "alt": "Seal Circus, a cartoon seal clown with red curly hair, a red nose and a ruffled collar, hand raised"
+   "alt": "Seal Circus, a cartoon seal clown with red curly hair, a red nose and a ruffled collar, hand raised",
+   "level": {
+    "label": "Fear factor",
+    "count": 5,
+    "icon": "balloons",
+    "image": "nft/level-seal-circus.webp",
+    "width": 148,
+    "height": 56
+   }
   },
   {
    "slug": "bleeding-gourmet",
@@ -239,7 +327,7 @@
    "story": [
     "Once the ocean's brightest culinary star, now a haunted master of flavor and failure.",
     "His apron's a canvas of spilled secrets. His cleaver? Rusted, but revered. After the infamous banquet that shattered his legacy, he roams ruined kitchens with hollow eyes and hands that still remember greatness.",
-    "Each dish is laced with heartbreak, each bite a bittersweet echo of what was. This isn't fine dining it's emotional alchemy on a plate."
+    "Each dish is laced with heartbreak, each bite a bittersweet echo of what was. This isn't fine dining; it's emotional alchemy on a plate."
    ],
    "traits": {
     "Flipper skill": "Cleaver Precision",
@@ -250,7 +338,15 @@
    "image": "nft/bleeding-gourmet.webp",
    "width": 388,
    "height": 492,
-   "alt": "Bleeding Gourmet, a sad cartoon seal chef in a stained jacket and chef's hat holding a cleaver"
+   "alt": "Bleeding Gourmet, a sad cartoon seal chef in a stained jacket and chef's hat holding a cleaver",
+   "level": {
+    "label": "Flavor depth",
+    "count": 5,
+    "icon": "knives",
+    "image": "nft/level-bleeding-gourmet.webp",
+    "width": 179,
+    "height": 56
+   }
   }
  ]
 }
