@@ -62,14 +62,22 @@ def main():
                       % (esc(lv["label"]), esc(lv["image"]), lv["width"], lv["height"], esc(lv["label"]), lv["count"], esc(lv["icon"]))) + traits
         tagline = '<p class="nft-tag">%s</p>' % esc(it["tagline"]) if it.get("tagline") else ""
         story = "".join("<p>%s</p>" % esc(p) for p in it["story"])
+        url = esc(item_url(data, it))
+        name = esc(it["name"])
         cards.append(
             '<article class="nft-card" id="%s" style="--c:%s">'
             '<div class="nft-tile"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></div>'
             '<div class="nft-body"><h3>%s</h3>%s<dl class="nft-traits">%s</dl>'
-            '<details><summary>Read the story</summary>%s</details>'
-            '<a class="nft-link" href="%s" target="_blank" rel="noopener" aria-label="View %s on OpenSea (opens in a new tab)">View on OpenSea <span aria-hidden="true">&rarr;</span></a></div></article>'
+            '<div class="nft-actions"><button type="button" class="nft-read" data-story="story-%s" aria-haspopup="dialog">Read the story</button>'
+            '<a class="nft-link" href="%s" target="_blank" rel="noopener" aria-label="View %s on OpenSea (opens in a new tab)">View on OpenSea <span aria-hidden="true">&rarr;</span></a></div></div>'
+            '<dialog class="nft-dialog" id="story-%s" aria-labelledby="story-%s-t" style="--c:%s"><div class="nft-dialog-in">'
+            '<button type="button" class="nft-close" aria-label="Close the story">&times;</button>'
+            '<h3 id="story-%s-t">%s</h3>%s<div class="nft-story">%s</div>'
+            '<a class="nft-link" href="%s" target="_blank" rel="noopener" aria-label="View %s on OpenSea (opens in a new tab)">View on OpenSea <span aria-hidden="true">&rarr;</span></a>'
+            '</div></dialog></article>'
             % (esc(it["slug"]), esc(it["bg"]), esc(it["image"]), it["width"], it["height"], esc(it["alt"]),
-               esc(it["name"]), tagline, traits, story, esc(item_url(data, it)), esc(it["name"])))
+               name, tagline, traits, esc(it["slug"]), url, name,
+               esc(it["slug"]), esc(it["slug"]), esc(it["bg"]), esc(it["slug"]), name, tagline, story, url, name))
     cards_html = '<div class="nft-grid">' + "".join(cards) + "</div>"
 
     page = "%s/collection.html" % SITE
@@ -77,8 +85,8 @@ def main():
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "CollectionPage", "@id": page + "#page", "url": page,
-             "name": "Naughty Seal: a collection of cartoon seals | Uncrypto The Crypto™",
-             "description": "Naughty Seal is a collection of %s cartoon seals created by Borghi Consulting™ on Ethereum. Each seal has its own story and four traits." % count_word,
+             "name": "Naughty Seal: an NFT collection of cartoon seals | Uncrypto The Crypto™",
+             "description": "Naughty Seal is an NFT collection of %s cartoon seals created by Borghi Consulting™ on Ethereum. Each seal has its own story and four traits." % count_word,
              "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"},
              "breadcrumb": {"@id": page + "#breadcrumb"}, "mainEntity": {"@id": page + "#collection"}},
             {"@type": "BreadcrumbList", "@id": page + "#breadcrumb", "itemListElement": [
