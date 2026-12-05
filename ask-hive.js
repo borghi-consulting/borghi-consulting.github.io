@@ -125,7 +125,7 @@
     return row;
   }
   function typing() { var r = say('<span class="ah-dots" aria-label="Looking through the site"><i></i><i></i><i></i></span>'); beeTurn = 1 - beeTurn; return r; }
-  function link(u, t, ext, sub) { if (!/^(https?:|mailto:|\/)/.test(u)) u = '/' + u; return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + ' <span aria-hidden="true">&rarr;</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>'; }
+  function link(u, t, ext, sub) { if (!/^(https?:|mailto:|\/)/.test(u)) u = '/' + u; return '<a href="' + u + '"' + (ext && !/forms\.gle|calendar\.app\.google|beehiiv/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + ' <span aria-hidden="true">&rarr;</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>'; }
 
   function answer(q) {
     say(esc(q), 'me');
