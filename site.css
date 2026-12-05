@@ -350,3 +350,13 @@ html.rv-on .rv-x[id]{transform:none}
 .mc-d{max-width:min(30ch,62%)}
 .mc-big .mc-d{max-width:min(34ch,55%)}
 @media(max-width:600px){.mc-big .mc-art i:nth-child(2){width:78px;height:68px;right:auto;left:1.4rem;bottom:1.1rem}.mc-big .mc-d{max-width:68%}.mc-d{max-width:72%}.mc-bee{height:120px;right:22%}}
+
+/* social icons: Join the hive (home) and the menu */
+.social{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.social a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;transition:background .2s,color .2s,transform .25s cubic-bezier(.19,1,.22,1)}
+.social a:hover,.social a:focus-visible{background:var(--yellow);color:var(--ink);transform:translateY(-3px)}
+.social svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:1rem;padding:1.3rem 1.6rem;border-radius:var(--r-lg);background:#fff}
+.follow-t{margin:0;font-family:var(--f-display);font-size:1.8rem;line-height:1}
+.mm-book .social{width:100%;margin-top:.4rem}
+.mm-book .social a{width:44px;height:44px}
