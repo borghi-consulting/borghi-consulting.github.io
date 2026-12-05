@@ -1,7 +1,7 @@
 # Borghi Consulting™ website — README and handoff
 
 Live site: **https://borghiconsulting.com** · Repo: `borghi-consulting/borghi-consulting.github.io`, branch `main`
-Last updated: **5 December 2026 (night)**. This file is not published on the site (listed in `.assetsignore`).
+Last updated: **5 December 2026 (late night)**. This file is not published on the site (listed in `.assetsignore`).
 
 Read this first when resuming work. Everything needed to rebuild, check or roll back the site is here.
 
@@ -147,7 +147,7 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 
 ## 12. Open items
 
-1. 3D bees: Gemini prompt delivered; waiting for the PNG renders, then insert them in the hero, the About card and the menu.
+1. 3D bees: done (see change log). The other Gemini renders (duo, alternative poses) are kept by Alessandro for future use.
 2. Restyle the 404 page with the v4 design.
 3. Optionally link Instagram, TikTok and X in Search Console; add Giulia as a user.
 4. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
@@ -163,3 +163,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 5 Dec 2026 (afternoon) | Redesign v3 (sheets, pills, dropdown menu) on all 15 pages |
 | 5 Dec 2026 (evening) | v4: menu overlay of colour cards, scroll motion, ticker, tilt; fixed tables, FAQ and back-to-top on mobile; same-tab forms; "Independent" wording; github.io redirect; Always Use HTTPS |
 | 5 Dec 2026 (night) | Search Console verified, sitemap submitted; short links; self-hosted fonts; social icons on home and in the menu; this README |
+| 5 Dec 2026 (late) | 3D bees (Gemini renders) replace the flat ones in the same places, same file names `bee-alessandro.webp` / `bee-giulia.webp` (266×384 / 250×384, transparent). Originals stay in Git history |
