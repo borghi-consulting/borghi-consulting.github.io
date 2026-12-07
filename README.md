@@ -1,7 +1,7 @@
 # Borghi Consulting™ website — README and handoff
 
 Live site: **https://borghiconsulting.com** · Repo: `borghi-consulting/borghi-consulting.github.io`, branch `main`
-Last updated: **5 December 2026 (late night)**. This file is not published on the site (listed in `.assetsignore`).
+Last updated: **7 December 2026**. This file is not published on the site (listed in `.assetsignore`).
 
 Read this first when resuming work. Everything needed to rebuild, check or roll back the site is here.
 
@@ -140,6 +140,8 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | `backup-2026-12-05-pre-v4` | before the menu overlay and motion |
 | `backup-2026-12-05-v4-live` | v4 live |
 | `backup-2026-12-05-night` | this README, fonts, social icons, short links |
+| `backup-2026-12-05-bees3d` | 3D bee mascots live |
+| `backup-2026-12-07-pre-404` | before the v4 restyle of the 404 page (tag kept in the 7 Dec bundle; on GitHub the same snapshot is commit `d265f11`) |
 
   Older tags: `backup-2026-12-04-pre-collection`, `-pre-clean-urls`, `-pre-domain`, `-pre-ux`, `backup-2026-12-05-pre-what-is`.
 - **Zip and bundle files** are delivered in the chat after each release and kept by Alessandro in the desktop folder `Backups/`.
@@ -148,11 +150,10 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 ## 12. Open items
 
 1. 3D bees: done (see change log). The other Gemini renders (duo, alternative poses) are kept by Alessandro for future use.
-2. Restyle the 404 page with the v4 design.
-3. Optionally link Instagram, TikTok and X in Search Console; add Giulia as a user.
-4. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
-5. Branch preview URLs on Cloudflare (currently 404).
-6. GitHub tokens pasted in chat must be **deleted** (GitHub → Settings → Developer settings → Fine-grained tokens). Better long term: connect GitHub in claude.ai → Settings → Connectors.
+2. Optionally link Instagram, TikTok and X in Search Console; add Giulia as a user.
+3. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
+4. Branch preview URLs on Cloudflare (currently 404).
+5. GitHub tokens pasted in chat must be **deleted** (GitHub → Settings → Developer settings → Fine-grained tokens). Better long term: connect GitHub in claude.ai → Settings → Connectors.
 
 ## 13. Change log
 
@@ -164,3 +165,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 5 Dec 2026 (evening) | v4: menu overlay of colour cards, scroll motion, ticker, tilt; fixed tables, FAQ and back-to-top on mobile; same-tab forms; "Independent" wording; github.io redirect; Always Use HTTPS |
 | 5 Dec 2026 (night) | Search Console verified, sitemap submitted; short links; self-hosted fonts; social icons on home and in the menu; this README |
 | 5 Dec 2026 (late) | 3D bees (Gemini renders) replace the flat ones in the same places, same file names `bee-alessandro.webp` / `bee-giulia.webp` (266×384 / 250×384, transparent). Originals stay in Git history |
+| 7 Dec 2026 | 404 page restyled with the v4 design (menu overlay, yellow sheet, pill buttons, small bee, full footer); all links absolute so it works at any missing path. Only `404.html` changed |
