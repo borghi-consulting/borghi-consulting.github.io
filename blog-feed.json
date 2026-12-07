@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-01T21:19:01.718Z",
+  "updated": "2026-12-07T13:39:38.728Z",
   "posts": [
+    {
+      "title": "Post-Quantum Bitcoin: 64 Days Is an Estimate.",
+      "description": "Here Is What PQSB Actually Says",
+      "date": 1796619403,
+      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/e4ed7f91-d50b-4e08-b262-07c09147b784/Post-Quantum_Bitcoin_blog_banner.png",
+      "url": "https://thehive5dispatch.beehiiv.com/p/post-quantum-bitcoin-64-days-is-an-estimate"
+    },
     {
       "title": "Legally Theirs, Practically Gone",
       "description": "If something happened to you tomorrow, could your family reach your crypto?",
@@ -77,13 +84,6 @@
       "date": 1792646588,
       "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/68dd8bdd-d5d2-4c6f-9cb6-60ce66c65e8a/Podvibe_Cover.png",
       "url": "https://thehive5dispatch.beehiiv.com/p/the-banks-said-no-to-crypto-so-why-are-they-building-on-blockchain"
-    },
-    {
-      "title": "40 Screenshots. One Crypto Tax Mess.",
-      "description": "Five steps to turn a folder of cropped screenshots into records a tax agent can actually use.",
-      "date": 1792590319,
-      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/c34b23e7-7f2e-4dec-8fd4-db72d66b12b2/dd.png",
-      "url": "https://thehive5dispatch.beehiiv.com/p/40-screenshots-one-crypto-tax-mess"
     }
   ]
 }
