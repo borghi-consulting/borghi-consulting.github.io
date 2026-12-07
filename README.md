@@ -54,8 +54,8 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 - **Property:** type **Domain** `borghiconsulting.com`, owned by `alessandro.borghi@borghiconsulting.com` (in Chrome it is the `/u/1/` account). It was verified with the automatic Cloudflare TXT record.
 - **Sitemap:** submitted as the full URL `https://borghiconsulting.com/sitemap.xml`. Status: **Success, 13 pages**. The private `services_pricing` page is not listed and is `noindex`.
 - **Indexing requested** for `/` and `/services`; `/about` was also requested.
-- **Linked channels:** YouTube @BorghiConsulting ("Add property"). Instagram, TikTok and X can be linked from the welcome page of the same account.
-- **To give Giulia access:** Settings → Users and permissions → Add user → `giulia.dagostino@borghiconsulting.com` → Full.
+- **Platform properties (social channels):** YouTube @BorghiConsulting, Instagram @borghiconsulting, TikTok @uncryptothecrypto and X @BConsulting2B are all linked (checked 7 Dec 2026). Switch between them with the property selector at the top left.
+- **Users:** `giulia.dagostino@borghiconsulting.com` added with **Full** permission on the domain property (7 Dec 2026). Each social platform property is separate: to give her those too, repeat Settings → Users and permissions → Add user on each one.
 
 ## 5. Privacy, cookies and statistics
 
@@ -150,10 +150,9 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 ## 12. Open items
 
 1. 3D bees: done (see change log). The other Gemini renders (duo, alternative poses) are kept by Alessandro for future use.
-2. Optionally link Instagram, TikTok and X in Search Console; add Giulia as a user.
-3. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
-4. Branch preview URLs on Cloudflare (currently 404).
-5. GitHub tokens pasted in chat must be **deleted** (GitHub → Settings → Developer settings → Fine-grained tokens). Better long term: connect GitHub in claude.ai → Settings → Connectors.
+2. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
+3. Branch preview URLs on Cloudflare (currently 404).
+4. GitHub tokens pasted in chat must be **deleted** (GitHub → Settings → Developer settings → Fine-grained tokens). GitHub is now connected in claude.ai (7 Dec 2026), so Claude pushes without tokens.
 
 ## 13. Change log
 
@@ -166,3 +165,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 5 Dec 2026 (night) | Search Console verified, sitemap submitted; short links; self-hosted fonts; social icons on home and in the menu; this README |
 | 5 Dec 2026 (late) | 3D bees (Gemini renders) replace the flat ones in the same places, same file names `bee-alessandro.webp` / `bee-giulia.webp` (266×384 / 250×384, transparent). Originals stay in Git history |
 | 7 Dec 2026 | 404 page restyled with the v4 design (menu overlay, yellow sheet, pill buttons, small bee, full footer); all links absolute so it works at any missing path. Only `404.html` changed |
+| 7 Dec 2026 | Search Console: confirmed Instagram, TikTok, X and YouTube platform properties; Giulia added as Full user on the domain property. GitHub connected to claude.ai |
