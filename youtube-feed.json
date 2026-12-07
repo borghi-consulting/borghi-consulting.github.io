@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-04T06:15:53.231Z",
+  "updated": "2026-12-07T02:48:50.004Z",
   "videos": [
+    {
+      "id": "thrf3h9n5tE",
+      "title": "Do You Already Know Your Cut?",
+      "date": 1796610065,
+      "url": "https://www.youtube.com/watch?v=thrf3h9n5tE",
+      "thumb": "https://i.ytimg.com/vi/thrf3h9n5tE/mqdefault.jpg"
+    },
     {
       "id": "FJOgn_3jUyM",
       "title": "Bitcoin Fell 13.5% Over a Warning",
@@ -35,13 +42,6 @@
       "date": 1796132326,
       "url": "https://www.youtube.com/watch?v=iiN9UlgnqX8",
       "thumb": "https://i.ytimg.com/vi/iiN9UlgnqX8/mqdefault.jpg"
-    },
-    {
-      "id": "Yp-wmrKSbDo",
-      "title": "New crypto rules",
-      "date": 1796100567,
-      "url": "https://www.youtube.com/watch?v=Yp-wmrKSbDo",
-      "thumb": "https://i.ytimg.com/vi/Yp-wmrKSbDo/mqdefault.jpg"
     }
   ]
 }
