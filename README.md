@@ -34,7 +34,8 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
   - `_headers`: security headers on everything; 1-year immutable cache for the versioned CSS/JS and for `/fonts/*`; 1-day cache for images; `noindex` on the workers.dev preview.
   - `_redirects`: short links (section 6).
 - **Clean URLs:** `/about.html` redirects to `/about`. Internal links always use the clean form, and the home is `/`.
-- **Preview URL:** borghi-consulting.alessandro-borghi.workers.dev (noindex). Branch previews do not work yet.
+- **Preview URL:** borghi-consulting.alessandro-borghi.workers.dev (noindex).
+- **Branch previews (working since 8 Dec 2026):** every push to a branch other than `main` builds a Preview with `npx wrangler preview` at `https://<branch>-borghi-consulting.alessandro-borghi.workers.dev` (noindex). Use them to show new designs before merging. They need the `"previews": {}` block in `wrangler.jsonc`: without it every branch build failed with "configuration is missing a `previews` block", which is why previews returned 404 until 8 Dec.
 
 ## 3. Domain, DNS and redirects
 
@@ -156,10 +157,9 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 
 1. 3D bees: done (see change log). The other Gemini renders (duo, alternative poses) are kept by Alessandro for future use.
 2. Later: Quick Check inside the site (Workers + Turnstile), still sending answers to Google Form / Hive Manager.
-3. Branch preview URLs on Cloudflare (currently 404).
-4. GitHub tokens: deleted by Alessandro (confirmed 7 Dec 2026). GitHub is connected in claude.ai, so Claude pushes without tokens. Never paste tokens in chat again.
-5. **Move this README (and other working documents) to a private repo.** This repo is public, so `.assetsignore` only keeps README out of the Cloudflare site, not out of GitHub. Decided 8 Dec 2026: make it private; waiting for the private repo to be created.
-6. Sitemap: Search Console must re-read `sitemap.xml` (now 14 URLs, includes `/faq`); request indexing for `/faq`.
+3. GitHub tokens: deleted by Alessandro (confirmed 7 Dec 2026). GitHub is connected in claude.ai, so Claude pushes without tokens. Never paste tokens in chat again.
+4. **Move this README (and other working documents) to a private repo.** This repo is public, so `.assetsignore` only keeps README out of the Cloudflare site, not out of GitHub. Decided 8 Dec 2026: make it private; waiting for the private repo to be created.
+5. Sitemap: done 8 Dec 2026 (see §4).
 
 ## 13. Change log
 
@@ -176,3 +176,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 8 Dec 2026 | FAQ "Are you financial advisers?" reworded (HTML, JSON-LD, `search-index.json`): generic "everything is educational" line replaced by concrete wording; `/faq` added to `sitemap.xml` (14 URLs); obsolete branch `fix-what-is-block` discarded (its changes were already on `main` in the v4 redesign). Rollback tag: `backup-2026-12-08-pre-faq-sitemap` |
 | 8 Dec 2026 | Rule added at the top of this README: Claude asks who is writing at the start of every session; Alessandro is the administrator. Local folder on Giulia's iMac (`~/borghi-consulting.github.io`) reorganised into `Site current/`, `Web pages not published/` (renamed from the misspelt name), `Backups/` (latest only) and `Archive/` (everything superseded, by date); see its `README (folder map).md` |
 | 8 Dec 2026 | Search Console: wrong "sitemap" entry `/faq` (1 error) removed; `sitemap.xml` is the only entry (Success, 14 pages); re-crawl of `/faq` requested. Pitfall and fix documented in §4 |
+| 8 Dec 2026 | Branch previews fixed: `"previews": {}` added to `wrangler.jsonc` (preview builds had always failed without it). Tested on branch `preview-check` (Ready, `/faq` served). Rollback: remove the block |
