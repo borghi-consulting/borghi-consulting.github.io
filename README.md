@@ -54,8 +54,11 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 ## 4. Google Search Console (5 Dec 2026)
 
 - **Property:** type **Domain** `borghiconsulting.com`, owned by `alessandro.borghi@borghiconsulting.com` (in Chrome it is the `/u/1/` account). It was verified with the automatic Cloudflare TXT record.
-- **Sitemap:** submitted as the full URL `https://borghiconsulting.com/sitemap.xml`. Status: **Success, 13 pages**. The private `services_pricing` page is not listed and is `noindex`.
-- **Indexing requested** for `/` and `/services`; `/about` was also requested.
+- **Sitemap:** submitted as the full URL `https://borghiconsulting.com/sitemap.xml`. Status on 8 Dec 2026: **Success, 14 pages** (includes `/faq`). The private `services_pricing` page is not listed and is `noindex`. It must be the **only** entry in Sitemaps.
+- **Indexing requested** for `/`, `/services`, `/about` (5 Dec) and `/faq` (8 Dec: already "URL is on Google", re-crawl requested after the FAQ wording change).
+- **Known pitfall (happened twice, 7–8 Dec):** a page address (e.g. `https://borghiconsulting.com/faq`) typed into **Sitemaps → "Add a new sitemap"** is saved as a fake sitemap with "1 error". Page addresses go only in the grey **"Inspect any URL"** bar at the top of Search Console, then **Request indexing**.
+  - **To remove a wrong entry:** Sitemaps → click the wrong row → **⋮** (top right) → **Remove sitemap** → **Remove**. The ⋮ on the row itself only offers "See page indexing".
+- **Claude access:** Claude can operate Search Console directly through the Claude in Chrome extension (Alessandro's Chrome, `/u/1/` account). The built-in browser of the Claude app is signed out of Google.
 - **Platform properties (social channels):** YouTube @BorghiConsulting, Instagram @borghiconsulting, TikTok @uncryptothecrypto and X @BConsulting2B are all linked (checked 7 Dec 2026). Switch between them with the property selector at the top left.
 - **Users:** `giulia.dagostino@borghiconsulting.com` added with **Full** permission on the domain property (7 Dec 2026). Each social platform property is separate: to give her those too, repeat Settings → Users and permissions → Add user on each one.
 
@@ -172,3 +175,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 7 Dec 2026 | Search Console: confirmed Instagram, TikTok, X and YouTube platform properties; Giulia added as Full user on the domain property. GitHub connected to claude.ai |
 | 8 Dec 2026 | FAQ "Are you financial advisers?" reworded (HTML, JSON-LD, `search-index.json`): generic "everything is educational" line replaced by concrete wording; `/faq` added to `sitemap.xml` (14 URLs); obsolete branch `fix-what-is-block` discarded (its changes were already on `main` in the v4 redesign). Rollback tag: `backup-2026-12-08-pre-faq-sitemap` |
 | 8 Dec 2026 | Rule added at the top of this README: Claude asks who is writing at the start of every session; Alessandro is the administrator. Local folder on Giulia's iMac (`~/borghi-consulting.github.io`) reorganised into `Site current/`, `Web pages not published/` (renamed from the misspelt name), `Backups/` (latest only) and `Archive/` (everything superseded, by date); see its `README (folder map).md` |
+| 8 Dec 2026 | Search Console: wrong "sitemap" entry `/faq` (1 error) removed; `sitemap.xml` is the only entry (Success, 14 pages); re-crawl of `/faq` requested. Pitfall and fix documented in §4 |
