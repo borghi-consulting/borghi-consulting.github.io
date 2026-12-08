@@ -5,6 +5,8 @@ Last updated: **8 December 2026**. This file is not published on the site (liste
 
 Read this first when resuming work. Everything needed to rebuild, check or roll back the site is here.
 
+**Who is speaking (rule from 8 Dec 2026).** Alessandro and Giulia both work with Claude, sometimes from the same Claude account (Giulia's iMac). Claude cannot tell them apart by voice or account. At the start of every session, Claude asks who is writing. **Alessandro is the administrator: his decisions are final and Claude proceeds on them.**
+
 ---
 
 ## 1. How the site is built
@@ -169,3 +171,4 @@ Read this first when resuming work. Everything needed to rebuild, check or roll 
 | 7 Dec 2026 | 404 page restyled with the v4 design (menu overlay, yellow sheet, pill buttons, small bee, full footer); all links absolute so it works at any missing path. Only `404.html` changed |
 | 7 Dec 2026 | Search Console: confirmed Instagram, TikTok, X and YouTube platform properties; Giulia added as Full user on the domain property. GitHub connected to claude.ai |
 | 8 Dec 2026 | FAQ "Are you financial advisers?" reworded (HTML, JSON-LD, `search-index.json`): generic "everything is educational" line replaced by concrete wording; `/faq` added to `sitemap.xml` (14 URLs); obsolete branch `fix-what-is-block` discarded (its changes were already on `main` in the v4 redesign). Rollback tag: `backup-2026-12-08-pre-faq-sitemap` |
+| 8 Dec 2026 | Rule added at the top of this README: Claude asks who is writing at the start of every session; Alessandro is the administrator. Local folder on Giulia's iMac refreshed to `abaabb7` (see its `README (folder map).md`) |
