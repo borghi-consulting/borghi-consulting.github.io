@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-07T14:05:46.018Z",
+  "updated": "2026-12-08T15:50:26.341Z",
   "videos": [
+    {
+      "id": "NsiMrUICzNU",
+      "title": "Your Coins Crossed a Bridge.",
+      "date": 1796723191,
+      "url": "https://www.youtube.com/watch?v=NsiMrUICzNU",
+      "thumb": "https://i.ytimg.com/vi/NsiMrUICzNU/mqdefault.jpg"
+    },
     {
       "id": "W8czQeyMztI",
       "title": "Gifting Crypto This Christmas?",
@@ -35,13 +42,6 @@
       "date": 1796199275,
       "url": "https://www.youtube.com/watch?v=p6KHTYFr2SE",
       "thumb": "https://i.ytimg.com/vi/p6KHTYFr2SE/mqdefault.jpg"
-    },
-    {
-      "id": "1tufoNdueWw",
-      "title": "Bitcoin just had its worst month since 2022.",
-      "date": 1796136229,
-      "url": "https://www.youtube.com/watch?v=1tufoNdueWw",
-      "thumb": "https://i.ytimg.com/vi/1tufoNdueWw/mqdefault.jpg"
     }
   ]
 }
