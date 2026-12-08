@@ -6,5 +6,9 @@
   "assets": {
     "directory": "./",
     "not_found_handling": "404-page"
-  }
+  },
+  // Required by Worker Previews: non-production branches are built with `npx wrangler preview`,
+  // which refuses to run without this block. It can stay empty: assets and compatibility settings
+  // above apply to previews too. Production (`wrangler deploy` on main) is not affected.
+  "previews": {}
 }
