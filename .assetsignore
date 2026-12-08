@@ -3,7 +3,6 @@
 .github
 wrangler.jsonc
 .assetsignore
-nft-collection.json
 CNAME
 README.md
 tools
