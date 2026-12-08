@@ -7,6 +7,6 @@ Source of **https://borghiconsulting.com**: Uncrypto The Crypto™ by Borghi Con
 - Branches other than `main` get a preview at `https://<branch>-borghi-consulting.alessandro-borghi.workers.dev` (not indexed).
 - `tools/verify.py` checks internal links and anchors before a release.
 
-Internal documentation (procedures, release checklist, change log) is kept in a private repository.
+Only files the site serves (and the files that deploy it) belong in this repository. Everything else about the site, including internal documentation, working files and procedures, is kept in a private repository.
 
 The content of this site is educational and is not financial advice.
