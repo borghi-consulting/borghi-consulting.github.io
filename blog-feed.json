@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-08T15:35:01.993Z",
+  "updated": "2026-12-09T14:58:16.037Z",
   "posts": [
+    {
+      "title": "Score a Coin Before It Gets a Place in Your Plan",
+      "description": "Five questions before any coin gets a place in your plan",
+      "date": 1796824859,
+      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/61509b05-7d68-4421-a91d-a7b5ab693391/BC___Covers.png",
+      "url": "https://thehive5dispatch.beehiiv.com/p/score-a-coin-before-it-gets-a-place-in-your-plan"
+    },
     {
       "title": "Black Swans and Halvings: How to Read Bitcoin",
       "description": "Bitcoin's story has been shaped by two forces. One is written in the code and arrives on schedule. The other is written nowhere and arrives without warning. Once you can tell them apart, the next alarming headline reads…",
@@ -77,13 +84,6 @@
       "date": 1793622771,
       "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/7e69fda7-73d8-4243-a05c-0918adb76287/BC__Facebook_Cover_.png",
       "url": "https://thehive5dispatch.beehiiv.com/p/why-your-cleanest-entries-still-get-trapped"
-    },
-    {
-      "title": "Your Crypto Is on a Big App. But Is It Really Protected?",
-      "description": "Three questions every Australian household should ask before trusting a platform with their crypto.",
-      "date": 1793236712,
-      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/b51d6a44-4740-44c5-95da-fb70811ecbaf/Three_Questions_Your_Platform_Should_Answer_.png",
-      "url": "https://thehive5dispatch.beehiiv.com/p/your-crypto-is-on-a-big-app-but-is-it-really-protected"
     }
   ]
 }
