@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-08T15:50:26.341Z",
+  "updated": "2026-12-09T15:23:07.811Z",
   "videos": [
+    {
+      "id": "XRQWetXMmyo",
+      "title": "Score a Coin Before It Gets a Place in Your Plan",
+      "date": 1796823903,
+      "url": "https://www.youtube.com/watch?v=XRQWetXMmyo",
+      "thumb": "https://i.ytimg.com/vi/XRQWetXMmyo/mqdefault.jpg"
+    },
     {
       "id": "NsiMrUICzNU",
       "title": "Your Coins Crossed a Bridge.",
@@ -35,13 +42,6 @@
       "date": 1796352091,
       "url": "https://www.youtube.com/watch?v=Fnsj7_kaJEc",
       "thumb": "https://i.ytimg.com/vi/Fnsj7_kaJEc/mqdefault.jpg"
-    },
-    {
-      "id": "p6KHTYFr2SE",
-      "title": "Seven Days. Every CORE Asset Red.",
-      "date": 1796199275,
-      "url": "https://www.youtube.com/watch?v=p6KHTYFr2SE",
-      "thumb": "https://i.ytimg.com/vi/p6KHTYFr2SE/mqdefault.jpg"
     }
   ]
 }
