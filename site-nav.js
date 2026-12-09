@@ -29,7 +29,7 @@
     newsletter: { k: 'Free newsletter', t: 'Structure before speculation, in your inbox.', p: 'Plain-language posts on crypto structure and risk. Free, and you can unsubscribe at any time.',
       links: [['Subscribe', 'https://thehive5dispatch.beehiiv.com']] },
     quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. Your answers start your Hive Risk Profile\u2122.',
-      links: [['Take the Quick Check', 'https://forms.gle/SapWaQJCXMnXCYEQA']] },
+      links: [['Take the Quick Check', '/check']] },
     call: { k: 'Free 30-minute chat', t: 'Talk it through with us.', p: 'Bring your questions and ask us directly. Pick whoever suits you.',
       links: [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']] },
     telegram: { k: 'Community', t: 'Join the hive on Telegram.', p: 'Updates from Uncrypto The Crypto\u2122, straight to your phone.',
@@ -204,7 +204,7 @@
     var box = d.createElement('aside');
     box.className = 'nudge nudge-' + k; box.setAttribute('aria-label', n.k);
     var links = n.links.map(function (l) {
-      return '<a class="' + (n.chips ? 'nudge-chip' : 'nudge-cta') + '" href="' + l[1] + '"' + (/forms\.gle|calendar\.app\.google|beehiiv/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + l[0] + (n.chips ? '' : ' <span aria-hidden="true">&rarr;</span>') + '</a>';
+      return '<a class="' + (n.chips ? 'nudge-chip' : 'nudge-cta') + '" href="' + l[1] + '"' + (/^\/|forms\.gle|calendar\.app\.google|beehiiv/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + l[0] + (n.chips ? '' : ' <span aria-hidden="true">&rarr;</span>') + '</a>';
     }).join('');
     box.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">&times;</button>' +
       '<span class="nudge-k">' + n.k + '</span><p class="nudge-t">' + n.t + '</p><p class="nudge-p">' + n.p + '</p>' +

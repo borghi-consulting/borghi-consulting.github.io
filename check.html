@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Check (prototype) | Uncrypto The Crypto™ by Borghi Consulting™</title>
+<meta name="description" content="About 2 minutes. A few questions so we can point you to the right next step.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#F5F7FA">
+<link rel="canonical" href="https://borghiconsulting.com/check">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,6 75,6 100,50 75,94 25,94 0,50' fill='%23FFD100'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uncrypto The Crypto™ by Borghi Consulting™">
+<meta property="og:title" content="Free Crypto Tools | Uncrypto The Crypto™ by Borghi Consulting™">
+<meta property="og:description" content="Three free, educational crypto tools: a live converter with price history, a gain and loss symmetry calculator, and a plain-language glossary.">
+<meta property="og:url" content="https://borghiconsulting.com/tools">
+<meta property="og:image" content="https://borghiconsulting.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uncrypto The Crypto™ by Borghi Consulting™. Structure before speculation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://borghiconsulting.com/og-image.jpg">
+<meta name="twitter:title" content="Free Crypto Tools | Uncrypto The Crypto™ by Borghi Consulting™">
+<meta name="twitter:description" content="Three free, educational crypto tools: a live converter with price history, a gain and loss symmetry calculator, and a plain-language glossary.">
+<link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{
+  --black:#000;--white:#fff;--yellow:#FFD100;--azure:#00A3E0;--azure-soft:#A8D8EA;
+  --bg:#F5F7FA;--surface:#fff;--ink:#111;--body:#3A3A3A;--muted:#6f6f6f;
+  --line:rgba(0,0,0,.09);
+  --f-display:'Bebas Neue',Impact,sans-serif;--f-body:'DM Sans',system-ui,sans-serif;--f-script:'Dancing Script',cursive;
+  /* type scale */
+  --fs-h1:clamp(2.5rem,6.4vw,5.6rem);--fs-h2:clamp(2.4rem,4.8vw,3.6rem);--fs-h3:1.55rem;--fs-h4:1.2rem;
+  --fs-lead:1.05rem;--fs-body:.95rem;--fs-small:.85rem;--fs-label:.75rem;
+  --sec:6rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);font-size:var(--fs-body);background:var(--bg);color:var(--body);line-height:1.75;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;letter-spacing:.06em;color:var(--ink);line-height:1.05}
+h2{font-size:var(--fs-h2)} h3{font-size:var(--fs-h3)} h4{font-size:var(--fs-h4)}
+p{margin-bottom:1rem} p:last-child{margin-bottom:0}
+a{color:inherit}
+strong{color:var(--ink);font-weight:600}
+ul,ol{list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hex-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.hex-bg svg{width:100%;height:100%}
+.wrap{position:relative;z-index:1}
+.container{max-width:1060px;margin:0 auto;padding:0 2rem}
+section[id],#menu{scroll-margin-top:80px}
+
+/* shared section anatomy: eyebrow / h2 / rule / lead */
+.section{padding:var(--sec) 0}
+.alt{background:var(--surface)}
+.eyebrow{display:block;font-size:var(--fs-label);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.rule{width:48px;height:2px;background:var(--yellow);margin:1.4rem 0 1.6rem}
+.lead{max-width:700px;font-size:var(--fs-lead);line-height:1.8}
+.script{font-family:var(--f-script);color:var(--azure);font-weight:600}
+.next{display:flex;justify-content:flex-end;margin-top:3rem}
+.next a{font-size:var(--fs-label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--yellow);padding-bottom:.2rem}
+.next a:hover{color:var(--azure)}
+.dark .next a{color:var(--white)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 2rem;background:rgba(245,247,250,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--f-display);font-size:1.4rem;letter-spacing:.1em;color:var(--ink);line-height:1;text-decoration:none}
+.logo span{color:var(--azure)}
+.logo small{display:block;font-family:var(--f-body);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav-menu{font-size:var(--fs-label);font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:.5rem 1rem;white-space:nowrap}
+.nav-menu:hover{background:var(--yellow);border-color:var(--yellow)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8.5rem 2rem 4.5rem}
+.byline{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1.6rem}
+.bee-by{width:108px;height:auto;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.bee-by{animation:none}html{scroll-behavior:auto}}
+.hero-eyebrow{font-size:.85rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+.hero-eyebrow strong{font-weight:700;color:var(--ink)}
+.hero-eyebrow em{font-family:var(--f-script);font-style:normal;font-weight:600;font-size:1.6em;letter-spacing:.02em;text-transform:none;color:var(--azure);vertical-align:middle}
+.hero h1{font-size:var(--fs-h1);margin-bottom:.2rem}
+.hero .script{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.2}
+.hero .rule{margin:0 auto 2rem}
+.hero-tagline{font-family:var(--f-display);font-size:clamp(1.3rem,2.8vw,1.8rem);letter-spacing:.06em;line-height:1.3;color:var(--ink);margin-bottom:1.8rem}
+.hero-tagline span{color:var(--azure)}
+.hero-body{max-width:660px;font-size:var(--fs-lead);line-height:1.8}
+
+/* menu */
+.menu{padding:1rem 0 var(--sec)}
+.menu-box{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--yellow);padding:2.5rem;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.menu-box h2{margin-bottom:.4rem}
+.menu-hint{font-size:var(--fs-small);color:var(--muted);margin:.4rem 0 1.6rem}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-list a{height:100%;display:flex;align-items:center;gap:1rem;padding:.9rem 1rem .9rem 1.1rem;background:var(--bg);border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);transition:background .2s,color .2s,transform .2s,box-shadow .2s;cursor:pointer}
+.menu-n{font-family:var(--f-display);font-size:1.5rem;color:var(--azure);width:1.6rem;flex-shrink:0}
+.menu-t{flex:1;display:block}
+.menu-t b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.25rem;letter-spacing:.05em;line-height:1.15}
+.menu-t i{display:block;font-style:normal;font-size:var(--fs-small);line-height:1.45;color:var(--body);margin-top:2px}
+.menu-go{flex-shrink:0;width:2.4rem;height:2.4rem;display:grid;place-items:center;background:var(--ink);color:var(--yellow);font-size:1.2rem;transition:transform .2s,background .2s}
+.menu-list a:hover,.menu-list a:focus-visible{background:var(--ink);color:var(--white);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.menu-list a:hover .menu-t i,.menu-list a:focus-visible .menu-t i{color:rgba(255,255,255,.75)}
+.menu-list a:hover .menu-t b,.menu-list a:focus-visible .menu-t b{color:var(--white)}
+.menu-list a:hover .menu-go,.menu-list a:focus-visible .menu-go{background:var(--yellow);color:var(--ink);transform:translateX(4px)}
+.to-top{position:fixed;right:1rem;bottom:1rem;z-index:90;padding:.7rem 1.1rem;background:var(--black);color:var(--yellow);font-family:var(--f-display);font-size:1.05rem;letter-spacing:.12em;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.to-top:hover{background:var(--yellow);color:var(--black)}
+
+/* how we work: flat, non-clickable */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+.how-card{padding:1.6rem 1.5rem 1.6rem 1.5rem;background:rgba(255,255,255,.55);border:1px dashed rgba(0,0,0,.18)}
+.hexa{display:block;width:34px;height:30px;background:var(--yellow);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);margin-bottom:.9rem}
+.how-card h3{font-size:1.3rem;margin-bottom:.45rem}
+.how-card p{font-size:var(--fs-small);line-height:1.7}
+.how-note{margin-top:1.4rem;font-size:var(--fs-small);color:var(--muted);font-style:italic}
+
+/* system diagram */
+.system{margin-top:2.5rem;border:1px solid rgba(255,209,0,.6);background:var(--bg)}
+.sys-frame{padding:.9rem 1.5rem;background:var(--yellow);color:var(--black)}
+.sys-frame strong{display:block;font-family:var(--f-display);font-weight:400;letter-spacing:.1em;font-size:1.25rem;line-height:1.1;color:var(--black)}
+.sys-frame span{font-size:var(--fs-small)}
+.sys-body{display:flex;flex-direction:column;gap:12px;padding:1.2rem}
+.sys-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.layer{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
+.layer h3{margin:.2rem 0 .6rem}
+.layer p{font-size:var(--fs-small);line-height:1.7}
+.q{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--azure)}
+.layer.dk{background:var(--black);border-color:var(--black)}
+.layer.dk h3{color:var(--white)} .layer.dk p{color:rgba(255,255,255,.7)} .layer.dk .q{color:var(--yellow)}
+.sub{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azure);margin:1.1rem 0 .5rem}
+.dk .sub{color:rgba(255,255,255,.55)}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:.8rem 0 0;counter-reset:st}
+.steps5 li{counter-increment:st;background:rgba(255,255,255,.07);border-top:2px solid var(--yellow);padding:.8rem;font-size:var(--fs-small);line-height:1.45;color:rgba(255,255,255,.8)}
+.steps5 li::before{content:"STEP " counter(st);display:block;font-size:.65rem;font-weight:700;letter-spacing:.2em;color:var(--yellow);margin-bottom:.3rem}
+.steps5 b{display:block;color:var(--white);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:var(--fs-label);padding:.3rem .65rem;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
+.chips.light li{border:1px solid rgba(0,0,0,.18);color:var(--ink);background:var(--bg)}
+.chips.flow{gap:6px 4px}
+.chips.flow li{border-top:2px solid var(--azure);font-weight:600;padding:.35rem .55rem}
+.chips.flow li:not(:last-child)::after{content:"\2192";margin-left:.4rem;color:var(--azure);font-weight:700}
+.zones{display:grid;gap:6px;margin:.9rem 0}
+.zones li{border-left:6px solid;padding:.5rem .8rem;background:rgba(0,0,0,.03);font-size:var(--fs-small);line-height:1.45}
+.zones b{display:block;color:var(--ink)}
+.zones em{font-style:normal;font-weight:600;color:var(--ink)}
+.layer .z-green{border-color:#5B8C3A}.layer .z-lime{border-color:#A8C93C}.layer .z-amber{border-color:#F0A500}.layer .z-orange{border-color:#E67E22}.layer .z-red{border-color:#C0392B}
+.route{border:1px solid var(--line);padding:.8rem 1rem;margin-top:.7rem}
+.route b{display:block;color:var(--ink);font-size:var(--fs-small)}
+.route small{display:block;font-size:var(--fs-label);color:var(--muted);margin:.1rem 0 .45rem}
+.route li{font-size:var(--fs-small);line-height:1.5}
+.note{margin-top:1.5rem}
+
+/* hive block strategy (dark) */
+.dark{background:var(--black);color:rgba(255,255,255,.7)}
+.dark h2{color:var(--white)} .dark .eyebrow{color:var(--yellow)} .dark strong{color:var(--white)}
+.honey{--w:min(248px,calc((100vw - 4rem)/4));position:relative;width:calc(var(--w)*4);height:calc(var(--w)*1.3);margin:2.5rem auto 0}
+.honey.mini{--w:min(138px,calc((100vw - 9rem)/4));margin:1.4rem auto 0}
+.hx{--hexclip:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);position:absolute;top:0;left:calc(var(--w)*.75*var(--i));width:var(--w);height:calc(var(--w)*.866);background:var(--c);clip-path:var(--hexclip);transform:scale(.975)}
+.hx.odd{top:calc(var(--w)*.433)}
+.hx::before{content:"";position:absolute;inset:3px;background:#0d0d0d;clip-path:var(--hexclip)}
+.hx-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22%}
+.hx-in b{font-family:var(--f-display);font-weight:400;letter-spacing:.06em;line-height:1.05;color:var(--c);font-size:calc(var(--w)*.088)}
+.hx-in span{font-size:calc(var(--w)*.044);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:.3em 0 .5em;line-height:1.3}
+.hx-in p{font-size:calc(var(--w)*.053);line-height:1.35;color:rgba(255,255,255,.78);margin:0}
+.honey.mini .hx-in{padding:0 14%}.honey.mini .hx-in b{font-size:calc(var(--w)*.115)}
+.honey.mini .hx-in span,.honey.mini .hx-in p{display:none}
+.c-seed{--c:#A8D8EA}.c-core{--c:#00A3E0}.c-flow{--c:#FFD100}.c-innov{--c:#FF9F43}.c-yield{--c:#A8E6CF}
+.hx-list{display:none;margin-top:1.5rem;gap:.8rem}
+.hx-list li{font-size:var(--fs-small);line-height:1.6}.hx-list b{color:var(--white)}
+.mini-note{text-align:center;font-size:var(--fs-label);color:rgba(255,255,255,.5);margin-top:.8rem}
+.callout{margin-top:2rem;border:1px solid rgba(255,209,0,.25);padding:1.6rem 2rem;background:rgba(255,209,0,.04)}
+.callout p{font-size:var(--fs-body)} .callout strong{color:var(--yellow)}
+
+/* HQEA */
+.badge{display:inline-block;font-size:var(--fs-label);font-weight:700;letter-spacing:.22em;text-transform:uppercase;background:var(--yellow);color:var(--black);padding:.25rem .8rem;margin-bottom:1rem}
+.hq-tag{display:block;color:var(--muted);margin-bottom:1.4rem}
+.hq-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1rem;margin:2.5rem 0}
+.hq{background:var(--black);color:rgba(255,255,255,.75);padding:1.7rem}
+.hq h3{color:var(--white);margin:.2rem 0 .6rem} .hq p{font-size:var(--fs-small);line-height:1.7}
+.hq .q{color:var(--yellow)}
+.hq strong{color:var(--white)}
+.hq ul{display:grid;gap:.5rem;margin:.8rem 0 0} .hq li{font-size:var(--fs-small);line-height:1.5} .hq li strong{color:var(--white)}
+.hq .foot{margin-top:.9rem} .hq .foot strong{color:var(--white)}
+.hq.out{background:var(--azure);color:var(--black)} .hq.out *{color:var(--black)} .hq.out .q{color:var(--black)}
+.op{display:grid;place-items:center;font-family:var(--f-display);font-size:2.4rem;color:var(--azure)}
+.sub-h{font-size:2rem;margin-bottom:1rem}
+.hde{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.4rem}
+.hde li{position:relative;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--yellow);padding:1.3rem 1.1rem 1.4rem;margin-right:22px}
+.hde li:last-child{margin-right:0}
+.hde li:not(:last-child)::after{content:"\2192";position:absolute;right:-21px;top:50%;transform:translateY(-50%);width:20px;text-align:center;color:var(--azure);font-weight:700;font-size:1.1rem}
+.hde-n{font-family:var(--f-display);letter-spacing:.2em;color:var(--azure)}
+.hde h4{margin:.1rem 0 .5rem} .hde p{font-size:var(--fs-small);line-height:1.65}
+
+/* choose-programme band */
+.band{background:var(--yellow);padding:2.6rem 0}
+.band .container{display:flex;align-items:center;gap:1.5rem;justify-content:space-between;flex-wrap:wrap}
+.band h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--black)}
+.band p{color:var(--black);margin:.2rem 0 0;font-size:var(--fs-body)}
+.bee-sm{width:84px;height:auto;flex-shrink:0}
+.band-txt{display:flex;align-items:center;gap:1.1rem}
+.btn{display:inline-block;font-family:var(--f-display);font-size:1.25rem;letter-spacing:.12em;padding:.9rem 2rem;text-decoration:none;background:var(--black);color:var(--white);border:2px solid var(--black);transition:background .2s,color .2s;text-align:center}
+.btn:hover{background:var(--white);color:var(--black)}
+.btn.ghost{background:transparent;color:var(--black)} .btn.ghost:hover{background:var(--black);color:var(--white)}
+
+/* programmes */
+.rule-box{margin:0 0 2.5rem;padding:1rem 1.25rem;border-left:3px solid var(--azure);background:rgba(0,163,224,.06);font-size:var(--fs-body)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-bottom:1rem}
+.plan{position:relative;background:var(--surface);padding:2.2rem 1.6rem 1.8rem;display:flex;flex-direction:column}
+.plan.feat{background:var(--black);border-top:3px solid var(--yellow);color:rgba(255,255,255,.75)}
+.plan-badge{position:absolute;top:0;left:1.6rem;background:var(--yellow);color:var(--black);font-size:.65rem;font-weight:700;letter-spacing:.25em;padding:3px 10px}
+.plan-tier{font-size:var(--fs-label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.feat .plan-tier{color:var(--yellow)}
+.plan h3{font-size:1.4rem;margin-bottom:.9rem;white-space:nowrap} .feat h3{color:var(--white)}
+.price{font-family:var(--f-display);font-size:2.8rem;color:var(--ink);line-height:1}
+.feat .price{color:var(--yellow)}
+.price small{font-size:1.1rem;vertical-align:super}
+.price-sub{font-size:var(--fs-label);letter-spacing:.06em;color:var(--muted);margin:2px 0 1rem}
+.plan-fit{font-weight:500;color:var(--ink);font-size:var(--fs-body);line-height:1.5;margin:.6rem 0 1rem} .feat .plan-fit{color:var(--white)}
+.plan-lead{font-size:var(--fs-small);font-weight:700;color:var(--azure);margin-bottom:.7rem} .feat .plan-lead{color:var(--yellow)}
+.plan-list{flex:1;margin-bottom:1.4rem}
+.plan-list li{position:relative;padding-left:1.3rem;font-size:var(--fs-small);line-height:1.55;margin-bottom:.6rem}
+.plan-list li::before{content:"\2713";position:absolute;left:0;color:var(--azure);font-weight:700}
+.feat .plan-list li::before{color:var(--yellow)}
+.plan-meta{border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.4rem}
+.feat .plan-meta{border-color:rgba(255,255,255,.14)}
+.plan-meta dt{font-size:var(--fs-label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--azure)} .feat .plan-meta dt{color:var(--yellow)}
+.plan-meta dd{font-size:var(--fs-small);color:var(--ink);font-weight:500;margin-bottom:.3rem} .feat .plan-meta dd{color:var(--white)}
+.plan-cta{display:block;margin-top:1.4rem;font-family:var(--f-display);font-size:1.05rem;letter-spacing:.1em;padding:.85rem .5rem;text-align:center;text-decoration:none;border:2px solid var(--black);color:var(--black);transition:background .2s,color .2s}
+.plan-cta:hover{background:var(--black);color:var(--white)}
+.feat .plan-cta{border-color:var(--yellow);color:var(--yellow)} .feat .plan-cta:hover{background:var(--yellow);color:var(--black)}
+.plans-note{font-size:var(--fs-label);color:var(--muted)}
+
+/* receive */
+.recv{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.rc{margin:0;display:flex;flex-direction:column;gap:.8rem}
+.stage{background:linear-gradient(160deg,#fff 0%,#eaf0f6 100%);border:1px solid var(--line);border-top:3px solid var(--yellow)}
+.stage svg{display:block;width:100%;height:auto}
+.rc figcaption{display:flex;flex-direction:column;font-size:var(--fs-small);line-height:1.4}.rc figcaption span{font-size:var(--fs-label);color:var(--muted);letter-spacing:.08em;margin-top:2px}
+/* comparison */
+.cmp-title{font-size:2rem;margin:4rem 0 1rem}
+.cmp-hint{display:none;font-size:var(--fs-label);color:var(--muted);margin-bottom:.5rem}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:720px}
+.cmp th{padding:.9rem 1.1rem;font-size:var(--fs-label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;background:var(--black);color:rgba(255,255,255,.55)}
+.cmp th.hl{color:var(--yellow)}
+.cmp thead th:first-child{position:sticky;left:0;z-index:2}
+.cmp .cat td{background:#eceff3;font-size:var(--fs-label);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:.8rem 1.1rem .4rem}
+.cmp tbody tr:not(.cat) td,.cmp tbody th.rh{background:var(--surface);padding:.8rem 1.1rem;font-size:var(--fs-small);border-bottom:1px solid rgba(0,0,0,.05);text-align:center}
+.cmp tbody th.rh{position:sticky;left:0;z-index:1;text-align:left;color:var(--ink);font-weight:400;letter-spacing:normal;text-transform:none;min-width:180px;font-size:var(--fs-small)}
+.cmp .hlc{background:rgba(255,209,0,.08)!important}
+.cmp .sm{display:block;font-size:var(--fs-label);color:var(--muted)}
+.ck{color:var(--azure);font-weight:700}.cky{color:#b38600;font-weight:700}.dash{color:rgba(0,0,0,.25)}
+
+/* after subscribe */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:2.5rem;counter-reset:s3}
+.steps3 li{counter-increment:s3;position:relative;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--yellow);padding:1.8rem 1.6rem 1.8rem}
+.steps3 li:not(:last-child)::after{content:"\2192";position:absolute;right:-29px;top:50%;transform:translateY(-50%);width:28px;text-align:center;color:var(--azure);font-weight:700;font-size:1.3rem}
+.steps3 li::before{content:counter(s3);display:grid;place-items:center;width:2.4rem;height:2.4rem;background:var(--black);color:var(--yellow);font-family:var(--f-display);font-size:1.4rem;margin-bottom:1rem}
+.steps3 .cta-big{margin-top:1.1rem;font-size:1.05rem;padding:.7rem 1rem;background:var(--black);color:var(--white);border-color:var(--black)}
+.steps3 .cta-big:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.steps3 h3{margin-bottom:.6rem} .steps3 p{font-size:var(--fs-small)}
+.steps3 ul{margin-top:.6rem;display:grid;gap:.35rem}
+.steps3 ul li{all:unset;display:block;position:relative;padding-left:1.1rem;font-size:var(--fs-small);line-height:1.55}
+.steps3 ul li::before{all:unset;content:"\25B8";position:absolute;left:0;color:var(--azure)}
+.steps3 ul li::after{content:none!important}
+
+/* stay connected */
+.conn-col{display:flex;flex-direction:column;gap:1.5rem}.conn-col .card{flex:1}
+.conn{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;align-items:stretch}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);padding:2rem;box-shadow:0 4px 24px rgba(0,0,0,.04)}
+.card>.cta-big:last-child{margin-top:auto}
+.card.dk2{background:var(--black);border-color:var(--black);color:rgba(255,255,255,.75)}
+.card.dk2 h3{color:var(--white)}
+.card .q{margin-bottom:.4rem}.card.dk2 .q{color:var(--yellow)}
+.card h3{margin-bottom:.6rem}
+.card p{font-size:var(--fs-small);margin-bottom:1.4rem}
+.cta-big{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.3rem;text-decoration:none;font-family:var(--f-display);font-size:1.25rem;letter-spacing:.07em;background:var(--yellow);color:var(--black);border:2px solid var(--yellow);transition:background .2s,color .2s}
+.cta-big:hover{background:var(--black);color:var(--yellow);border-color:var(--black)}
+.card:not(.dk2) .cta-big{background:var(--black);color:var(--white);border-color:var(--black)}
+.card:not(.dk2) .cta-big:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.chan{display:grid;gap:8px}
+.chan a{display:flex;justify-content:space-between;padding:.8rem 1.1rem;border:1.5px solid var(--line);background:var(--bg);text-decoration:none;font-weight:600;color:var(--ink);font-size:var(--fs-small);transition:border-color .2s,background .2s}
+.chan a:hover{border-color:var(--azure);background:#fff}
+.lbl{font-size:var(--fs-label);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+.private{margin-top:1rem;font-size:var(--fs-small);color:var(--muted);font-style:italic;line-height:1.6;padding:.9rem 1.1rem;background:var(--bg);border:1px solid var(--line)}
+
+/* footer */
+footer{padding:4.5rem 0 3rem;text-align:center;background:var(--surface);border-top:1px solid rgba(255,209,0,.4)}
+footer h2{font-size:clamp(3.6rem,11vw,7rem);margin-bottom:.2rem}
+footer .script{display:block;font-size:2.2rem;margin-bottom:2rem}
+.foot-brand{font-size:var(--fs-label);letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
+.disc{max-width:780px;margin:0 auto;padding:1.4rem 1.5rem 0;border-top:1px solid var(--line);text-align:left}
+.disc h4{font-family:var(--f-body);font-size:var(--fs-label);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.disc p{font-size:.72rem;line-height:1.75;color:var(--muted)}
+
+/* responsive */
+@media(max-width:960px){
+  :root{--sec:4.5rem}
+  .recv{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr 1fr}
+  .hq-flow{grid-template-columns:1fr}.op{transform:rotate(90deg)}
+  .hde{grid-template-columns:1fr 1fr;gap:12px}.hde li{margin-right:0}.hde li::after{display:none!important}
+  .steps5{grid-template-columns:1fr 1fr}
+  .sys-row,.conn{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr;gap:14px}.steps3 li::after{display:none!important}
+}
+@media(max-width:700px){
+  .menu-list{grid-template-columns:1fr}
+  .honey{--w:calc((100vw - 2.5rem)/1.75);width:calc(var(--w)*1.75);height:calc(var(--w)*2.62)}
+  .honey.mini{--w:calc((100vw - 7rem)/1.75)}
+  .hx{left:0;top:calc(var(--w)*.433*var(--i))}.hx.odd{left:calc(var(--w)*.75);top:calc(var(--w)*.433*var(--i))}
+  .honey:not(.mini) .hx-in span,.honey:not(.mini) .hx-in p{display:none}
+  .honey:not(.mini) .hx-in b{font-size:calc(var(--w)*.1)}
+  .hx-list{display:grid}
+  .cmp-hint{display:block}
+}
+@media(max-width:560px){
+  .foot-brand{letter-spacing:.16em}
+  .container{padding:0 1.25rem}
+  nav{padding:.7rem 1.25rem}.logo{font-size:1.05rem;letter-spacing:.06em}.logo small{font-size:.55rem}
+  .nav-menu{padding:.45rem .75rem}
+  .hero{padding:7rem 1.25rem 3rem}.menu-box{padding:1.5rem 1.1rem}
+  .plans,.how-grid,.steps5,.hde,.recv{grid-template-columns:1fr}
+  .band .container{flex-direction:column;align-items:flex-start}
+  .card{padding:1.5rem 1.25rem}
+}
+
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--azure);outline-offset:3px}
+.disc h3{font-family:var(--f-body);font-size:var(--fs-label);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.6rem}
+.menu-list a .menu-t{padding-left:.2rem}
+@media(max-width:700px){.cta-row .btn{width:100%}}
+
+
+
+
+
+.crumbs{font-size:.8rem;letter-spacing:.04em;color:inherit;opacity:.85;margin:0 0 1rem}
+.crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.crumbs span[aria-current]{font-weight:700}
+.gfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;margin:1.5rem auto 2rem;padding:0;max-width:900px}
+.gfoot a{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:inherit;border-bottom:2px solid #FFD100;padding-bottom:.15rem}
+.gfoot a:hover{opacity:.7}
+.onpage{margin-top:1.6rem;font-size:.85rem;color:inherit;opacity:.9}
+.onpage a{font-weight:700;color:inherit;margin:0 .35rem}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;padding:.7rem 1rem;background:#111;color:#FFD100;font:700 .85rem/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none}.skip-link:focus{left:1rem;top:.6rem;outline:3px solid #00A3E0;outline-offset:2px}
+</style>
+<style>/* site-footer v1 */
+.gf-groups{max-width:960px;margin:1.2rem auto 2rem;text-align:center}
+.gf-label{margin:1.5rem 0 0;font-family:'Bebas Neue','Arial Narrow',sans-serif;font-size:1.05rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:inherit}
+.gf-groups .gfoot{margin:.7rem auto 0}
+.gfoot a svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:.4rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.gf-groups .gfoot{gap:.6rem 1.1rem}}
+</style>
+<style>/* booking-pair v1: one free-chat button per co-founder, with bee avatars */
+.bk-pair{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;vertical-align:middle}
+a.bk,.art a.bk{display:flex;align-items:center;gap:.7rem;min-height:58px;padding:.4rem 1rem .4rem .55rem;border:2px solid #111;background:transparent;color:#111;text-decoration:none;text-align:left;font-family:'DM Sans',system-ui,sans-serif;line-height:1.15;transition:background .2s,color .2s,border-color .2s}
+a.bk:hover,a.bk:focus-visible,.art a.bk:hover{background:#111;color:#fff}
+a.bk:focus-visible{outline:3px solid #00A3E0;outline-offset:3px}
+a.bk img.bk-bee{display:block;flex-shrink:0;width:31px;height:44px;object-fit:contain;transform-origin:50% 85%;animation:bkfly 5.5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.bk-g .bk-bee{animation-delay:-2.75s}
+.bk-t{display:flex;flex-direction:column;gap:2px}
+.bk-k{font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.bk-m{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.06em}
+.bk-go{margin-left:auto;padding-left:.5rem;font-weight:700}
+a.bk.on-dark{background:#FFD100;border-color:#FFD100;color:#000}
+a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD100;border-color:#FFD100}
+.bk-pair.stack,.bk-pair.compact{display:grid;grid-template-columns:minmax(0,1fr)}
+.bk-pair.compact{gap:8px;margin-top:1.4rem}
+.bk-pair.compact a.bk{min-height:48px;padding:.3rem .65rem .3rem .4rem;gap:.5rem}
+.bk-pair.compact a.bk img.bk-bee{width:24px;height:34px}
+.bk-pair.compact .bk-m{font-size:.98rem;letter-spacing:.04em}
+.bk-pair.compact .bk-k{font-size:.56rem;letter-spacing:.1em}
+.card>.bk-pair:last-child{margin-top:auto}
+.bio-head{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .9rem}
+.bio-bees{display:inline-flex;align-items:flex-end;gap:.3rem}
+.bio-head img.bio-bee{display:block;width:auto;height:64px;transform-origin:50% 85%;animation:bkfly 6s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+.bio-bees .bio-bee+.bio-bee{animation-delay:-3s}
+@keyframes bkfly{0%,100%{transform:perspective(240px) translateY(0) rotate(-4deg) rotateY(-14deg)}50%{transform:perspective(240px) translateY(-4px) rotate(3deg) rotateY(14deg)}}
+@media(prefers-reduced-motion:reduce){.bk-bee,.bio-bee{animation:none}}
+@media(max-width:700px){.bk-pair{display:grid;grid-template-columns:minmax(0,1fr);width:100%}}
+@media(max-width:560px){.bio-head img.bio-bee{height:52px}.bk-pair.compact a.bk img.bk-bee{width:22px;height:32px}}
+</style>
+<link rel="stylesheet" href="site-nav.css?v=20261205e">
+<link rel="stylesheet" href="/site.css?v=20261205e">
+</head>
+<body class="vb">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="gnav" id="gnav"><div class="gnav-in"><a class="gnav-logo" href="/" aria-label="Uncrypto The Crypto™ by Borghi Consulting™, home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a><nav class="mx-bar" aria-label="Main"><ul><li><button type="button" class="mx-tab-open" data-tab="learn" aria-haspopup="dialog" aria-controls="mm">Learn</button></li><li><button type="button" class="mx-tab-open" data-tab="work" aria-haspopup="dialog" aria-controls="mm">Work with us</button></li><li><button type="button" class="mx-tab-open" data-tab="about" aria-haspopup="dialog" aria-controls="mm">About</button></li><li><a class="mx-link" href="faq">Questions</a></li></ul></nav><div class="gnav-ctas"><a class="pill y sm" href="/check">Quick Check</a><button type="button" class="mx-burger" aria-haspopup="dialog" aria-controls="mm" aria-expanded="false"><i aria-hidden="true"></i><span>Menu</span></button></div></div></header><div class="mm" id="mm" role="dialog" aria-modal="true" aria-label="Site menu" hidden><div class="mm-in"><div class="mm-top"><a class="gnav-logo" href="/" aria-label="Uncrypto The Crypto™ by Borghi Consulting™, home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a><div class="mm-tabs" role="tablist" aria-label="Menu sections"><button type="button" class="mm-tab" role="tab" id="mm-t-learn" aria-controls="mm-p-learn" aria-selected="false" tabindex="-1" data-tab="learn">Learn</button><button type="button" class="mm-tab" role="tab" id="mm-t-work" aria-controls="mm-p-work" aria-selected="false" tabindex="-1" data-tab="work">Work with us</button><button type="button" class="mm-tab" role="tab" id="mm-t-about" aria-controls="mm-p-about" aria-selected="false" tabindex="-1" data-tab="about">About</button></div><a class="pill y sm mm-qc" href="/check">Quick Check</a><button type="button" class="mm-x" aria-label="Close menu"><span aria-hidden="true">&times;</span></button></div><div class="mm-panel" role="tabpanel" id="mm-p-learn" aria-labelledby="mm-t-learn" hidden><ul class="mm-grid"><li class="mc mc-y mc-big"><a href="insights"><span class="mc-t">Insights</span><span class="mc-d">Plain-language answers to the questions people ask about crypto, with sources.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><img class="mc-bee" src="/bee-alessandro.webp" width="133" height="192" alt="" loading="lazy" decoding="async"><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-a"><a href="tools"><span class="mc-t">Free tools</span><span class="mc-d">Live converter, price history and the Gain / Loss calculator.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-k"><a href="scenarios"><span class="mc-t">Scenarios</span><span class="mc-d">Three portfolios, one method.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-l"><a href="glossary"><span class="mc-t">Glossary</span><span class="mc-d">The terms you will meet, in plain words.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-w"><a href="faq"><span class="mc-t">Questions</span><span class="mc-d">How we work, payments and your rights.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-y"><a href="https://thehive5dispatch.beehiiv.com"><span class="mc-t">Hive5 Dispatch</span><span class="mc-d">Our weekly newsletter. Free.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li></ul></div><div class="mm-panel" role="tabpanel" id="mm-p-work" aria-labelledby="mm-t-work" hidden><ul class="mm-grid"><li class="mc mc-a mc-big"><a href="services"><span class="mc-t">Services</span><span class="mc-d">How we work, the Hive Block Strategy™ and the four programmes.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><img class="mc-bee" src="/bee-giulia.webp" width="125" height="192" alt="" loading="lazy" decoding="async"><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-y"><a href="/check"><span class="mc-t">Quick Check</span><span class="mc-d">2 minutes, free. It starts your Hive Risk Profile™.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-k"><a href="/#solved"><span class="mc-t">Case histories</span><span class="mc-d">Real client paths, from problem to structure.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-l"><a href="/#how"><span class="mc-t">Three steps</span><span class="mc-d">From a free start to your first session.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li></ul></div><div class="mm-panel" role="tabpanel" id="mm-p-about" aria-labelledby="mm-t-about" hidden><ul class="mm-grid"><li class="mc mc-k mc-big"><a href="about"><span class="mc-t">About us</span><span class="mc-d">Why we exist, and who Alessandro and Giulia are.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-bees"><img src="/bee-alessandro.webp" width="133" height="192" alt="" loading="lazy" decoding="async"><img src="/bee-giulia.webp" width="125" height="192" alt="" loading="lazy" decoding="async"></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-y"><a href="/#reviews"><span class="mc-t">Reviews</span><span class="mc-d">What clients say, in their words.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-a"><a href="collection"><span class="mc-t">Naughty Seal</span><span class="mc-d">Our NFT collection of twelve cartoon seals.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li><li class="mc mc-l"><a href="/#connect"><span class="mc-t">Join the hive</span><span class="mc-d">Newsletter, Telegram, Facebook group and WhatsApp.</span><span class="mc-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="mc-go" aria-hidden="true">&rarr;</span></a></li></ul></div><div class="mm-foot"><div><p class="mm-h">Explore more</p><ul><li><a href="/">Home</a></li><li><a href="services">Services</a></li><li><a href="scenarios">Scenarios</a></li><li><a href="insights">Insights</a></li><li><a href="tools">Free tools</a></li></ul></div><div><p class="mm-h">About</p><ul><li><a href="about">About us</a></li><li><a href="faq">Questions</a></li><li><a href="collection">Naughty Seal</a></li><li><a href="terms_UtC">Terms</a></li><li><a href="terms_UtC#privacy">Privacy Policy</a></li></ul></div><div class="mm-book"><p class="mm-h">Free 30-minute chat</p><a class="pill sm ghost" href="https://calendar.app.google/3esCHEhRyxo4A9hN7">With Alessandro <span class="arr" aria-hidden="true">&rarr;</span></a><a class="pill sm ghost" href="https://calendar.app.google/DDAH687Z8kctR2Ve6">With Giulia <span class="arr" aria-hidden="true">&rarr;</span></a><ul class="social"><li><a href="https://www.youtube.com/@BorghiConsulting" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8" /> <path d="M10 9l5 3l-5 3l0 -6" /></svg></a></li><li><a href="https://www.instagram.com/borghiconsulting/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg></a></li><li><a href="https://www.tiktok.com/@uncryptothecrypto" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg></a></li><li><a href="https://www.linkedin.com/company/borghiconsulting" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg></a></li><li><a href="https://x.com/BConsulting2B" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg></a></li><li><a href="https://www.facebook.com/uncryptothecrypto" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg></a></li></ul><p class="mm-ind">Independent crypto education and portfolio-structuring practice. Educational information only, not financial advice.</p></div></div></div></div>
+<div class="wrap" id="top">
+<main id="main" tabindex="-1" class="qz-page">
+<style>
+.qz-page{background:#F5F7FA;min-height:70vh}
+.qz-proto{background:#111;color:#FFD100;text-align:center;font:600 13px/1.4 "DM Sans",system-ui,sans-serif;padding:8px 16px}
+.qz-wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+.qz-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.qz-back{background:none;border:0;font:600 15px "DM Sans",sans-serif;color:#111;cursor:pointer;padding:8px 4px;visibility:hidden}
+.qz-back.on{visibility:visible}
+.qz-bar{flex:1;height:8px;background:#e3e7ee;border-radius:99px;overflow:hidden}
+.qz-bar i{display:block;height:100%;width:0;background:#FFD100;border-radius:99px;transition:width .35s ease}
+.qz-count{font:600 13px "DM Sans",sans-serif;color:#555;min-width:52px;text-align:right}
+.qz-stack{position:relative}
+.qz-sheet{position:absolute;inset:0;border-radius:22px;transform:rotate(-2.2deg) translate(-6px,8px);background:#00A3E0;opacity:.9}
+.qz-sheet.b{transform:rotate(1.6deg) translate(8px,4px);background:#FFD100}
+.qz-card{position:relative;background:#fff;border-radius:22px;padding:30px 26px 26px;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:opacity .25s ease,transform .25s ease}
+.qz-card.out{opacity:0;transform:translateY(10px)}
+.qz-k{font:700 12px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#00A3E0;margin:0 0 10px}
+.qz-q{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 8px;color:#111}
+.qz-help{color:#555;font-size:15px;margin:0 0 18px}
+.qz-opts{display:grid;gap:10px}
+.qz-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#F5F7FA;border:2px solid transparent;border-radius:14px;padding:14px 16px;font:500 16px/1.35 "DM Sans",sans-serif;color:#111;cursor:pointer}
+.qz-opt:hover{border-color:#111}
+.qz-opt[aria-pressed="true"],.qz-opt[aria-checked="true"]{background:#FFF6CC;border-color:#FFD100}
+.qz-opt .tick{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #111;display:grid;place-items:center;font-size:14px}
+.qz-opt[aria-checked="true"] .tick{background:#111;color:#FFD100}
+.qz-scale{display:grid;gap:14px}
+.qz-row p{margin:0 0 6px;font-weight:600}
+.qz-dots{display:flex;gap:8px}
+.qz-dot{flex:1;min-width:44px;height:44px;border-radius:12px;border:2px solid #d5dbe5;background:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer}
+.qz-dot[aria-checked="true"]{background:#FFD100;border-color:#FFD100}
+.qz-ends{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-top:4px}
+.qz-field{display:grid;gap:6px;margin-bottom:14px}
+.qz-field label{font-weight:600}
+.qz-field input,.qz-field select{font:16px "DM Sans",sans-serif;padding:12px 14px;border:2px solid #d5dbe5;border-radius:12px;background:#fff}
+.qz-field input:focus,.qz-field select:focus{outline:none;border-color:#00A3E0}
+.qz-small{font-size:13px;color:#555}
+.qz-next{margin-top:20px;display:flex;justify-content:flex-end}
+.qz-go{background:#FFD100;border:0;border-radius:99px;padding:14px 26px;font:700 16px "DM Sans",sans-serif;color:#111;cursor:pointer}
+.qz-go[disabled]{opacity:.4;cursor:not-allowed}
+.qz-res h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(32px,6vw,48px);line-height:1;margin:0 0 10px}
+.qz-read{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.qz-read li{background:#F5F7FA;border-radius:12px;padding:10px 14px}
+.qz-read b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#00A3E0}
+.qz-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.qz-cta a{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 20px;font:700 15px "DM Sans",sans-serif;text-decoration:none}
+.qz-cta .p{background:#FFD100;color:#111}.qz-cta .g{background:#fff;color:#111;border:2px solid #111}
+.qz-cta img{width:28px;height:auto}
+.qz-note{font-size:13px;color:#555;margin-top:16px}
+.qz-intro p{font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.qz-card,.qz-bar i{transition:none}}
+</style>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Quick Check</h1>
+<div class="qz-proto" role="note">PROTOTYPE for review: nothing you type is sent or stored.</div>
+<div class="qz-wrap">
+  <div class="qz-top"><button type="button" class="qz-back" id="qzBack">&larr; Back</button><div class="qz-bar" aria-hidden="true"><i id="qzBar"></i></div><span class="qz-count" id="qzCount"></span></div>
+  <div class="qz-stack"><span class="qz-sheet" aria-hidden="true"></span><span class="qz-sheet b" aria-hidden="true"></span>
+    <section class="qz-card" id="qzCard" aria-live="polite"></section>
+  </div>
+</div>
+<script>
+(function(){
+var CAL_A='https://calendar.app.google/3esCHEhRyxo4A9hN7', CAL_G='https://calendar.app.google/DDAH687Z8kctR2Ve6', NEWS='https://thehive5dispatch.beehiiv.com';
+var MAIL='mailto:info@borghiconsulting.com?subject=Quick%20Check%20%E2%80%94%20please%20reply%20in%20writing';
+var LVL=['Just getting started','A comfortable buffer','Real savings or investments working for me','Substantial wealth built over the years','Prefer not to say'];
+var INC=['Under $100k','$100k–$149k','$150k–$249k','$250k or more','Prefer not to say'];
+var A_OWN=['Own home, no mortgage','Home with a mortgage','Investments or shares','Super / pension fund','Savings set aside','The business is most of what I have','None of these'];
+var A_STD=['Own home, no mortgage','Home with a mortgage','Investments or shares','Super / pension fund','Savings set aside','A business with revenue','None of these'];
+var COUNTRIES=["Australia","New Zealand","Italy","Austria","Belgium","Brazil","Canada","Denmark","Finland","France","Germany","Greece","India","Indonesia","Ireland","Japan","Malaysia","Malta","Mexico","Netherlands","Norway","Philippines","Portugal","Singapore","South Africa","Spain","Sweden","Switzerland","Thailand","United Arab Emirates","United Kingdom","United States of America","Other country"];
+var help='A rough feel is enough. If you prefer not to say, that is fine: we simply cannot assess your profile without it, and we can talk it through on a call.';
+/* Titles are the Quick Check titles, word for word: the live version will hand the answers to the same form. */
+var Q={
+ profile:{k:'About you',t:'Which describes you best?',h:'Your answer decides which questions come next, so you only see what is relevant to you.',type:'one',o:['I own or run a business','I work for an employer','I am retired','I advise clients professionally: accountant, lawyer, financial adviser, broker or business coach','None of these']},
+ household:{k:'About you',t:'Who shares your home with you?',type:'one',o:['Just me','Me and my partner','My family, with children']},
+ incomeOwner:{k:'Your business',t:'Roughly what do you draw from your business each year? Salary and dividends together.',h:help,type:'one',o:INC},
+ assetsOwner:{k:'Your business',t:'Outside the business, what do you already have? (tick all that apply)',type:'many',o:A_OWN},
+ setOwner:{k:'Your business',t:'Outside the business, where are you with savings and investments today?',h:help,type:'one',o:LVL},
+ incomeHome:{k:'Your situation',t:'Roughly what does your household bring in each year? All earners together.',h:help,type:'one',o:INC},
+ assetsHome:{k:'Your situation',t:'Which of these do you already have? (tick all that apply)',type:'many',o:A_STD},
+ setHome:{k:'Your situation',t:'Beyond your home and day-to-day needs, where are you with savings and investments today?',h:help,type:'one',o:LVL},
+ incomeRet:{k:'Your retirement',t:'Roughly what does your household live on each year? Pensions, super income and other sources together.',h:help,type:'one',o:INC},
+ assetsRet:{k:'Your retirement',t:'What have you built up over the years? (tick all that apply)',type:'many',o:A_STD},
+ setRet:{k:'Your retirement',t:'Beyond your home and day-to-day needs, how would you describe your savings and investments today?',h:help,type:'one',o:LVL},
+ mind:{k:'How you think',t:'How much do you agree with each statement?',h:'1 = not at all, 5 = completely. Go with your first instinct.',type:'grid',o:["I want part of my wealth to not depend only on banks, property and shares.","I'm curious about assets beyond the traditional ones.","I'm happy to learn the basics before making any decision.","I prefer to be guided by an expert rather than do it all alone."]},
+ trigger:{k:'How you think',t:'What is prompting you to look at this now?',h:'Choose all that apply.',type:'many',o:['Inflation eating into my savings','The cost of living','Planning for retirement','My super or pension fund','An inheritance','A windfall or lump sum of money','Growing my business','Selling my business',"Protecting my family's future",'Just curious']},
+ pprof:{k:'Your practice',t:'What is your profession?',type:'one',o:['Accountant or tax adviser','Lawyer','Financial adviser or planner','Mortgage or finance broker','Business coach','Network leader','Other']},
+ prole:{k:'Your practice',t:'What is your role in the practice?',type:'one',o:['I own the practice','I am a partner in the practice','I hold a senior role with decision-making','Other']},
+ pclients:{k:'Your practice',t:'Who are most of your clients?',type:'one',o:['Mostly business owners and families with real savings or investments','A mix of everyday earners and wealthier clients','Mostly everyday earners with smaller budgets']},
+ pcrypto:{k:'Your practice',t:'How open are you to bringing crypto education into the conversations you have with your clients?',type:'scale',lo:'Not open',hi:'Very open'},
+ popen:{k:'Your practice',t:'Would you be open to a formal referral arrangement?',type:'one',o:['Yes','Maybe, tell me more','No']},
+ plicence:{k:'Your practice',t:'Does your licence or regulator allow you to refer clients to an educator like us?',type:'one',o:['Yes','I would need to check','No']},
+ channel:{k:'Almost done',t:'How did you find us?',type:'one',o:['Instagram','LinkedIn','Facebook','TikTok','Telegram','Newsletter','Referred by someone','In person','At an event','Other']},
+ contact:{k:'Almost done',t:'Where should we send your next step?',type:'contact'},
+ consent:{k:'Privacy & consent',t:'One last check',type:'consent'}
+};
+function path(){var p=A.profile;
+ var mid= p===0?['incomeOwner','assetsOwner','setOwner','mind','trigger'] : p===2?['incomeRet','assetsRet','setRet','mind','trigger'] : p===3?['pprof','prole','pclients','pcrypto','popen','plicence'] : ['incomeHome','assetsHome','setHome','mind','trigger'];
+ return ['intro','profile','household'].concat(p===undefined?[]:mid,['channel','contact','consent','result']);}
+var A={}, i=0, card=document.getElementById('qzCard'), bar=document.getElementById('qzBar'), cnt=document.getElementById('qzCount'), back=document.getElementById('qzBack');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function head(q){return '<p class="qz-k">'+esc(q.k)+'</p><h2 class="qz-q" tabindex="-1">'+esc(q.t)+'</h2>'+(q.h?'<p class="qz-help">'+esc(q.h)+'</p>':'');}
+function render(){var P=path(),id=P[i],n=P.length-2;
+ back.classList.toggle('on',i>0&&id!=='result');
+ bar.style.width=(id==='intro'?0:Math.min(100,Math.round((i)/(P.length-1)*100)))+'%';
+ cnt.textContent=(id==='intro'||id==='result')?'':i+' of '+n;
+ var h='';
+ if(id==='intro'){h='<div class="qz-intro"><p class="qz-k">Make Crypto Make Sense™</p><h2 class="qz-q" tabindex="-1">Quick Check</h2><p>About 2 minutes. A few questions about you and how you see money and new ideas, so we can point you to the right next step.</p><p class="qz-small">There are no right answers. Only useful ones. Educational information only, not financial advice.</p><div class="qz-next"><button class="qz-go" data-go>Start <span aria-hidden="true">&rarr;</span></button></div></div>';}
+ else if(id==='result'){h=result();}
+ else{var q=Q[id];h=head(q);
+  if(q.type==='one'){h+='<div class="qz-opts" role="list">'+q.o.map(function(o,k){return '<button type="button" class="qz-opt" role="listitem" aria-pressed="'+(A[id]===k)+'" data-one="'+k+'">'+esc(o)+'</button>'}).join('')+'</div>';}
+  if(q.type==='many'){var s=A[id]||[];h+='<div class="qz-opts" role="group" aria-label="'+esc(q.t)+'">'+q.o.map(function(o,k){return '<button type="button" class="qz-opt" role="checkbox" aria-checked="'+(s.indexOf(k)>=0)+'" data-many="'+k+'"><span class="tick" aria-hidden="true">✓</span>'+esc(o)+'</button>'}).join('')+'</div><div class="qz-next"><button class="qz-go" data-go '+(s.length?'':'disabled')+'>Next <span aria-hidden="true">&rarr;</span></button></div>';}
+  if(q.type==='scale'||q.type==='grid'){var rows=q.type==='grid'?q.o:[''];var g=A[id]||[];
+   h+='<div class="qz-scale">'+rows.map(function(r,ri){return '<div class="qz-row" role="radiogroup" aria-label="'+esc(r||q.t)+'">'+(r?'<p>'+esc(r)+'</p>':'')+'<div class="qz-dots">'+[1,2,3,4,5].map(function(v){return '<button type="button" class="qz-dot" role="radio" aria-checked="'+(g[ri]===v)+'" data-dot="'+ri+':'+v+'">'+v+'</button>'}).join('')+'</div><div class="qz-ends"><span>'+esc(q.lo||'Not at all')+'</span><span>'+esc(q.hi||'Completely')+'</span></div></div>'}).join('')+'</div><div class="qz-next"><button class="qz-go" data-go '+(rows.every(function(_,ri){return g[ri]})?'':'disabled')+'>Next <span aria-hidden="true">&rarr;</span></button></div>';}
+  if(q.type==='contact'){var c=A.contact||{};h+='<div class="qz-field"><label for="f1">Full name</label><input id="f1" autocomplete="name" value="'+esc(c.name||'')+'"></div><div class="qz-field"><label for="f2">Email</label><input id="f2" type="email" autocomplete="email" value="'+esc(c.email||'')+'"></div><div class="qz-field"><label for="f3">Mobile <span class="qz-small">(optional)</span></label><input id="f3" type="tel" autocomplete="tel" value="'+esc(c.mobile||'')+'"></div><div class="qz-field"><label for="f4">Which country are you based in?</label><select id="f4"><option value="">Choose…</option>'+COUNTRIES.map(function(x){return '<option'+(c.country===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div><div class="qz-field"><label for="f5">Social media or website link <span class="qz-small">(optional)</span></label><input id="f5" type="url" value="'+esc(c.social||'')+'"></div><div class="qz-next"><button class="qz-go" data-go>Next <span aria-hidden="true">&rarr;</span></button></div>';}
+  if(q.type==='consent'){var k=A.consent||{};h+='<div class="qz-opts"><button type="button" class="qz-opt" role="checkbox" aria-checked="'+!!k.a+'" data-c="a"><span class="tick" aria-hidden="true">✓</span>I consent to Borghi Consulting using my personal data to provide the requested services, in accordance with applicable privacy laws and regulations.</button><button type="button" class="qz-opt" role="checkbox" aria-checked="'+!!k.b+'" data-c="b"><span class="tick" aria-hidden="true">✓</span>I have read and accept the disclaimer: educational and strategic purposes only, not financial advice, investment recommendations or legal guidance.</button></div><p class="qz-small">Read our <a href="terms_UtC">Terms &amp; Conditions</a> and <a href="terms_UtC#privacy">Privacy Policy</a>.</p><div class="qz-next"><button class="qz-go" data-go '+(k.a&&k.b?'':'disabled')+'>See my next step <span aria-hidden="true">&rarr;</span></button></div>';}
+ }
+ card.classList.add('out');setTimeout(function(){card.innerHTML=h;card.classList.remove('out');var f=card.querySelector('h2');if(f&&i>0)f.focus({preventScroll:false});},120);
+}
+function result(){var p=A.profile, partner=p===3, name=((A.contact||{}).name||'').trim().split(/\s+/)[0];
+ var lvl=[A.setOwner,A.setHome,A.setRet].filter(function(x){return x!==undefined})[0], inc=[A.incomeOwner,A.incomeHome,A.incomeRet].filter(function(x){return x!==undefined})[0];
+ var declined=!partner&&(lvl===4||inc===4);
+ var g=A.mind||[], why=(A.trigger||[]).map(function(k){return Q.trigger.o[k]}).slice(0,3).join(', ');
+ var reading=[];
+ if(partner){reading.push(['Your practice',Q.pprof.o[A.pprof]||'-']);reading.push(['Referral arrangement',Q.popen.o[A.popen]||'-']);}
+ else{reading.push(['What brings you here',why||'-']);
+  reading.push(['How you like to work',(g[3]>=4?'With a guide at your side':(g[2]>=4?'Learning the basics first':'Your own pace'))]);
+  reading.push(['Where you start from',lvl===undefined||lvl===4?'Not shared, and that is fine':LVL[lvl]]);}
+ var h='<div class="qz-res"><p class="qz-k">Your next step</p><h2 tabindex="-1">'+(name?esc(name)+', ':'')+(partner?'let’s see if working together makes sense.':'here is where you stand.')+'</h2>';
+ h+='<ul class="qz-read">'+reading.map(function(r){return '<li><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>'}).join('')+'</ul>';
+ var call='<a class="p" href="'+CAL_A+'"><img src="/bee-alessandro.webp" alt="" width="28" height="40">Free 30-minute chat with Alessandro</a><a class="p" href="'+CAL_G+'"><img src="/bee-giulia.webp" alt="" width="28" height="40">Free 30-minute chat with Giulia</a>';
+ if(declined){h+='<p>Without a few details we cannot shape a proposal for you, and that is completely fine. A short, free conversation is the easiest way to see whether we can help.</p><div class="qz-cta">'+call+'</div><div class="qz-cta"><a class="g" href="'+MAIL+'">I prefer a written reply</a><a class="g" href="'+NEWS+'">Start with the free newsletter</a></div>';}
+ else{h+='<p>'+(partner?'A short call lets us explore how a collaboration could look, including anything your licence or regulator requires.':'The next step is a free 30-minute chat: we look at your situation together, show you how the programmes work and what they cost, and you decide.')+'</p><div class="qz-cta">'+call+'</div><div class="qz-cta"><a class="g" href="'+MAIL+'">I prefer a written reply</a></div>';}
+ h+='<p class="qz-note">Programmes are quoted after your free 30-minute chat. Educational information only, not financial advice.</p><p class="qz-note"><b>Prototype:</b> in the live version your answers reach us the moment you see this page, and the free chat is offered with emphasis that follows your profile.</p></div>';
+ return h;}
+card.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var P=path(),id=P[i];
+ if(b.hasAttribute('data-one')){A[id]=+b.getAttribute('data-one');i++;render();return;}
+ if(b.hasAttribute('data-many')){var k=+b.getAttribute('data-many'),s=A[id]||[],none=Q[id].o.length-1,last=Q[id].o[none];
+  var exclusive=(last==='None of these'&&k===none)||(id==='trigger'&&Q.trigger.o[k]==='Just curious');
+  if(s.indexOf(k)>=0)s.splice(s.indexOf(k),1);else{if(exclusive)s=[];else s=s.filter(function(x){return !((last==='None of these'&&x===none)||(id==='trigger'&&Q.trigger.o[x]==='Just curious'))});s.push(k);}
+  A[id]=s;render();return;}
+ if(b.hasAttribute('data-dot')){var d=b.getAttribute('data-dot').split(':'),g=A[id]||[];g[+d[0]]=+d[1];A[id]=g;if(Q[id].type==='scale'){i++;}render();return;}
+ if(b.hasAttribute('data-c')){var c=A.consent||{};c[b.getAttribute('data-c')]=!c[b.getAttribute('data-c')];A.consent=c;render();return;}
+ if(b.hasAttribute('data-go')){
+  if(id==='contact'){var v=function(x){return document.getElementById(x).value.trim()};var c={name:v('f1'),email:v('f2'),mobile:v('f3'),country:v('f4'),social:v('f5')};
+   if(!c.name||!/^\S+@\S+\.\S+$/.test(c.email)||!c.country){alertField();return;}A.contact=c;}
+  i++;render();}
+});
+function alertField(){var p=card.querySelector('.qz-err');if(!p){p=document.createElement('p');p.className='qz-err qz-small';p.setAttribute('role','alert');p.style.color='#b00020';card.querySelector('.qz-next').before(p);}p.textContent='Please add your full name, a valid email and your country.';}
+back.addEventListener('click',function(){if(i>0){i--;render();}});
+render();
+})();
+</script>
+</main>
+
+<footer class="foot"><div class="wrapx">
+  <div class="foot-top">
+    <div><p class="foot-thanks">Thank you</p><span class="script">Alessandro &amp; Giulia</span>
+      <p class="foot-brand">Uncrypto The Crypto™ by Borghi Consulting™ — Structure Before Speculation</p><p class="foot-ind">Independent crypto education and portfolio-structuring practice. Perth, Western Australia.</p></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="services">Services</a></li><li><a href="scenarios">Scenarios</a></li><li><a href="insights">Insights</a></li><li><a href="tools">Free tools</a></li><li><a href="about">About</a></li><li><a href="faq">Questions</a></li><li><a href="collection">Naughty Seal</a></li><li><a href="/check">Quick Check</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="terms_UtC">Terms: Uncrypto The Crypto™</a></li><li><a href="terms_MtM">Terms: Managing The Management™</a></li><li><a href="terms_UtC#privacy">Privacy Policy</a></li><li><button type="button" class="foot-cc" data-cookie-settings>Cookie settings</button></li></ul></div>
+      <div><h2>Follow</h2><ul><li><a href="https://www.youtube.com/@BorghiConsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8" /> <path d="M10 9l5 3l-5 3l0 -6" /></svg>YouTube</a></li><li><a href="https://www.instagram.com/borghiconsulting/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /> <path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0" /> <path d="M17 7v.01" /></svg>Instagram</a></li><li><a href="https://www.tiktok.com/@uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917" /></svg>TikTok</a></li><li><a href="https://www.linkedin.com/company/borghiconsulting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg>LinkedIn</a></li><li><a href="https://x.com/BConsulting2B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" /> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>X</a></li><li><a href="https://www.facebook.com/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="https://t.me/uncryptothecrypto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg>Telegram channel</a></li><li><a href="https://whatsapp.com/channel/0029VbBU2QfHbFV6K93Rki3Y" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /> <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>WhatsApp updates</a></li><li><a href="https://www.facebook.com/share/g/14QjBqbLdYQ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>Facebook group</a></li><li><a href="https://thehive5dispatch.beehiiv.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg>Newsletter</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="foot-disc"><h2>Disclaimer</h2>
+  <p>All information provided by <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives is for informational and educational purposes only and should not be interpreted as investment, financial, tax, or legal advice. You are solely responsible for your decisions. Cryptocurrency and digital assets are volatile and involve risk, including total loss. <strong>Uncrypto The Crypto™ by Borghi Consulting™</strong> and its representatives assume no liability for any reliance placed on the information provided.</p></div>
+</div></footer></div>
+<a class="to-top" href="#top" aria-label="Back to the top">&uarr; Top</a>
+<script src="site-nav.js?v=20261205e" defer></script>
+</body>
+</html>
