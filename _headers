@@ -18,6 +18,9 @@
 /ask-hive.js
   Cache-Control: public, max-age=31536000, immutable
 
+/terms.js
+  Cache-Control: public, max-age=31536000, immutable
+
 /site.css
   Cache-Control: public, max-age=31536000, immutable
 
