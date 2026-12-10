@@ -1,0 +1,42 @@
+name: Notify IndexNow
+
+# After every change on main, tells IndexNow (Bing, and through Bing ChatGPT search, Copilot, DuckDuckGo, Yandex)
+# which pages of the sitemap exist, so they are re-crawled quickly. The key file 692f0c1061f64fdfd12bf12a735143df.txt is public by design:
+# it only proves that the request comes from this site.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', 'llms.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wait for the Cloudflare deploy
+        run: sleep 240
+      - name: Send the sitemap URLs to IndexNow
+        env:
+          KEY: 692f0c1061f64fdfd12bf12a735143df
+        run: |
+          set -euo pipefail
+          curl -fsS https://borghiconsulting.com/sitemap.xml -o sitemap.xml
+          python3 - <<'PY'
+          import json, os, re
+          urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml').read())
+          body = {"host": "borghiconsulting.com", "key": os.environ["KEY"],
+                  "keyLocation": "https://borghiconsulting.com/" + os.environ["KEY"] + ".txt", "urlList": urls}
+          open('body.json', 'w').write(json.dumps(body))
+          print(len(urls), "URLs")
+          PY
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow answered HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
