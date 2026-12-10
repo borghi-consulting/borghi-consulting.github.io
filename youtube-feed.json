@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-09T15:23:07.811Z",
+  "updated": "2026-12-10T05:54:18.892Z",
   "videos": [
+    {
+      "id": "7Wtvg38sNyc",
+      "title": "A Card Backed by Your Crypto",
+      "date": 1796876652,
+      "url": "https://www.youtube.com/watch?v=7Wtvg38sNyc",
+      "thumb": "https://i.ytimg.com/vi/7Wtvg38sNyc/mqdefault.jpg"
+    },
+    {
+      "id": "zdrNrkOouBY",
+      "title": "Who Protects Your Crypto",
+      "date": 1796873135,
+      "url": "https://www.youtube.com/watch?v=zdrNrkOouBY",
+      "thumb": "https://i.ytimg.com/vi/zdrNrkOouBY/mqdefault.jpg"
+    },
     {
       "id": "XRQWetXMmyo",
       "title": "Score a Coin Before It Gets a Place in Your Plan",
@@ -28,20 +42,6 @@
       "date": 1796610065,
       "url": "https://www.youtube.com/watch?v=thrf3h9n5tE",
       "thumb": "https://i.ytimg.com/vi/thrf3h9n5tE/mqdefault.jpg"
-    },
-    {
-      "id": "FJOgn_3jUyM",
-      "title": "Bitcoin Fell 13.5% Over a Warning",
-      "date": 1796359089,
-      "url": "https://www.youtube.com/watch?v=FJOgn_3jUyM",
-      "thumb": "https://i.ytimg.com/vi/FJOgn_3jUyM/mqdefault.jpg"
-    },
-    {
-      "id": "Fnsj7_kaJEc",
-      "title": "Fifth Rate Rise. Same Books?",
-      "date": 1796352091,
-      "url": "https://www.youtube.com/watch?v=Fnsj7_kaJEc",
-      "thumb": "https://i.ytimg.com/vi/Fnsj7_kaJEc/mqdefault.jpg"
     }
   ]
 }
