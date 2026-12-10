@@ -11,7 +11,8 @@
       30 days. Other invitations keep showing. Nothing on the Terms pages. */
 (function () {
   /* ---- settings ---- */
-  var CF_TOKEN = '5a4a93a41f68414b8f08f4e0ef65087a';                       /* Cloudflare Web Analytics site token (borghiconsulting.com); automatic injection must stay OFF so consent is respected */
+  var CF_TOKEN = '5a4a93a41f68414b8f08f4e0ef65087a';
+  var CLARITY_ID = 'zqw43ja75y';                                               /* Microsoft Clarity project (borghiconsulting.com): loaded only with the Statistics consent */                       /* Cloudflare Web Analytics site token (borghiconsulting.com); automatic injection must stay OFF so consent is respected */
   var USED_DAYS = 30;                      /* an invitation someone used rests this many days */
   var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
@@ -28,7 +29,7 @@
   var NUDGES = {
     newsletter: { k: 'Free newsletter', t: 'Structure before speculation, in your inbox.', p: 'Plain-language posts on crypto structure and risk. Free, and you can unsubscribe at any time.',
       links: [['Subscribe', 'https://thehive5dispatch.beehiiv.com']] },
-    quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. Your answers start your Hive Risk Profile\u2122.',
+    quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. It points you to the right next step.',
       links: [['Take the Quick Check', 'https://forms.gle/SapWaQJCXMnXCYEQA']] },
     call: { k: 'Free 30-minute chat', t: 'Talk it through with us.', p: 'Bring your questions and ask us directly. Pick whoever suits you.',
       links: [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']] },
@@ -128,6 +129,14 @@
     cf.type = 'module'; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
     d.body.appendChild(cf);
+    if (CLARITY_ID) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, d, 'clarity', 'script', CLARITY_ID);
+      window.clarity('consent');
+    }
   }
   function saveConsent(stats, prefs) {
     var hadStats = consent && consent.stats;
@@ -144,11 +153,11 @@
     box.className = 'cc' + (open ? ' cc-open' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'cc-t');
     var st = consent ? consent.stats : false, pr = consent ? consent.prefs : false;
     box.innerHTML = '<p class="cc-t" id="cc-t">Cookies and your privacy</p>' +
-      '<p class="cc-p">We use what the site needs to work. With your OK we also count visits (Cloudflare Web Analytics, no advertising, no cross-site tracking) and remember the invitations you have used. ' +
+      '<p class="cc-p">We use what the site needs to work. With your OK we also count visits (Cloudflare Web Analytics), see how pages are used (Microsoft Clarity: clicks and scrolling, with what you type hidden), and remember the invitations you have used. No advertising. ' +
       '<a href="/terms_UtC#s36">Privacy Policy, section 36</a>.</p>' +
       '<div class="cc-opts">' +
       '<label class="cc-o"><input type="checkbox" checked disabled><span><b>Necessary</b> Always on: your cookie choice and the site assistant.</span></label>' +
-      '<label class="cc-o"><input type="checkbox" name="stats"' + (st ? ' checked' : '') + '><span><b>Statistics</b> Anonymous visit counts.</span></label>' +
+      '<label class="cc-o"><input type="checkbox" name="stats"' + (st ? ' checked' : '') + '><span><b>Statistics</b> Visit counts and how pages are used (Cloudflare Web Analytics, Microsoft Clarity).</span></label>' +
       '<label class="cc-o"><input type="checkbox" name="prefs"' + (pr ? ' checked' : '') + '><span><b>Preferences</b> Remember invitations you used for 30 days.</span></label></div>' +
       '<div class="cc-b"><button type="button" class="cc-btn cc-all">Accept all</button><button type="button" class="cc-btn cc-min">Necessary only</button>' +
       '<button type="button" class="cc-btn cc-save">Save my choice</button><button type="button" class="cc-link cc-more" aria-expanded="false">Choose</button></div>';
