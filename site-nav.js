@@ -106,7 +106,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211f'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211g'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie consent ---- */
   var CONSENT_KEY = 'bc-consent', CONSENT_DAYS = 365, consent = null;

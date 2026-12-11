@@ -12,7 +12,8 @@ BLOCK = '''<!-- closing: edit in tools/closing.py -->
   <p class="nx-k">Your next step</p>
   <h2 id="connect-t">Start with the <em>Quick Check</em></h2>
   <p class="nx-l">About 2 minutes, free. It helps us understand who you are and what you are looking for, so we can point you to the right next step.</p>
-  <p class="nx-cta"><a class="nx-b" href="/check">Take the 2-minute Quick Check <span aria-hidden="true">&rarr;</span></a><a class="nx-b nx-g" href="/contact">Send us a message</a></p>
+  <p class="nx-cta"><a class="nx-b" href="/check">Take the 2-minute Quick Check</a></p>
+  <p class="nx-m">Prefer to write? <a href="/contact">Send us a message</a></p>
   <p class="nx-f"><span>Follow along</span><a href="https://t.me/uncryptothecrypto" target="_blank" rel="noopener">Telegram channel</a><a href="https://www.facebook.com/share/g/14QjBqbLdYQ/" target="_blank" rel="noopener">Facebook group</a></p>
 </div></section>
 <!-- /closing -->'''
