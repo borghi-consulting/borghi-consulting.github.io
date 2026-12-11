@@ -1,0 +1,25 @@
+name: Check the Quick Check matches the Google Form
+
+# The on-site Quick Check (/check) submits to the Google Form that Hive Manager reads.
+# If someone edits the form, this run fails and GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: '30 21 * * *'   # 05:30 Perth
+  push:
+    branches: [main]
+    paths: ['check-form.js', 'tools/check_form_sync.mjs']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check_form_sync.mjs

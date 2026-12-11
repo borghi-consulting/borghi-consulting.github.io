@@ -16,21 +16,13 @@
   var USED_DAYS = 30;                      /* an invitation someone used rests this many days */
   var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
-  var PAGES = {                            /* invitations in order of priority, per page */
-    '': ['newsletter', 'quickcheck', 'social'], 'index': ['newsletter', 'quickcheck', 'social'],
-    'services': ['quickcheck', 'call', 'newsletter'], 'services_pricing': ['call', 'quickcheck'],
-    'scenarios': ['quickcheck', 'call', 'newsletter'], 'about': ['call', 'social', 'newsletter'],
-    'insights': ['newsletter', 'telegram', 'social'], 'what-does-diversification-mean-in-crypto': ['newsletter', 'telegram', 'social'],
-    'tools': ['newsletter', 'telegram', 'quickcheck'], 'uncrypto_live_and_history': ['newsletter', 'telegram', 'quickcheck'],
-    'gain_loss_calculator': ['newsletter', 'telegram', 'quickcheck'], 'glossary': ['newsletter', 'telegram', 'quickcheck'],
-    'faq': ['quickcheck', 'call', 'newsletter'], 'collection': ['newsletter', 'telegram', 'social']
-  };
+  var PAGES = {};                          /* automatic invitations are off (11 Dec 2026): add a page here to turn one on again */
   /* links copied from the live pages */
   var NUDGES = {
     newsletter: { k: 'Free newsletter', t: 'Structure before speculation, in your inbox.', p: 'Plain-language posts on crypto structure and risk. Free, and you can unsubscribe at any time.',
       links: [['Subscribe', 'https://thehive5dispatch.beehiiv.com']] },
     quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. It points you to the right next step.',
-      links: [['Take the Quick Check', 'https://forms.gle/SapWaQJCXMnXCYEQA']] },
+      links: [['Take the Quick Check', '/check']] },
     call: { k: 'Free 30-minute chat', t: 'Talk it through with us.', p: 'Bring your questions and ask us directly. Pick whoever suits you.',
       links: [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']] },
     telegram: { k: 'Community', t: 'Join the hive on Telegram.', p: 'Updates from Uncrypto The Crypto\u2122, straight to your phone.',
@@ -116,7 +108,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211a'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211e'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie consent ---- */
   var CONSENT_KEY = 'bc-consent', CONSENT_DAYS = 365, consent = null;
@@ -213,7 +205,7 @@
     var box = d.createElement('aside');
     box.className = 'nudge nudge-' + k; box.setAttribute('aria-label', n.k);
     var links = n.links.map(function (l) {
-      return '<a class="' + (n.chips ? 'nudge-chip' : 'nudge-cta') + '" href="' + l[1] + '"' + (/forms\.gle|calendar\.app\.google|beehiiv/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + l[0] + (n.chips ? '' : ' <span aria-hidden="true">&rarr;</span>') + '</a>';
+      return '<a class="' + (n.chips ? 'nudge-chip' : 'nudge-cta') + '" href="' + l[1] + '"' + (/^\/check|forms\.gle|calendar\.app\.google|beehiiv/.test(l[1]) ? '' : ' target="_blank" rel="noopener"') + '>' + l[0] + (n.chips ? '' : ' <span aria-hidden="true">&rarr;</span>') + '</a>';
     }).join('');
     box.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">&times;</button>' +
       '<span class="nudge-k">' + n.k + '</span><p class="nudge-t">' + n.t + '</p><p class="nudge-p">' + n.p + '</p>' +

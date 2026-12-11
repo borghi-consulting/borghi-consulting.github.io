@@ -6,7 +6,7 @@
   var BEES = ['/bee-alessandro.webp', '/bee-giulia.webp'];
   var LINKS = {
     converter: 'uncrypto_live_and_history#converter', history: 'uncrypto_live_and_history#history',
-    quick: 'https://forms.gle/SapWaQJCXMnXCYEQA',
+    quick: '/check',
     chatA: 'https://calendar.app.google/3esCHEhRyxo4A9hN7', chatG: 'https://calendar.app.google/DDAH687Z8kctR2Ve6',
     advisers: 'faq#faq-advisers'
   };

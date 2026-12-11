@@ -1,0 +1,175 @@
+// The on-site Quick Check: one question per screen. Questions come from check-form.js (same
+// wording as the Google Form); answers are posted to /api/check (worker/index.js).
+import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261211a';
+
+const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar'), fill = bar.firstElementChild;
+const CHAT = [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
+const CHANNELS = [['Telegram', 'https://t.me/uncryptothecrypto'], ['WhatsApp', 'https://whatsapp.com/channel/0029VbBU2QfHbFV6K93Rki3Y'], ['Facebook group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/'], ['Newsletter', 'https://thehive5dispatch.beehiiv.com']];
+const STORE = 'bc-check';
+let answers = {}, step = -1, started = Date.now(), invited = false, idle = null, sending = false;
+try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
+
+const keys = () => answers.profile ? path(answers.profile).keys : ['profile', 'home'];
+const screens = () => keys().filter(k => k !== 'disclaimer');           // consent and disclaimer share a screen
+const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({ answers, step })); } catch (e) {} };
+
+function el(tag, attrs, ...kids) {
+  const e = d.createElement(tag);
+  for (const k in attrs || {}) { if (k === 'on') for (const ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); else if (attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]); }
+  e.append(...kids.filter(x => x !== null && x !== undefined));
+  return e;
+}
+const links = (list, cls) => el('div', { class: 'links' }, ...list.map(l => el('a', { class: cls || 'btn ghost', href: l[1], target: '_blank', rel: 'noopener' }, l[0])));
+
+function go(n) {
+  step = n; save(); render(); window.scrollTo(0, 0);
+}
+
+function progress() {
+  const total = answers.profile ? screens().length : 16;
+  const pct = Math.max(0, Math.min(100, Math.round((step < 0 ? 0 : step) / total * 100)));
+  fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
+}
+
+function intro() {
+  return [el('p', { class: 'sec' }, 'Make Crypto Make Sense™ · Quick Check'),
+    el('h1', { tabindex: '-1' }, 'This is the first step'),
+    el('p', { class: 'help' }, 'About 2 minutes, free. The Quick Check helps us understand who you are and what you are looking for, so we can point you to the right next step.\n\nThere are no right answers. Only useful ones.'),
+    el('div', { class: 'nav' }, el('button', { class: 'btn', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start')),
+    el('p', { class: 'alt' }, 'Not now? ', el('button', { type: 'button', on: { click: () => invite(true) } }, 'Follow us instead'))];
+}
+
+function question(key) {
+  const q = Q[key], err = el('p', { class: 'err', role: 'alert' });
+  const out = [el('p', { class: 'sec' }, q.section), el('h1', { tabindex: '-1', id: 'qt' }, key === 'consent' ? 'Privacy and consent' : q.title.replace(/ \(1 = .*\)$/, ''))];
+  if (q.help && key !== 'consent') out.push(el('p', { class: 'help' }, q.help));
+
+  const next = () => {
+    const bad = (key === 'consent' ? ['consent', 'disclaimer'] : [key]).filter(k => !validValue(k, answers[k]));
+    if (bad.length) { err.textContent = key === 'consent' ? 'Please tick both boxes to send your answers.' : q.type === 'email' ? 'Please enter a valid email address.' : 'Please answer to continue.'; return; }
+    if (key === 'consent') send(err); else go(step + 1);
+  };
+
+  if (q.type === 'choice' || q.type === 'scale' || q.type === 'multi') {
+    const multi = q.type === 'multi';
+    const box = el('div', { class: q.type === 'scale' ? 'scale' : 'opts' + (q.compact ? ' two' : ''), role: multi ? 'group' : 'radiogroup', 'aria-labelledby': 'qt' });
+    q.options.forEach((o, i) => {
+      const on = multi ? (answers[key] || []).includes(o) : answers[key] === o;
+      box.append(el('button', { type: 'button', class: 'opt', role: multi ? 'checkbox' : 'radio', 'aria-checked': String(on), 'data-n': String(i + 1), on: { click: ev => {
+        if (!multi) {
+          if (key === 'profile' && answers.profile !== o) answers = { home: answers.home };      // a new path starts clean
+          answers[key] = o; save();
+          box.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-checked', 'false')); ev.currentTarget.setAttribute('aria-checked', 'true');
+          setTimeout(() => go(step + 1), 180);
+          return;
+        }
+        let v = (answers[key] || []).slice();
+        if (v.includes(o)) v = v.filter(x => x !== o);
+        else if (o === 'None of these') v = [o];
+        else v = v.filter(x => x !== 'None of these').concat(o);
+        answers[key] = v; save(); err.textContent = '';
+        box.querySelectorAll('.opt').forEach((b, j) => b.setAttribute('aria-checked', String(v.includes(q.options[j]))));
+      } } }, q.type === 'scale' ? o : el('b', { 'aria-hidden': 'true' }, String.fromCharCode(65 + i)), q.type === 'scale' ? null : el('span', null, o)));
+    });
+    out.push(box);
+    if (q.ends) out.push(el('div', { class: 'ends' }, el('span', null, q.ends[0]), el('span', null, q.ends[1])));
+  } else if (q.type === 'check') {
+    ['consent', 'disclaimer'].forEach(k => {
+      const c = el('input', { type: 'checkbox', on: { change: ev => { answers[k] = ev.target.checked ? [Q[k].options[0]] : []; save(); err.textContent = ''; } } });
+      c.checked = !!(answers[k] && answers[k].length);
+      if (k === 'disclaimer') out.push(el('p', { class: 'small' }, Q[k].help));
+      else out.push(el('p', { class: 'small' }, 'Please read our ', el('a', { href: '/terms_UtC', target: '_blank' }, 'Terms & Conditions'), ' and ', el('a', { href: '/terms_UtC#privacy', target: '_blank' }, 'Privacy Policy'), '.'));
+      out.push(el('label', { class: 'tick' }, c, el('span', null, Q[k].options[0])));
+    });
+    out.push(el('p', { class: 'small' }, 'If you do not consent or do not accept the disclaimer, we cannot provide any service on the basis of this form, and your answers are not sent.'));
+    out.push(el('input', { class: 'hp', type: 'text', name: 'hp_check', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' }));
+  } else {
+    let input;
+    if (q.type === 'select') {
+      input = el('select', { class: 'f', 'aria-labelledby': 'qt' }, el('option', { value: '' }, 'Choose your country'), ...q.options.map(o => el('option', { value: o }, o)));
+    } else {
+      input = el('input', { class: 'f', type: q.type === 'text' ? 'text' : q.type, autocomplete: q.auto, 'aria-labelledby': 'qt', enterkeyhint: 'next', maxlength: '300' });
+    }
+    input.value = answers[key] || '';
+    input.addEventListener(q.type === 'select' ? 'change' : 'input', () => { answers[key] = input.value.trim(); save(); err.textContent = ''; });
+    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); next(); } });
+    out.push(input);
+    if (!q.required) out.push(el('p', { class: 'small' }, 'Optional.'));
+  }
+
+  const auto = q.type === 'choice' || q.type === 'scale';
+  out.push(err, el('div', { class: 'nav' },
+    auto && !answers[key] ? null : el('button', { class: 'btn', type: 'button', id: 'ok', on: { click: next } }, key === 'consent' ? 'Send my answers' : 'Continue'),
+    el('button', { class: 'back', type: 'button', on: { click: () => go(step - 1) } }, '← Back')));
+  if (step < 2) out.push(el('p', { class: 'alt' }, 'Not sure yet? ', el('button', { type: 'button', on: { click: () => invite(true) } }, 'Follow us instead')));
+  return out;
+}
+
+async function send(err) {
+  if (sending) return;
+  sending = true;
+  const btn = d.getElementById('ok'); btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+  const hp = d.querySelector('.hp').value;
+  const clean = {}; keys().forEach(k => { if (answers[k] !== undefined) clean[k] = answers[k]; });
+  let res = null;
+  try {
+    const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers: clean, hp, ms: Date.now() - started }) });
+    res = await r.json();
+  } catch (e) {}
+  sending = false;
+  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} done(); return; }
+  btn.disabled = false; btn.textContent = 'Try again';
+  if (res && res.error === 'answers') { err.textContent = 'One answer is missing: we took you back to it.'; const i = screens().indexOf(res.field); if (i > -1) setTimeout(() => go(i), 900); return; }
+  err.textContent = 'Your answers could not be sent. Please try again, or use the form below.';
+  if (!d.getElementById('fallback')) err.after(el('p', { id: 'fallback' }, el('a', { class: 'btn ghost', href: FORM_VIEW }, 'Open the Quick Check form')));
+}
+
+function done() {
+  fill.style.width = '100%'; bar.setAttribute('aria-valuenow', 100);
+  card.replaceChildren(el('p', { class: 'sec' }, 'Quick Check complete'),
+    el('h1', { tabindex: '-1' }, "You're all set. Thanks for sharing."),
+    el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
+    el('p', null, el('strong', null, 'Prefer to talk now? Book a free 30-minute chat.')), links(CHAT, 'btn'),
+    el('p', { class: 'small', style: 'margin-top:1.6rem' }, 'Follow along in the meantime:'), links(CHANNELS),
+    el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site')));
+  card.querySelector('h1').focus();
+}
+
+function render() {
+  const list = screens();
+  if (step >= list.length) step = list.length - 1;
+  card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  card.replaceChildren(...(step < 0 ? intro() : question(list[step])));
+  const t = step < 0 ? null : card.querySelector('.f') || card.querySelector('h1');
+  if (t) t.focus({ preventScroll: true });
+  progress(); watch();
+}
+
+// Someone hesitating on the first screens is invited to follow along instead (shown once).
+function invite(asked) {
+  if (!asked && (invited || step > 1)) return;
+  if (d.querySelector('.invite')) return;
+  invited = true;
+  const box = el('aside', { class: 'invite', 'aria-label': 'Follow us' },
+    el('button', { class: 'x', type: 'button', 'aria-label': 'Close', on: { click: () => box.remove() } }, '×'),
+    el('h2', null, 'Not ready for questions?'),
+    el('p', null, 'That is fine. Follow along and come back when it suits you.'),
+    links(CHANNELS));
+  d.body.append(box);
+}
+function watch() {
+  clearTimeout(idle);
+  const open = d.querySelector('.invite'); if (open && step > 1) open.remove();
+  if (step <= 1) idle = setTimeout(() => invite(false), 25000);
+}
+['pointerdown', 'keydown'].forEach(ev => d.addEventListener(ev, e => { if (!e.target.closest('.invite')) watch(); }));
+d.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) invite(false); });
+
+d.addEventListener('keydown', e => {
+  if (step < 0 || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const opts = [...card.querySelectorAll('.opt')]; if (!opts.length) return;
+  const n = /^[1-9]$/.test(e.key) ? +e.key : /^[a-j]$/i.test(e.key) ? e.key.toLowerCase().charCodeAt(0) - 96 : 0;
+  if (n && opts[n - 1]) { e.preventDefault(); opts[n - 1].click(); }
+});
+
+render();
