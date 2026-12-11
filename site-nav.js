@@ -346,19 +346,31 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   })();
 
-  if (!bar || !('IntersectionObserver' in window)) return;
-  var links = [].slice.call(bar.querySelectorAll('a[href^="#"]:not([data-filter])')), map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var k = map[e.target.id];
-      if (!k) return;
-      links.forEach(function (a) { a.removeAttribute('aria-current'); });
-      k.setAttribute('aria-current', 'true');
-      var ul = k.closest('ul');
-      if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = k.parentNode.offsetLeft - ul.offsetLeft - 24;
+  if (!bar) return;
+  /* section bar: the current section is the last one whose top has passed the reading line */
+  var links = [].slice.call(bar.querySelectorAll('a[href^="#"]:not([data-filter])')), current = null, queued = false;
+  var spots = links.map(function (a) { return { link: a, el: d.getElementById(a.getAttribute('href').slice(1)) }; })
+    .filter(function (s) { return s.el; });
+  function mark() {
+    queued = false;
+    var top = (gnav ? gnav.offsetHeight : 0) + bar.offsetHeight;
+    var line = top + (window.innerHeight - top) * 0.35, found = null, best = -Infinity;
+    var atBottom = window.innerHeight + window.scrollY >= d.documentElement.scrollHeight - 2;
+    spots.forEach(function (s) {
+      var y = s.el.getBoundingClientRect().top;
+      if ((y <= line || atBottom && y < window.innerHeight) && y > best) { best = y; found = s.link; }
     });
-  }, { rootMargin: '-140px 0px -60% 0px' });
-  Object.keys(map).forEach(function (id) { var el = d.getElementById(id); if (el) obs.observe(el); });
+    if (found === current) return;
+    current = found;
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (!found) return;
+    found.setAttribute('aria-current', 'true');
+    var ul = found.closest('ul');
+    if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = found.parentNode.offsetLeft - ul.offsetLeft - 24;
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(mark); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  mark();
 })();
