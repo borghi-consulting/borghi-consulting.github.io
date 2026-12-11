@@ -6,8 +6,6 @@ on:
   schedule:
     - cron: '37 * * * *'
   workflow_dispatch:
-  push:
-    branches: [blog-video-fix]   # temporary: remove before merging
 
 permissions:
   contents: write
