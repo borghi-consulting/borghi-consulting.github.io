@@ -3,8 +3,12 @@
 {
   "name": "borghi-consulting",
   "compatibility_date": "2026-12-04",
+  // worker/index.js only handles /api/check (the on-site Quick Check). Every other request is a static file.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   },
   // Required by Worker Previews: non-production branches are built with `npx wrangler preview`,

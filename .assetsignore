@@ -6,3 +6,6 @@ wrangler.jsonc
 CNAME
 README.md
 tools
+worker
+.gitignore
+.wrangler

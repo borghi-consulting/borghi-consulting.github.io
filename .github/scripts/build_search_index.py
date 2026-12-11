@@ -5,10 +5,10 @@ import html, json, re, sys, os
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: left out)
-    'index.html': 'Home', 'faq.html': 'Questions', 'collection.html': 'Naughty Seal', 'services.html': 'Services', 'scenarios.html': 'Scenarios', 'insights.html': 'Insights',
+    'index.html': 'Home', 'faq.html': 'Questions', 'collection.html': 'Naughty Seal', 'services.html': 'Services', 'scenarios.html': 'Scenarios', 'insights.html': 'Blog',
     'tools.html': 'Free tools', 'about.html': 'About', 'uncrypto_live_and_history.html': 'Live converter',
     'gain_loss_calculator.html': 'Gain / Loss calculator', 'glossary.html': 'Glossary',
-    'what-does-diversification-mean-in-crypto.html': 'Guide: diversification',
+    'what-does-diversification-mean-in-crypto.html': 'Article: diversification',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
 def url(page):  # clean URLs: about.html -> about, index.html -> /

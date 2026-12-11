@@ -14,7 +14,7 @@
 - [Scenarios](https://borghiconsulting.com/scenarios): how the Hive Block Strategy™ works, with the Hive Risk Ladder™ and the Hive Flow Routes™, in three illustrative scenarios before and after (Scenario: for example only)
 - [Naughty Seal](https://borghiconsulting.com/collection): an NFT collection of cartoon seals created by Borghi Consulting™ on Ethereum, with an explanation of what an NFT is, each seal's story and traits; collection page on OpenSea: https://opensea.io/collection/naughty-seal
 - [About](https://borghiconsulting.com/about): why we exist and who we are
-- [Insights](https://borghiconsulting.com/insights): the latest posts from The Hive5 Dispatch Chronicle Edition™ newsletter
+- [Blog](https://borghiconsulting.com/insights): articles and the latest posts from The Hive5 Dispatch Chronicle Edition™ newsletter
 - [What does diversification mean in crypto?](https://borghiconsulting.com/what-does-diversification-mean-in-crypto): why spreading risk is harder in crypto, and how the five-block structure organises it
 - [Free tools](https://borghiconsulting.com/tools): the three free tools
 - [Live converter and price history](https://borghiconsulting.com/uncrypto_live_and_history): free tool
@@ -24,7 +24,8 @@
 - [Terms and privacy, Managing The Management™](https://borghiconsulting.com/terms_MtM)
 
 ## Contact and community
-- Quick Check: https://forms.gle/SapWaQJCXMnXCYEQA
+- Quick Check: https://borghiconsulting.com/check
+- Send us a message: https://borghiconsulting.com/contact
 - Free 30-minute chat with Alessandro: https://calendar.app.google/3esCHEhRyxo4A9hN7
 - Free 30-minute chat with Giulia: https://calendar.app.google/DDAH687Z8kctR2Ve6
 - Newsletter (Hive5 Dispatch): https://thehive5dispatch.beehiiv.com

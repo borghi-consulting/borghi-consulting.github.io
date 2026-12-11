@@ -43,3 +43,18 @@ https://:project.:subdomain.workers.dev/*
 
 https://:version.:project.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+/check.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/check-form.js
+  Cache-Control: public, max-age=300
+
+/contact-form.js
+  Cache-Control: public, max-age=300
+
+/contact.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/forms.css
+  Cache-Control: public, max-age=31536000, immutable
