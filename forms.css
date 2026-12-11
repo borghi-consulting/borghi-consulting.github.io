@@ -51,3 +51,11 @@ footer a{color:inherit}
 @media (max-width:520px){.opts.two{grid-template-columns:1fr}}
 textarea.f{width:100%;min-height:150px;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;background:#fff;font:500 1.05rem var(--b);color:var(--ink);resize:vertical}
 textarea.f:focus{border-color:var(--ink);outline:3px solid var(--yellow);outline-offset:0}
+
+.offer{width:min(94vw,480px);border:2px solid var(--ink);border-radius:22px;padding:2rem 1.6rem 1.6rem;color:var(--ink);box-shadow:0 24px 70px rgba(17,17,17,.3)}
+.offer::backdrop{background:rgba(17,17,17,.6)}
+.offer h2{font-family:var(--d);font-weight:400;font-size:2rem;line-height:1.05;margin:0 2rem .6rem 0}
+.offer p{margin:0 0 1.2rem;color:var(--muted)}
+.offer .links{flex-direction:column}
+.offer .btn{justify-content:center}
+.offer .x{position:absolute;top:.5rem;right:.8rem;background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;padding:.4rem}

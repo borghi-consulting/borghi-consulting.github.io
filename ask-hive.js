@@ -7,7 +7,7 @@
   var LINKS = {
     converter: 'uncrypto_live_and_history#converter', history: 'uncrypto_live_and_history#history',
     quick: '/check',
-    chatA: 'https://calendar.app.google/3esCHEhRyxo4A9hN7', chatG: 'https://calendar.app.google/DDAH687Z8kctR2Ve6',
+    message: '/contact',
     advisers: 'faq#faq-advisers'
   };
   var STARTERS = ['What is the Hive Block Strategy™?', 'How do I get started?', 'What are the Hive Flow Routes™?',
@@ -46,7 +46,7 @@
     [/\b(free|quiz|quizzes|free resources?)\b/i, ['faq#faq-free', 'tools', 'faq#faq-follow']],
     [/\b(cost|costs|price|prices|pricing|fee|fees|how much|subscription|subscribe to a programme|pay)\b/i, ['faq#faq-programmes', 'services#programmes', 'faq#faq-commitment']],
     [/\b(telegram|whatsapp|facebook|instagram|youtube|linkedin|tiktok|social|community|follow)\b/i, ['faq#faq-follow', '/#connect']],
-    [/\b(contact|talk to|speak to|book|call|meeting|email)\b/i, ['faq#faq-start', 'faq#still']],
+    [/\b(contact|talk to|speak to|book|call|meeting|email)\b/i, ['faq#faq-start', 'faq#connect']],
     [/\b(start|begin|get started|first step|new to crypto|beginner)\b/i, ['faq#faq-start', 'faq#faq-experience', 'scenarios#start']],
     [/\b(privacy|private data|my data|personal (data|information|details)|cookies?|tracking)\b/i, ['terms_UtC#s28', 'terms_UtC#s33', 'terms_UtC#s35']],
     [/\b(hold|custody|move|keys)\b.*\b(my|our)\b|\b(my|our)\b.*\b(hold|custody|keys|seed phrase)\b/i, ['faq#faq-hold-funds']]
@@ -136,8 +136,8 @@
         if (HELLO.test(q) && tokens(q).length <= 2) {
           say('Hello! Ask me anything about the method, the programmes, the free tools or the words you meet in crypto. I answer from the pages of this website and show you exactly where to read more.');
         } else if (ADVICE.test(q)) {
-          say('<p>I cannot tell anyone what to do with their own crypto: everything here is education, not personal advice. The Quick Check is the first step to see where your portfolio sits, or you can talk it through in a free 30-minute chat.</p><div class="ah-links">' +
-            link(LINKS.quick, 'Take the Quick Check', true) + link(LINKS.chatA, 'Chat with Alessandro', true) + link(LINKS.chatG, 'Chat with Giulia', true) + link(LINKS.advisers, 'Are you financial advisers?') + '</div>');
+          say('<p>I cannot tell anyone what to do with their own crypto: everything here is education, not personal advice. The Quick Check is the first step to see where your portfolio sits, or you can send us a message.</p><div class="ah-links">' +
+            link(LINKS.quick, 'Take the Quick Check', true) + link(LINKS.message, 'Send us a message', true) + link(LINKS.advisers, 'Are you financial advisers?') + '</div>');
         } else if (MARKET.test(q)) {
           say('<p>I only know what is on this website, so I cannot give prices, charts or market calls.</p><div class="ah-links">' +
             link(LINKS.converter, 'Live prices: Live converter') + link(LINKS.history, 'A price on a past date') + '</div>');
@@ -145,7 +145,7 @@
           var r = search(q);
           if (!r.length || r[0].s < 3 || r[0].cov < 0.5) {
             say('<p>I could not find that on the site. Try other words, or ask us directly:</p><div class="ah-links">' +
-              link(LINKS.chatA, 'Chat with Alessandro', true) + link(LINKS.chatG, 'Chat with Giulia', true) + link('glossary', 'Browse the glossary') + '</div>');
+              link(LINKS.message, 'Send us a message', true) + link('glossary', 'Browse the glossary') + '</div>');
           } else {
             var top = r[0].e, seen = {}, rel = [];
             seen[top.u] = 1;

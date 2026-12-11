@@ -11,3 +11,11 @@ Source of **https://borghiconsulting.com**: Uncrypto The Crypto™ by Borghi Con
 Only files the site serves (and the files that deploy it) belong in this repository. Everything else about the site, including internal documentation, working files and procedures, is kept in a private repository.
 
 The content of this site is educational and is not financial advice.
+
+## The funnel (do not add other calls to action)
+- Every page offers only the Quick Check (`/check`) and "Send us a message" (`/contact`); channels: Telegram and the Facebook group. No WhatsApp links.
+- The booking links (Alessandro, Giulia) appear only at the end of the Quick Check, as a pop-up for a qualified result.
+  `worker/qualify.js` decides it and must match the Hive Manager scoring (parity test in the Hive Manager repository: `tests/site_qualify_parity.test.cjs`).
+- The closing block of each page comes from one file: edit `tools/closing.py`, run it, never edit the block in a page.
+- `python3 tools/verify.py .` must report `funnel errors: 0`.
+

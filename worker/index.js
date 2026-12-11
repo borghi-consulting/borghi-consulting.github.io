@@ -3,13 +3,14 @@
 // Everything else on the site is served directly from the static files.
 import { ACTION, Q, path, validValue } from '../check-form.js';
 import * as contact from '../contact-form.js';
+import { qualifies } from './qualify.js';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
-async function forward(action, body) {
+async function forward(action, body, extra) {
   try {
     const res = await fetch(action, { method: 'POST', body, signal: AbortSignal.timeout(15000) });
-    if (res.status === 200) return json(200, { ok: true });
+    if (res.status === 200) return json(200, { ok: true, ...extra });
     console.log('Google Form answered ' + res.status);
   } catch (e) { console.log('Google Form unreachable: ' + e.message); }
   return json(502, { ok: false, error: 'form' });
@@ -57,6 +58,6 @@ export default {
     body.set('fvv', '1');
     body.set('pageHistory', route.pages);
 
-    return forward(env.FORM_ACTION || ACTION, body);
+    return forward(env.FORM_ACTION || ACTION, body, { book: qualifies(a) });
   }
 };
