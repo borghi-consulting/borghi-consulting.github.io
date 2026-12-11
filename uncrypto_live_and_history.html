@@ -743,7 +743,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borghiconsulting.com/uncrypto_live_and_history#page", "url": "https://borghiconsulting.com/uncrypto_live_and_history", "name": "Live Converter & Price History | Uncrypto The Crypto™ by Borghi Consulting™", "description": "Convert live crypto rates, or look up the closing price of any asset on a past date and explore the chart around it.", "inLanguage": "en", "isPartOf": {"@id": "https://borghiconsulting.com/#website"}, "publisher": {"@id": "https://borghiconsulting.com/#org"}, "breadcrumb": {"@id": "https://borghiconsulting.com/uncrypto_live_and_history#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://borghiconsulting.com/uncrypto_live_and_history#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://borghiconsulting.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://borghiconsulting.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Live Converter & Price History", "item": "https://borghiconsulting.com/uncrypto_live_and_history"}]}]}
 </script>
 <link rel="stylesheet" href="site-nav.css?v=20261205e">
-<link rel="stylesheet" href="/site.css?v=20261211b">
+<link rel="stylesheet" href="/site.css?v=20261211c">
 </head>
 <body class="vb">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -794,8 +794,8 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
     </div>
 
     <div class="error-banner" id="errorBanner" style="display:none;">
-      <strong>Data unavailable —</strong> <span id="errorMsg"></span>.
-      <span class="detail">If this keeps happening, this environment is likely blocking outbound requests to external domains rather than the data sources being at fault. Open this file directly in a browser tab to confirm it works outside the sandbox.</span>
+      <strong>Live rates are not available right now.</strong> <span id="errorMsg" hidden></span>
+      <span class="detail">Please try again in a moment.</span>
     </div>
 
     <div class="card">
@@ -884,11 +884,11 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
               <select class="hist-date-select hist-range-select" id="histRangeToYear" aria-label="To year"></select>
             </div>
           </div>
-          <button class="hist-range-clear" id="histRangeClear" type="button">Reset to max</button>
+          <button class="hist-range-clear" id="histRangeClear" type="button">Show all</button>
         </div>
 
         <div class="hist-chart-wrap">
-          <svg class="hist-chart-svg" id="histChart" viewBox="0 0 440 200" preserveAspectRatio="none">
+          <svg class="hist-chart-svg" id="histChart" role="img" aria-label="Daily closing price over the selected period">
             <defs>
               <linearGradient id="histAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#00A3E0" stop-opacity="0.22"/>
@@ -898,8 +898,8 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
             <g id="histGridLines"></g>
             <path class="price-area" id="histAreaPath" d=""></path>
             <path class="price-line" id="histLinePath" d=""></path>
-            <line class="hover-line" id="histHoverLine" x1="0" y1="0" x2="0" y2="200"></line>
-            <circle class="hover-dot" id="histHoverDot" r="4"></circle>
+            <line class="hover-line" id="histHoverLine" x1="0" y1="0" x2="0" y2="0"></line>
+            <circle class="hover-dot" id="histHoverDot" r="6"></circle>
           </svg>
           <div class="hist-tooltip" id="histTooltip">
             <div class="t-date" id="histTooltipDate"></div>
@@ -908,6 +908,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
         </div>
       </div>
     </div>
+<p class="hist-source" id="histSource" aria-live="polite"></p>
 <div class="next"><a href="#connect">Next: Stay Connected &rarr;</a></div></div></section>
 
 <section class="section" id="connect"><div class="container">
@@ -1273,11 +1274,17 @@ const HIST_TIMEFRAMES = [
   { key: "30d", label: "30D", days: 30 },
   { key: "90d", label: "90D", days: 90 },
   { key: "1y",  label: "1Y",  days: 365 },
-  { key: "2y",  label: "2Y",  days: HIST_DATA.dates.length },
+  { key: "3y",  label: "3Y",  days: 1095 },
+  { key: "all", label: "All", days: Infinity },
 ];
 
 let histAsset = "BTC";
-let histTf = "2y";
+let histTf = "all";
+
+// Each asset starts with the stored closes and is replaced by its full daily history.
+const HIST_SERIES = {};
+HIST_ASSETS.forEach((code) => { HIST_SERIES[code] = { dates: HIST_DATA.dates, closes: HIST_DATA.prices[code], full: false, loading: false }; });
+function histCur() { return HIST_SERIES[histAsset]; }
 
 // Custom range state: null/null means "no custom range, use the active preset timeframe".
 let histRangeFrom = null;
@@ -1303,7 +1310,7 @@ function histDateToMs(dateStr) { return Date.parse(dateStr + "T00:00:00Z"); }
 function histDaysBetween(fromStr, toStr) {
   return Math.round((histDateToMs(toStr) - histDateToMs(fromStr)) / 86400000);
 }
-function histIndexOf(dateStr) { return HIST_DATA.dates.indexOf(dateStr); }
+function histIndexOf(dateStr) { return histCur().dates.indexOf(dateStr); }
 function histOffsetDate(dateStr, deltaDays) {
   // Returns the dataset date that is `deltaDays` away from dateStr along the
   // available dates array (clamped to the array bounds). Using index offsets
@@ -1312,8 +1319,8 @@ function histOffsetDate(dateStr, deltaDays) {
   // but this keeps the logic correct if a future dataset ever has gaps).
   const idx = histIndexOf(dateStr);
   if (idx === -1) return dateStr;
-  const target = Math.max(0, Math.min(HIST_DATA.dates.length - 1, idx + deltaDays));
-  return HIST_DATA.dates[target];
+  const target = Math.max(0, Math.min(histCur().dates.length - 1, idx + deltaDays));
+  return histCur().dates[target];
 }
 
 function histRenderAssetGrid() {
@@ -1325,9 +1332,7 @@ function histRenderAssetGrid() {
     btn.innerHTML = '<img src="' + CRYPTO_ICON(code) + '" alt=""><span>' + code + '</span>';
     btn.onclick = function () {
       histAsset = code;
-      histRenderAssetGrid();
-      histRenderResult();
-      histRenderChart();
+      histSelectAsset();
     };
     grid.appendChild(btn);
   });
@@ -1342,21 +1347,21 @@ function histBuildRangeTriplet(daySelId, monthSelId, yearSelId, getValue, onPick
   const daySel = document.getElementById(daySelId);
   const monthSel = document.getElementById(monthSelId);
   const yearSel = document.getElementById(yearSelId);
-  const validSet = new Set(HIST_DATA.dates);
-  const years = Array.from(new Set(HIST_DATA.dates.map((d) => histDateToParts(d).y))).sort();
-
-  yearSel.innerHTML = "";
-  years.forEach((y) => {
-    const opt = document.createElement("option");
-    opt.value = y;
-    opt.textContent = y;
-    yearSel.appendChild(opt);
-  });
+  function rebuildYears() {
+    const years = Array.from(new Set(histCur().dates.map((d) => histDateToParts(d).y))).sort();
+    yearSel.innerHTML = "";
+    years.forEach((y) => {
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = y;
+      yearSel.appendChild(opt);
+    });
+  }
 
   function rebuildMonths() {
     const y = parseInt(yearSel.value, 10);
     const availableMonths = Array.from(new Set(
-      HIST_DATA.dates.filter((d) => histDateToParts(d).y === y).map((d) => histDateToParts(d).m)
+      histCur().dates.filter((d) => histDateToParts(d).y === y).map((d) => histDateToParts(d).m)
     )).sort((a, b) => a - b);
     monthSel.innerHTML = "";
     availableMonths.forEach((m) => {
@@ -1370,7 +1375,7 @@ function histBuildRangeTriplet(daySelId, monthSelId, yearSelId, getValue, onPick
   function rebuildDays() {
     const y = parseInt(yearSel.value, 10);
     const m = parseInt(monthSel.value, 10);
-    const availableDays = HIST_DATA.dates
+    const availableDays = histCur().dates
       .filter((d) => { const p = histDateToParts(d); return p.y === y && p.m === m; })
       .map((d) => histDateToParts(d).d)
       .sort((a, b) => a - b);
@@ -1385,6 +1390,7 @@ function histBuildRangeTriplet(daySelId, monthSelId, yearSelId, getValue, onPick
 
   function syncTo(dateStr) {
     const { y, m, d } = histDateToParts(dateStr);
+    rebuildYears();
     yearSel.value = String(y);
     rebuildMonths();
     monthSel.value = String(m);
@@ -1398,8 +1404,8 @@ function histBuildRangeTriplet(daySelId, monthSelId, yearSelId, getValue, onPick
     const d = parseInt(daySel.value, 10);
     const candidate = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     let resolved = candidate;
-    if (!validSet.has(candidate)) {
-      const sameMonth = HIST_DATA.dates.filter((dt) => { const p = histDateToParts(dt); return p.y === y && p.m === m; });
+    if (histIndexOf(candidate) === -1) {
+      const sameMonth = histCur().dates.filter((dt) => { const p = histDateToParts(dt); return p.y === y && p.m === m; });
       if (sameMonth.length > 0) resolved = sameMonth[sameMonth.length - 1];
     }
     onPick(resolved);
@@ -1409,7 +1415,7 @@ function histBuildRangeTriplet(daySelId, monthSelId, yearSelId, getValue, onPick
   monthSel.onchange = function () { rebuildDays(); daySel.dispatchEvent(new Event("change")); };
   daySel.onchange = applySelection;
 
-  syncTo(getValue() || HIST_DATA.dates[HIST_DATA.dates.length - 1]);
+  syncTo(getValue() || histCur().dates[histCur().dates.length - 1]);
   return { syncTo };
 }
 
@@ -1445,8 +1451,8 @@ function histInitRangePickers() {
 // click or any programmatic change to histRangeFrom/histRangeTo.
 function histSyncRangeDropdowns() {
   if (!histFromTriplet || !histToTriplet) return;
-  const latest = HIST_DATA.dates[HIST_DATA.dates.length - 1];
-  histFromTriplet.syncTo(histRangeFrom || HIST_DATA.dates[0]);
+  const latest = histCur().dates[histCur().dates.length - 1];
+  histFromTriplet.syncTo(histRangeFrom || histCur().dates[0]);
   histToTriplet.syncTo(histRangeTo || latest);
 }
 
@@ -1485,10 +1491,10 @@ function histRenderTfRow() {
     btn.textContent = tf.label;
     btn.onclick = function () {
       histTf = tf.key;
-      const endDate = HIST_DATA.dates[HIST_DATA.dates.length - 1];
-      const n = Math.min(tf.days, HIST_DATA.dates.length);
-      histRangeFrom = HIST_DATA.dates[HIST_DATA.dates.length - n];
-      histRangeTo = endDate;
+      const endDate = histCur().dates[histCur().dates.length - 1];
+      const n = Math.min(tf.days, histCur().dates.length);
+      histRangeFrom = tf.days === Infinity ? null : histCur().dates[histCur().dates.length - n];
+      histRangeTo = tf.days === Infinity ? null : endDate;
       histRenderTfRow();
       histRenderChart();
       histRenderResult();
@@ -1504,19 +1510,19 @@ function histRenderTfRow() {
 // match any preset, or doesn't end at the latest date).
 function histActiveTfKey() {
   if (histRangeFrom === null && histRangeTo === null) return histTf;
-  const latest = HIST_DATA.dates[HIST_DATA.dates.length - 1];
-  const from = histRangeFrom || HIST_DATA.dates[0];
+  const latest = histCur().dates[histCur().dates.length - 1];
+  const from = histRangeFrom || histCur().dates[0];
   const to = histRangeTo || latest;
   if (to !== latest) return null;
   const days = histDaysBetween(from, to) + 1;
-  const match = HIST_TIMEFRAMES.find((tf) => Math.min(tf.days, HIST_DATA.dates.length) === days);
+  const match = HIST_TIMEFRAMES.find((tf) => Math.min(tf.days, histCur().dates.length) === days);
   return match ? match.key : null;
 }
 
 function histGetTfSlice() {
   // Custom range takes priority when either bound has been set explicitly.
   if (histRangeFrom !== null || histRangeTo !== null) {
-    const latest = HIST_DATA.dates[HIST_DATA.dates.length - 1];
+    const latest = histCur().dates[histCur().dates.length - 1];
     let fromDate = histRangeFrom;
     let toDate = histRangeTo;
 
@@ -1529,74 +1535,90 @@ function histGetTfSlice() {
       // length (falls back to 90 days when no preset window is meaningful),
       // ending at the chosen date — mirrors how the preset buttons behave.
       const activeTf = HIST_TIMEFRAMES.find((tf) => tf.key === histTf);
-      const days = activeTf ? Math.min(activeTf.days, HIST_DATA.dates.length) : 90;
+      const days = activeTf ? Math.min(activeTf.days, histCur().dates.length) : 90;
       fromDate = histOffsetDate(toDate, -(days - 1));
     }
 
     let fromIdx = histIndexOf(fromDate);
     let toIdx = histIndexOf(toDate);
     if (fromIdx === -1) fromIdx = 0;
-    if (toIdx === -1) toIdx = HIST_DATA.dates.length - 1;
+    if (toIdx === -1) toIdx = histCur().dates.length - 1;
     if (fromIdx > toIdx) { const t = fromIdx; fromIdx = toIdx; toIdx = t; }
 
-    const dates = HIST_DATA.dates.slice(fromIdx, toIdx + 1);
-    const prices = HIST_DATA.prices[histAsset].slice(fromIdx, toIdx + 1);
+    const dates = histCur().dates.slice(fromIdx, toIdx + 1);
+    const prices = histCur().closes.slice(fromIdx, toIdx + 1);
     return { dates, prices };
   }
 
   // No custom range: use the active preset timeframe, anchored to the latest day.
   const tf = HIST_TIMEFRAMES.find((t) => t.key === histTf) || HIST_TIMEFRAMES[HIST_TIMEFRAMES.length - 1];
-  const n = Math.min(tf.days, HIST_DATA.dates.length);
-  const dates = HIST_DATA.dates.slice(-n);
-  const prices = HIST_DATA.prices[histAsset].slice(-n);
+  const n = Math.min(tf.days, histCur().dates.length);
+  const dates = histCur().dates.slice(-n);
+  const prices = histCur().closes.slice(-n);
   return { dates, prices };
 }
 
-const HIST_CHART_W = 440;
-const HIST_CHART_H = 200;
-const HIST_PAD = { top: 12, right: 10, bottom: 18, left: 10 };
+let histChartCache = null; // { dates, prices, xScale, yScale, W, H }
 
-let histChartCache = null; // { dates, prices, xScale, yScale }
+function histShortPrice(v) {
+  if (v >= 1000) return "$" + (v / 1000).toLocaleString("en-US", { maximumFractionDigits: v >= 10000 ? 0 : 1 }) + "k";
+  return "$" + fmt(v);
+}
 
+function histSvg(tag, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (text != null) el.textContent = text;
+  return el;
+}
+
+// The chart is drawn in real screen pixels, so lines, text and the dot stay sharp.
 function histRenderChart() {
   const { dates, prices } = histGetTfSlice();
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
+  const svg = document.getElementById("histChart");
+  const W = Math.max(260, Math.round(svg.clientWidth || svg.parentElement.clientWidth || 600));
+  const H = W < 560 ? 260 : 360;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.style.height = H + "px";
+
+  const lo = prices.reduce((a, b) => Math.min(a, b), Infinity);
+  const hi = prices.reduce((a, b) => Math.max(a, b), -Infinity);
+  const min = lo - (hi - lo) * 0.04;
+  const max = hi + (hi - lo) * 0.04;
   const range = (max - min) || 1;
-
-  const innerW = HIST_CHART_W - HIST_PAD.left - HIST_PAD.right;
-  const innerH = HIST_CHART_H - HIST_PAD.top - HIST_PAD.bottom;
-
-  const xScale = (i) => HIST_PAD.left + (prices.length > 1 ? (i / (prices.length - 1)) * innerW : innerW / 2);
-  const yScale = (v) => HIST_PAD.top + innerH - ((v - min) / range) * innerH;
+  const pad = { top: 12, right: 52, bottom: 28, left: 8 };
+  const innerW = W - pad.left - pad.right;
+  const innerH = H - pad.top - pad.bottom;
+  const xScale = (i) => pad.left + (prices.length > 1 ? (i / (prices.length - 1)) * innerW : innerW / 2);
+  const yScale = (v) => pad.top + innerH - ((v - min) / range) * innerH;
 
   let linePath = "";
-  let areaPath = "";
-  prices.forEach((p, i) => {
-    const x = xScale(i);
-    const y = yScale(p);
-    linePath += (i === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2) + " ";
+  prices.forEach((p, i) => { linePath += (i === 0 ? "M" : "L") + xScale(i).toFixed(1) + "," + yScale(p).toFixed(1); });
+  const base = (pad.top + innerH).toFixed(1);
+  document.getElementById("histLinePath").setAttribute("d", linePath);
+  document.getElementById("histAreaPath").setAttribute("d", linePath + "L" + xScale(prices.length - 1).toFixed(1) + "," + base + "L" + xScale(0).toFixed(1) + "," + base + "Z");
+
+  const grid = document.getElementById("histGridLines");
+  grid.innerHTML = "";
+  [0, 1, 2, 3].forEach((k) => {
+    const v = min + range * (k + 0.5) / 4;
+    const y = yScale(v).toFixed(1);
+    grid.appendChild(histSvg("line", { class: "grid-line", x1: pad.left, x2: W - pad.right, y1: y, y2: y }));
+    grid.appendChild(histSvg("text", { class: "axis-label", x: W - pad.right + 6, y: +y + 4 }, histShortPrice(v)));
   });
-  areaPath = linePath + `L${xScale(prices.length - 1).toFixed(2)},${(HIST_PAD.top + innerH).toFixed(2)} L${HIST_PAD.left},${(HIST_PAD.top + innerH).toFixed(2)} Z`;
-
-  document.getElementById("histLinePath").setAttribute("d", linePath.trim());
-  document.getElementById("histAreaPath").setAttribute("d", areaPath);
-
-  // Grid: 3 horizontal lines
-  const gridG = document.getElementById("histGridLines");
-  gridG.innerHTML = "";
-  [0, 0.5, 1].forEach((frac) => {
-    const y = HIST_PAD.top + innerH * frac;
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("class", "grid-line");
-    line.setAttribute("x1", HIST_PAD.left);
-    line.setAttribute("x2", HIST_CHART_W - HIST_PAD.right);
-    line.setAttribute("y1", y.toFixed(2));
-    line.setAttribute("y2", y.toFixed(2));
-    gridG.appendChild(line);
+  const ticks = W < 560 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+  ticks.forEach((f, k) => {
+    const i = Math.round(f * (dates.length - 1));
+    const anchor = k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
+    grid.appendChild(histSvg("text", { class: "axis-label", x: xScale(i).toFixed(1), y: H - 8, "text-anchor": anchor }, histFormatShort(dates[i])));
   });
 
-  histChartCache = { dates, prices, xScale, yScale, innerW, innerH };
+  const hl = document.getElementById("histHoverLine");
+  hl.setAttribute("y1", pad.top); hl.setAttribute("y2", base);
+  hl.style.opacity = "0";
+  document.getElementById("histHoverDot").style.opacity = "0";
+  document.getElementById("histTooltip").style.opacity = "0";
+  histChartCache = { dates, prices, xScale, yScale, W, H, pad, innerW };
 }
 
 function histSetupChartInteraction() {
@@ -1609,34 +1631,29 @@ function histSetupChartInteraction() {
   function handleMove(clientX) {
     if (!histChartCache) return;
     const rect = svg.getBoundingClientRect();
-    const relX = ((clientX - rect.left) / rect.width) * HIST_CHART_W;
-    const { dates, prices, xScale, yScale } = histChartCache;
-    let nearest = 0;
-    let minDist = Infinity;
-    for (let i = 0; i < dates.length; i++) {
-      const dist = Math.abs(xScale(i) - relX);
-      if (dist < minDist) { minDist = dist; nearest = i; }
-    }
+    const { dates, prices, xScale, yScale, W, H, pad, innerW } = histChartCache;
+    const relX = ((clientX - rect.left) / rect.width) * W;
+    const nearest = Math.max(0, Math.min(prices.length - 1, Math.round(((relX - pad.left) / innerW) * (prices.length - 1))));
     const x = xScale(nearest);
     const y = yScale(prices[nearest]);
-
-    hoverLine.setAttribute("x1", x.toFixed(2));
-    hoverLine.setAttribute("x2", x.toFixed(2));
+    hoverLine.setAttribute("x1", x.toFixed(1));
+    hoverLine.setAttribute("x2", x.toFixed(1));
     hoverLine.style.opacity = "1";
-    hoverDot.setAttribute("cx", x.toFixed(2));
-    hoverDot.setAttribute("cy", y.toFixed(2));
+    hoverDot.setAttribute("cx", x.toFixed(1));
+    hoverDot.setAttribute("cy", y.toFixed(1));
     hoverDot.style.opacity = "1";
 
-    const wrapRect = wrap.getBoundingClientRect();
-    const pxX = rect.left - wrapRect.left + (x / HIST_CHART_W) * rect.width;
-    const pxY = rect.top - wrapRect.top + (y / HIST_CHART_H) * rect.height;
-    tooltip.style.left = pxX + "px";
-    tooltip.style.top = (pxY - 8) + "px";
-    tooltip.style.opacity = "1";
     document.getElementById("histTooltipDate").textContent = histFormatShort(dates[nearest]);
     document.getElementById("histTooltipPrice").textContent = "$" + fmt(prices[nearest]);
+    const wrapRect = wrap.getBoundingClientRect();
+    const half = tooltip.offsetWidth / 2;
+    const pxX = rect.left - wrapRect.left + (x / W) * rect.width;
+    const pxY = rect.top - wrapRect.top + (y / H) * rect.height;
+    tooltip.style.left = Math.max(half, Math.min(wrapRect.width - half, pxX)) + "px";
+    // below the point when there is no room above it
+    tooltip.style.top = (pxY - 10 - tooltip.offsetHeight < 0 ? pxY + 16 + tooltip.offsetHeight : pxY - 10) + "px";
+    tooltip.style.opacity = "1";
   }
-
   function handleLeave() {
     hoverLine.style.opacity = "0";
     hoverDot.style.opacity = "0";
@@ -1647,7 +1664,69 @@ function histSetupChartInteraction() {
   svg.addEventListener("mouseleave", handleLeave);
   svg.addEventListener("touchstart", (e) => { handleMove(e.touches[0].clientX); }, { passive: true });
   svg.addEventListener("touchmove", (e) => { handleMove(e.touches[0].clientX); }, { passive: true });
-  svg.addEventListener("touchend", handleLeave);
+
+  let w = 0;
+  window.addEventListener("resize", () => { if (svg.clientWidth !== w) { w = svg.clientWidth; histRenderChart(); } });
+}
+
+function histSourceLine() {
+  const s = histCur();
+  const range = histFormatLong(s.dates[0]) + " to " + histFormatLong(s.dates[s.dates.length - 1]);
+  document.getElementById("histSource").textContent =
+    s.full ? "Daily closes from Binance, " + range + ". Updated each time you open the page."
+    : s.loading ? "Loading the full history…"
+    : "The full history could not be loaded just now. Showing stored daily closes, " + range + ".";
+}
+
+function histRefresh() {
+  histRenderTfRow();
+  histRenderChart();
+  histRenderResult();
+  histSyncRangeDropdowns();
+  histSourceLine();
+}
+
+/* Full daily history, from the asset's first day on Binance up to the last completed day (UTC).
+   1,000 candles per request, so a few requests per asset. If it fails, the stored closes stay. */
+async function histLoad(code) {
+  const s = HIST_SERIES[code];
+  if (s.full || s.loading) return;
+  s.loading = true;
+  if (code === histAsset) histSourceLine();
+  try {
+    const todayStart = Math.floor(Date.now() / 86400000) * 86400000;
+    const dates = [], closes = [];
+    let start = 0;
+    for (let page = 0; page < 12; page++) {
+      const res = await fetch(`${BINANCE_BASE}/klines?symbol=${code}USDT&interval=1d&startTime=${start}&limit=1000`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rows = await res.json();
+      if (!Array.isArray(rows)) throw new Error("unexpected response");
+      rows.forEach((c) => {
+        if (c[0] < todayStart) { dates.push(new Date(c[0]).toISOString().slice(0, 10)); closes.push(parseFloat(c[4])); }
+      });
+      if (rows.length < 1000) break;
+      start = rows[rows.length - 1][0] + 86400000;
+    }
+    if (dates.length < 30) throw new Error("not enough data");
+    s.dates = dates; s.closes = closes; s.full = true;
+  } catch (e) { /* the stored closes stay on screen, and the line under the chart says so */ }
+  s.loading = false;
+  if (code === histAsset) {
+    // keep a hand-picked range only if it still exists in the new series
+    if (histRangeFrom !== null && s.dates.indexOf(histRangeFrom) === -1) histRangeFrom = null;
+    if (histRangeTo !== null && s.dates.indexOf(histRangeTo) === -1) histRangeTo = null;
+    histRefresh();
+  }
+}
+
+function histSelectAsset() {
+  histRangeFrom = null;
+  histRangeTo = null;
+  if (!histTf) histTf = "all";
+  histRenderAssetGrid();
+  histRefresh();
+  histLoad(histAsset);
 }
 
 function histInit() {
@@ -1662,106 +1741,13 @@ function histInit() {
   document.getElementById("histRangeClear").onclick = function () {
     histRangeFrom = null;
     histRangeTo = null;
-    histTf = "2y";
-    histRenderTfRow();
-    histRenderChart();
-    histRenderResult();
-    histSyncRangeDropdowns();
+    histTf = "all";
+    histRefresh();
   };
+  histLoad(histAsset);
 }
 
 histInit();
-
-/* ===== Incremental historical update =====
-   The dataset above is static (verified once, embedded in the file).
-   On each page load, try a single lightweight Binance request per asset
-   to fetch only the days between the last known date and yesterday
-   (UTC, since Binance candles are UTC-aligned). If every asset succeeds,
-   extend HIST_DATA in memory and re-render. If anything fails for any
-   reason — offline, blocked domain, malformed response — abandon the
-   whole update silently. The page keeps working with the last verified
-   static range; there is no error banner for this, by design. */
-const HIST_SYMBOL_MAP = { BTC: "BTCUSDT", ETH: "ETHUSDT", SOL: "SOLUSDT", XRP: "XRPUSDT", BNB: "BNBUSDT", LTC: "LTCUSDT", ADA: "ADAUSDT", LINK: "LINKUSDT" };
-
-function histYesterdayUTC() {
-  const now = new Date();
-  const utcToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  utcToday.setUTCDate(utcToday.getUTCDate() - 1);
-  const y = utcToday.getUTCFullYear();
-  const m = String(utcToday.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(utcToday.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-async function histTryUpdate() {
-  const lastKnown = HIST_DATA.meta.end;
-  const targetEnd = histYesterdayUTC();
-  if (targetEnd <= lastKnown) return; // already up to date, nothing to fetch
-
-  const lastKnownMs = Date.parse(lastKnown + "T00:00:00Z");
-  const startTimeMs = lastKnownMs + 86400000; // day after the last known candle
-  const endTimeMs = Date.parse(targetEnd + "T00:00:00Z");
-  if (startTimeMs > endTimeMs) return;
-
-  try {
-    const tickers = Object.keys(HIST_SYMBOL_MAP);
-    const results = await Promise.all(
-      tickers.map((ticker) => {
-        const symbol = HIST_SYMBOL_MAP[ticker];
-        const url = `${BINANCE_BASE}/klines?symbol=${symbol}&interval=1d&startTime=${startTimeMs}&endTime=${endTimeMs}&limit=1000`;
-        return fetch(url).then((res) => {
-          if (!res.ok) throw new Error(`${symbol} HTTP ${res.status}`);
-          return res.json();
-        });
-      })
-    );
-
-    // Validate: every asset must return at least one candle, and all assets
-    // must agree on the same set of dates (same length, same day sequence),
-    // otherwise the dataset would become inconsistent across assets.
-    const parsed = {};
-    let newDates = null;
-    for (let i = 0; i < tickers.length; i++) {
-      const ticker = tickers[i];
-      const candles = results[i];
-      if (!Array.isArray(candles) || candles.length === 0) throw new Error(`${ticker} returned no candles`);
-      const dates = candles.map((c) => {
-        const dt = new Date(c[0]);
-        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
-      });
-      const closes = candles.map((c) => parseFloat(c[4]));
-      if (newDates === null) {
-        newDates = dates;
-      } else if (dates.length !== newDates.length || dates.some((d, idx) => d !== newDates[idx])) {
-        throw new Error("Date mismatch between assets — aborting incremental update");
-      }
-      parsed[ticker] = closes;
-    }
-    if (!newDates || newDates.length === 0) return;
-
-    // All good — extend the in-memory dataset.
-    HIST_DATA.dates = HIST_DATA.dates.concat(newDates);
-    tickers.forEach((ticker) => {
-      HIST_DATA.prices[ticker] = HIST_DATA.prices[ticker].concat(parsed[ticker]);
-    });
-    HIST_DATA.meta.end = newDates[newDates.length - 1];
-    HIST_DATA.meta.candles = HIST_DATA.dates.length;
-
-    // If the chart's TO bound was anchored to "latest" (i.e. not explicitly
-    // set to a fixed past date), let it follow the extended dataset forward
-    // too. An explicit user-chosen end date in the past is left untouched.
-    if (histRangeTo === lastKnown) histRangeTo = HIST_DATA.meta.end;
-
-    histRenderResult();
-    histRenderTfRow();
-    histRenderChart();
-    histSyncRangeDropdowns();
-  } catch (e) {
-    // Silent by design: keep the last verified static range, no visible error.
-  }
-}
-
-histTryUpdate();
 
 render();
 fetchData();

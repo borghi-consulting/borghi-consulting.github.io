@@ -367,3 +367,30 @@ html.rv-on .rv-x[id]{transform:none}
 @media(min-width:601px){.mm-grid>.mc:nth-child(4):last-child{grid-column:1/-1}}
 @media(max-width:600px){.mc-big a{padding-bottom:8.5rem}.mc-bees{right:4.5rem;bottom:.8rem}.mc-bees img{height:105px}}
 @media(min-width:601px) and (max-width:1000px){.mc-big .mc-bees{bottom:6px;right:14%}.mc-big .mc-bees img{height:88px}}
+
+/* free tools v2: same look as the rest of the site */
+body.vb .sec-tool .card,body.vb .sec-tool .calc-card,body.vb .sec-tool .sim-card,body.vb .sec-tool .conv-box{border:2px solid #111;border-radius:20px;box-shadow:0 6px 0 rgba(17,17,17,.08)}
+body.vb .sec-tool .conv-box{border-width:1.5px;box-shadow:none}
+body.vb .sec-tool .hero-stat,body.vb .sec-tool .cta-dark{border-radius:20px;border-top:0}
+body.vb .sec-tool .hero-stat .eyebrow,body.vb .sec-tool .cta-dark .q{color:#FFD100;background:transparent}
+body.vb .sec-tool .hero-stat .caption{color:rgba(255,255,255,.75)}
+body.vb .sec-tool :is(.asset-btn,.quick-chip,.hist-asset-chip,.hist-tf-btn,.currency-btn,.hist-date-select){border:1.5px solid #111;border-radius:999px}
+body.vb .sec-tool :is(.amount-input,.pct-input-row,.sim-amount-row,.sim-pct-row){border-radius:14px}
+body.vb .sec-tool :is(.pct-input-row,.sim-amount-row,.sim-pct-row){overflow:hidden;border:1.5px solid #111}
+body.vb .sec-tool .sim-amount-row .currency-btn{border-width:0 1.5px 0 0;border-radius:0}
+body.vb .sec-tool :is(.quick-chip,.hist-asset-chip,.hist-tf-btn).active{background:#FFD100;border-color:#111;color:#111}
+body.vb .sec-tool :is(.result-box,.hist-result){border-radius:14px}
+body.vb .sec-tool .error-banner{border-radius:14px}
+/* price history chart */
+body.vb .hist-chart-wrap{background:#fff;border:1px solid rgba(0,0,0,.09);border-radius:16px;padding:.5rem .4rem 0}
+body.vb .hist-chart-svg{aspect-ratio:auto;width:100%;overflow:visible;shape-rendering:geometricPrecision;touch-action:pan-y}
+body.vb .hist-chart-svg .price-line{stroke:#00A3E0;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+body.vb .hist-chart-svg .axis-label{font-size:11px;fill:#555}
+body.vb .hist-chart-svg .hover-dot{stroke-width:2}
+body.vb .hist-tooltip{transform:translate(-50%,-100%);white-space:nowrap;border-radius:10px;z-index:3}
+body.vb .hist-source{font-size:.82rem;color:var(--muted);margin-top:.8rem;text-align:center}
+body.vb #history .hist-card{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){body.vb #history .hist-card{grid-template-columns:300px minmax(0,1fr)}}
+body.vb .hist-tf-row{flex-wrap:wrap}
+body.vb .hist-chart-col{min-width:0}
+body.vb .sec-tool .sim-results{border:1.5px solid rgba(17,17,17,.14);border-radius:14px;overflow:hidden}
