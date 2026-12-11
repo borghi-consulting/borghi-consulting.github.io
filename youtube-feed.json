@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-10T05:54:18.892Z",
+  "updated": "2026-12-11T12:16:12.426Z",
   "videos": [
+    {
+      "id": "V2_wn1pc3C8",
+      "title": "Who Do You Trust With Your Money?",
+      "date": 1796978409,
+      "url": "https://www.youtube.com/watch?v=V2_wn1pc3C8",
+      "thumb": "https://i.ytimg.com/vi/V2_wn1pc3C8/mqdefault.jpg"
+    },
     {
       "id": "7Wtvg38sNyc",
       "title": "A Card Backed by Your Crypto",
@@ -35,13 +42,6 @@
       "date": 1796637333,
       "url": "https://www.youtube.com/watch?v=W8czQeyMztI",
       "thumb": "https://i.ytimg.com/vi/W8czQeyMztI/mqdefault.jpg"
-    },
-    {
-      "id": "thrf3h9n5tE",
-      "title": "Do You Already Know Your Cut?",
-      "date": 1796610065,
-      "url": "https://www.youtube.com/watch?v=thrf3h9n5tE",
-      "thumb": "https://i.ytimg.com/vi/thrf3h9n5tE/mqdefault.jpg"
     }
   ]
 }
