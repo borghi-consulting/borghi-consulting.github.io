@@ -7,7 +7,7 @@ on:
     - cron: '30 21 * * *'   # 05:30 Perth
   push:
     branches: [main, cleanup-quiz]
-    paths: ['check-form.js', 'tools/check_form_sync.mjs']
+    paths: ['check-form.js', 'tools/check_form_sync.mjs', '.github/workflows/check-quiz.yml']
   workflow_dispatch:
 
 permissions:
