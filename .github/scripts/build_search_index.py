@@ -9,7 +9,7 @@ PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: 
     'tools.html': 'Free tools', 'about.html': 'About', 'uncrypto_live_and_history.html': 'Live converter',
     'gain_loss_calculator.html': 'Gain / Loss calculator', 'glossary.html': 'Glossary',
     'what-does-diversification-mean-in-crypto.html': 'Article: diversification',
-    'what-happens-to-your-crypto-if-something-happens-to-you.html': 'Article: crypto and your family',
+    'how-is-crypto-taxed-in-australia.html': 'Article: crypto tax',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
 def url(page):  # clean URLs: about.html -> about, index.html -> /

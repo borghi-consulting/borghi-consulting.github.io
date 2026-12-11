@@ -15,7 +15,7 @@
 - [Naughty Seal](https://borghiconsulting.com/collection): an NFT collection of cartoon seals created by Borghi Consulting™ on Ethereum, with an explanation of what an NFT is, each seal's story and traits; collection page on OpenSea: https://opensea.io/collection/naughty-seal
 - [About](https://borghiconsulting.com/about): why we exist and who we are
 - [Blog](https://borghiconsulting.com/insights): articles and the latest posts from The Hive5 Dispatch Chronicle Edition™ newsletter
-- [What happens to your crypto if something happens to you?](https://borghiconsulting.com/what-happens-to-your-crypto-if-something-happens-to-you): why entitlement is not access, what a family needs to find and what never to write down.
+- [How is crypto taxed in Australia, and what records should you keep?](https://borghiconsulting.com/how-is-crypto-taxed-in-australia): when a tax event happens, the 1 July 2027 change and which records to keep.
 - [What does diversification mean in crypto?](https://borghiconsulting.com/what-does-diversification-mean-in-crypto): why spreading risk is harder in crypto, and how the five-block structure organises it
 - [Free tools](https://borghiconsulting.com/tools): the three free tools
 - [Live converter and price history](https://borghiconsulting.com/uncrypto_live_and_history): free tool
