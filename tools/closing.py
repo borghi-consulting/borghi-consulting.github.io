@@ -5,7 +5,7 @@ import pathlib, re, sys
 
 PAGES = ['index', 'about', 'services', 'services_pricing', 'uncrypto_live_and_history', 'faq', 'tools',
          'collection', 'scenarios', 'insights', 'gain_loss_calculator',
-         'what-does-diversification-mean-in-crypto', 'glossary']
+         'what-does-diversification-mean-in-crypto', 'how-is-crypto-taxed-in-australia', 'glossary']
 
 BLOCK = '''<!-- closing: edit in tools/closing.py -->
 <section class="nx" id="connect" aria-labelledby="connect-t"><div class="nx-in">
