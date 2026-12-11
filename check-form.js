@@ -5,7 +5,7 @@
 export const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdZbGtKaCRo9e4DeTP9RFwWi275KVkKmuPB46LtM-2vavsxSw/formResponse';
 export const FORM_VIEW = 'https://forms.gle/SapWaQJCXMnXCYEQA';
 
-const INCOME = ['Under $100k', '$100k–$149k', '$150k–$249k', '$250k or more', 'Prefer not to say'];
+const INCOME = ['It covers the essentials, with little left over', 'Comfortably, with some left over', 'Very well, I put money aside regularly', 'Money is rarely a limit', 'Prefer not to say'];
 const LEVEL = ['Just getting started', 'A comfortable buffer', 'Real savings or investments working for me', 'Substantial wealth built over the years', 'Prefer not to say'];
 const HAVE = ['Own home, no mortgage', 'Home with a mortgage', 'Investments or shares', 'Super / pension fund', 'Savings set aside', 'A business with revenue', 'None of these'];
 const NOSAY = 'A rough feel is enough. If you prefer not to say, that is fine: we simply cannot assess your profile without it, and we can talk it through on a call.';
@@ -17,15 +17,15 @@ export const Q = {
   profile: q('choice', 2109293163, 'Which describes you best?', ['I own or run a business', 'I work for an employer', 'I am retired', 'I advise clients professionally: accountant, lawyer, financial adviser, broker or business coach', 'None of these'], { section: 'About you', help: 'Your answer decides which questions come next, so you only see what is relevant to you.' }),
   home: q('choice', 889955068, 'Who shares your home with you?', ['Just me', 'Me and my partner', 'My family, with children'], { section: 'About you' }),
 
-  bIncome: q('choice', 476531179, 'Roughly what do you draw from your business each year? Salary and dividends together.', INCOME, { section: 'Your business', help: NOSAY }),
+  bIncome: q('choice', 476531179, 'How well does your business pay you today?', INCOME, { section: 'Your business', help: NOSAY }),
   bAssets: q('multi', 2133879968, 'Outside the business, what do you already have? (tick all that apply)', ['Own home, no mortgage', 'Home with a mortgage', 'Investments or shares', 'Super / pension fund', 'Savings set aside', 'The business is most of what I have', 'None of these'], { section: 'Your business' }),
   bLevel: q('choice', 575558250, 'Outside the business, where are you with savings and investments today?', LEVEL, { section: 'Your business', help: NOSAY }),
 
-  eIncome: q('choice', 1995675915, 'Roughly what does your household bring in each year? All earners together.', INCOME, { section: 'Your situation', help: NOSAY }),
+  eIncome: q('choice', 1995675915, 'How well does your household income serve you today? All earners together.', INCOME, { section: 'Your situation', help: NOSAY }),
   eAssets: q('multi', 1966919236, 'Which of these do you already have? (tick all that apply)', HAVE, { section: 'Your situation' }),
   eLevel: q('choice', 2078308992, 'Beyond your home and day-to-day needs, where are you with savings and investments today?', LEVEL, { section: 'Your situation', help: NOSAY }),
 
-  rIncome: q('choice', 397526078, 'Roughly what does your household live on each year? Pensions, super income and other sources together.', INCOME, { section: 'Your retirement', help: NOSAY }),
+  rIncome: q('choice', 397526078, 'How well does your income serve you today? Pensions, super and other sources together.', INCOME, { section: 'Your retirement', help: NOSAY }),
   rAssets: q('multi', 1847881898, 'What have you built up over the years? (tick all that apply)', HAVE, { section: 'Your retirement' }),
   rLevel: q('choice', 1418045922, 'Beyond your home and day-to-day needs, how would you describe your savings and investments today?', LEVEL, { section: 'Your retirement', help: NOSAY }),
 
