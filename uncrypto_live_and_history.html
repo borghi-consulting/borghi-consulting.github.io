@@ -743,7 +743,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borghiconsulting.com/uncrypto_live_and_history#page", "url": "https://borghiconsulting.com/uncrypto_live_and_history", "name": "Live Converter & Price History | Uncrypto The Crypto™ by Borghi Consulting™", "description": "Convert live crypto rates, or look up the closing price of any asset on a past date and explore the chart around it.", "inLanguage": "en", "isPartOf": {"@id": "https://borghiconsulting.com/#website"}, "publisher": {"@id": "https://borghiconsulting.com/#org"}, "breadcrumb": {"@id": "https://borghiconsulting.com/uncrypto_live_and_history#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://borghiconsulting.com/uncrypto_live_and_history#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://borghiconsulting.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://borghiconsulting.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Live Converter & Price History", "item": "https://borghiconsulting.com/uncrypto_live_and_history"}]}]}
 </script>
 <link rel="stylesheet" href="site-nav.css?v=20261205e">
-<link rel="stylesheet" href="/site.css?v=20261211c">
+<link rel="stylesheet" href="/site.css?v=20261211d">
 </head>
 <body class="vb">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1583,8 +1583,10 @@ function histRenderChart() {
 
   const lo = prices.reduce((a, b) => Math.min(a, b), Infinity);
   const hi = prices.reduce((a, b) => Math.max(a, b), -Infinity);
-  const min = lo - (hi - lo) * 0.04;
-  const max = hi + (hi - lo) * 0.04;
+  // a flat or single-day range still needs a readable scale around the price
+  const spread = (hi - lo) || Math.abs(hi) * 0.04 || 1;
+  const min = lo - spread * (hi > lo ? 0.04 : 0.5);
+  const max = hi + spread * (hi > lo ? 0.04 : 0.5);
   const range = (max - min) || 1;
   const pad = { top: 12, right: 52, bottom: 28, left: 8 };
   const innerW = W - pad.left - pad.right;
@@ -1600,18 +1602,24 @@ function histRenderChart() {
 
   const grid = document.getElementById("histGridLines");
   grid.innerHTML = "";
-  [0, 1, 2, 3].forEach((k) => {
-    const v = min + range * (k + 0.5) / 4;
+  const levels = [0, 1, 2, 3].map((k) => min + range * (k + 0.5) / 4);
+  // short labels ($4.3k) only while they stay different from each other
+  const short = levels.map(histShortPrice);
+  const labels = new Set(short).size === short.length ? short : levels.map((v) => "$" + fmt(v));
+  levels.forEach((v, k) => {
     const y = yScale(v).toFixed(1);
     grid.appendChild(histSvg("line", { class: "grid-line", x1: pad.left, x2: W - pad.right, y1: y, y2: y }));
-    grid.appendChild(histSvg("text", { class: "axis-label", x: W - pad.right + 6, y: +y + 4 }, histShortPrice(v)));
+    grid.appendChild(histSvg("text", { class: "axis-label", x: W - pad.right + 6, y: +y + 4 }, labels[k]));
   });
-  const ticks = W < 560 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
-  ticks.forEach((f, k) => {
-    const i = Math.round(f * (dates.length - 1));
-    const anchor = k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
+  // one label per distinct day: a short range must not print the same date twice
+  const wanted = W < 560 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+  const ticks = [...new Set(wanted.map((f) => Math.round(f * (dates.length - 1))))];
+  ticks.forEach((i, k) => {
+    const anchor = ticks.length === 1 ? "middle" : k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle";
     grid.appendChild(histSvg("text", { class: "axis-label", x: xScale(i).toFixed(1), y: H - 8, "text-anchor": anchor }, histFormatShort(dates[i])));
   });
+  // a single day has no line to draw: show it as one point
+  if (prices.length === 1) grid.appendChild(histSvg("circle", { class: "one-point", cx: xScale(0).toFixed(1), cy: yScale(prices[0]).toFixed(1), r: 6, fill: "#FFD100", stroke: "#111", "stroke-width": 2 }));
 
   const hl = document.getElementById("histHoverLine");
   hl.setAttribute("y1", pad.top); hl.setAttribute("y2", base);

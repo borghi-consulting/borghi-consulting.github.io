@@ -520,7 +520,7 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borghiconsulting.com/scenarios#page", "url": "https://borghiconsulting.com/scenarios", "name": "Scenarios: How the Hive Block Strategy™ Works | Uncrypto The Crypto™", "description": "How the Hive Block Strategy™ works: five Blocks, the Hive Risk Ladder™ and the Hive Flow Routes™, and three people before and after the structure.", "inLanguage": "en", "isPartOf": {"@id": "https://borghiconsulting.com/#website"}, "publisher": {"@id": "https://borghiconsulting.com/#org"}, "breadcrumb": {"@id": "https://borghiconsulting.com/scenarios#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://borghiconsulting.com/scenarios#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://borghiconsulting.com/"}, {"@type": "ListItem", "position": 2, "name": "Scenarios: How the Hive Block Strategy™ Works", "item": "https://borghiconsulting.com/scenarios"}]}]}
 </script>
 <link rel="stylesheet" href="site-nav.css?v=20261205e">
-<link rel="stylesheet" href="/site.css?v=20261211b">
+<link rel="stylesheet" href="/site.css?v=20261211d">
 <style id="sc5-css">
 .sc4-br[hidden],.hp-ctl[hidden],.hp-pills[hidden],.sc4-bc[hidden],.sc4-zc[hidden]{display:none!important}
 .sc4-note{font-size:.88rem;color:var(--muted);margin-top:1rem;max-width:70ch}
@@ -795,16 +795,18 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 /* ladder */
 .sc4-lines .ln-ex{fill:none;stroke:#7A1111;stroke-width:2;stroke-dasharray:2 3}
 .sc4-lines .ln-n{font-size:9.5px}
-.sc5-msg{min-height:3em}
-.sc5-tiers{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.7rem}
+.sc5-msg{min-height:3.2em}
+.sc5-tiers{margin-top:.7rem;border-top:1px solid var(--line);padding-top:.7rem}
 .sc5-tiers[hidden]{display:none}
-.sc5-th{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
-.sc5-tiers ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
-.sc5-tiers li{border:1.5px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:.86rem;margin:0}
-.sc5-tiers li::before,.sc5-tiers li::after{content:none!important}
-.sc5-tiers li b{display:block}
-.sc5-tiers li.on{border-color:#111;background:#FFF9DB}
-.sc5-tiers>p:last-child{font-size:.78rem;color:var(--muted);margin:.5rem 0 0}
+.sc5-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.sc5-lv button{font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.45rem .3rem;color:#111;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.sc5-lv button small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sc5-lv button:hover{border-color:#111;transform:translateY(-2px);box-shadow:0 6px 14px rgba(17,17,17,.12)}
+.sc5-lv button:focus-visible{outline:3px solid #00A3E0;outline-offset:2px}
+.sc5-lv button.on{border-color:#111;background:#FFF1A8}
+.sc5-lv button[aria-pressed="true"]{border-color:#111;background:#FFD100}
+.sc5-lv button[aria-pressed="true"] small,.sc5-lv button.on small{color:#333}
+.sc5-tiers>p{font-size:.75rem;color:var(--muted);margin:.5rem 0 0}
 /* routes: a bar on each Type */
 .sc5-pf{display:inline-grid;gap:.25rem;justify-items:center;min-width:5rem}
 .sc5-pf>i{display:block;width:3.4rem;height:5px;border-radius:3px;background:#D5DAE1;overflow:hidden}
@@ -860,7 +862,7 @@ main section[id]{scroll-margin-top:calc(var(--sc-top,106px) + 14px)}
 <section class="section" id="ladder" aria-labelledby="l-t"><div class="container">
 <span class="eyebrow">3 · When capital moves</span><h2 id="l-t">HIVE RISK LADDER™</h2><div class="rule"></div>
 <p class="lead">Every coin gets a zone. The riskier the zone, the closer its lines and the more often it is watched. Pick a zone, then press play.</p>
-<div class="sc4-two"><div><div class="sc4-zbar" role="group" aria-label="The six zones, from steadiest to riskiest"><button type="button" class="sc4-z" data-i="0" style="--z:#2E9E5B" aria-pressed="false" aria-label="Hive Green Zone™" title="Hive Green Zone™"><span>1</span></button><button type="button" class="sc4-z" data-i="1" style="--z:#9BC53D" aria-pressed="true" aria-label="Hive Lime Zone™" title="Hive Lime Zone™"><span>2</span></button><button type="button" class="sc4-z" data-i="2" style="--z:#E8A317" aria-pressed="false" aria-label="Hive Amber Zone™" title="Hive Amber Zone™"><span>3</span></button><button type="button" class="sc4-z" data-i="3" style="--z:#F07C22" aria-pressed="false" aria-label="Hive Orange Zone™" title="Hive Orange Zone™"><span>4</span></button><button type="button" class="sc4-z" data-i="4" style="--z:#D93A3A" aria-pressed="false" aria-label="Hive Red Zone™" title="Hive Red Zone™"><span>5</span></button><button type="button" class="sc4-z" data-i="5" style="--z:#000000" aria-pressed="false" aria-label="Hive Black Zone™" title="Hive Black Zone™"><span>6</span></button></div><p class="sc4-axis"><span>Steadiest</span><span>Riskiest</span></p><div class="sc4-zc"><b data-zn></b><ul><li><i>Can sit in</i><span data-zb></span></li><li><i>Watched</i><span data-zw></span></li></ul></div></div><div class="sc5-chart"><svg class="sc4-lines" viewBox="0 0 320 230" role="img" aria-label="Line chart: an example price against the lines of its zone"><g data-g></g></svg><p class="sc5-msg" data-msg aria-live="polite"></p><div class="sc5-play"><button type="button" class="hp-btn" data-play="up">&#9654; Play a rise</button><button type="button" class="hp-btn" data-play="dn">&#9654; Play a fall</button></div><div class="sc5-tiers" data-tiers><p class="sc5-th">An example of the method’s rules</p><ul><li data-t="1"><b>Tier 1 · Trim</b><span data-t1></span></li><li data-t="2"><b>Tier 2 · De-risk</b><span data-t2></span></li><li data-t="3"><b>Tier 3 · Exit</b><span data-t3></span></li></ul><p>Example levels. How much moves depends on each person’s plan; nothing here is an instruction for any coin.</p></div></div></div><script type="application/json" id="zones-data">[{"n": "Hive Green Zone\u2122", "c": "#2E9E5B", "b": "SEED Block\u2122 and CORE Block\u2122", "w": "Checked monthly", "t": null, "l": null, "v": 1.5, "m": "No lines here: Hive Green Zone\u2122 holdings are moved, not trimmed or reduced."}, {"n": "Hive Lime Zone\u2122", "c": "#9BC53D", "b": "CORE Block\u2122 and YIELD Block\u2122", "w": "Checked monthly; weekly near a line", "t": 50, "ts": [50, 100, 200], "l": 30, "x": 50, "e": 40, "v": 5}, {"n": "Hive Amber Zone\u2122", "c": "#E8A317", "b": "INNOVATION Block\u2122 and YIELD Block\u2122", "w": "Checked every two weeks", "t": 30, "ts": [30, 50, 100], "l": 25, "x": 40, "e": 30, "v": 7}, {"n": "Hive Orange Zone\u2122", "c": "#F07C22", "b": "INNOVATION Block\u2122 only", "w": "Checked weekly", "t": 20, "ts": [20, 40, 80], "l": 20, "x": 35, "e": 25, "v": 9}, {"n": "Hive Red Zone\u2122", "c": "#D93A3A", "b": "INNOVATION Block\u2122 only, kept tiny", "w": "Checked daily", "t": 15, "ts": [15, 30, 60], "l": 15, "x": 25, "e": 20, "v": 11}, {"n": "Hive Black Zone\u2122", "c": "#000000", "b": "No Block: off the ladder", "w": "Closed out", "t": null, "l": null, "v": 0, "m": "Off the ladder: no Block can hold it, and it is closed out."}]</script>
+<div class="sc4-two"><div><div class="sc4-zbar" role="group" aria-label="The six zones, from steadiest to riskiest"><button type="button" class="sc4-z" data-i="0" style="--z:#2E9E5B" aria-pressed="false" aria-label="Hive Green Zone™" title="Hive Green Zone™"><span>1</span></button><button type="button" class="sc4-z" data-i="1" style="--z:#9BC53D" aria-pressed="true" aria-label="Hive Lime Zone™" title="Hive Lime Zone™"><span>2</span></button><button type="button" class="sc4-z" data-i="2" style="--z:#E8A317" aria-pressed="false" aria-label="Hive Amber Zone™" title="Hive Amber Zone™"><span>3</span></button><button type="button" class="sc4-z" data-i="3" style="--z:#F07C22" aria-pressed="false" aria-label="Hive Orange Zone™" title="Hive Orange Zone™"><span>4</span></button><button type="button" class="sc4-z" data-i="4" style="--z:#D93A3A" aria-pressed="false" aria-label="Hive Red Zone™" title="Hive Red Zone™"><span>5</span></button><button type="button" class="sc4-z" data-i="5" style="--z:#000000" aria-pressed="false" aria-label="Hive Black Zone™" title="Hive Black Zone™"><span>6</span></button></div><p class="sc4-axis"><span>Steadiest</span><span>Riskiest</span></p><div class="sc4-zc"><b data-zn></b><ul><li><i>Can sit in</i><span data-zb></span></li><li><i>Watched</i><span data-zw></span></li></ul></div></div><div class="sc5-chart"><svg class="sc4-lines" viewBox="0 0 320 214" role="img" aria-label="Line chart: an example price against the lines of its zone"><g data-g></g></svg><p class="sc5-msg" data-msg aria-live="polite"></p><div class="sc5-play"><button type="button" class="hp-btn" data-play="up">&#9654; Play a rise</button><button type="button" class="hp-btn" data-play="dn">&#9654; Play a fall</button></div><div class="sc5-tiers" data-tiers><div class="sc5-lv" role="group" aria-label="Show one level"><button type="button" data-tier="1" aria-pressed="false">&#9650; Gain <small>Tier 1</small></button><button type="button" data-tier="2" aria-pressed="false">&#9660; De-risk <small>Tier 2</small></button><button type="button" data-tier="3" aria-pressed="false">&#9632; Exit <small>Tier 3</small></button></div><p>Example levels, not an instruction for any coin.</p></div></div></div><script type="application/json" id="zones-data">[{"n": "Hive Green Zone\u2122", "c": "#2E9E5B", "b": "SEED Block\u2122 and CORE Block\u2122", "w": "Checked monthly", "t": null, "l": null, "v": 1.5, "m": "No lines here: Hive Green Zone\u2122 holdings are moved, not trimmed or reduced."}, {"n": "Hive Lime Zone\u2122", "c": "#9BC53D", "b": "CORE Block\u2122 and YIELD Block\u2122", "w": "Checked monthly; weekly near a line", "t": 50, "ts": [50, 100, 200], "l": 30, "x": 50, "e": 40, "v": 5}, {"n": "Hive Amber Zone\u2122", "c": "#E8A317", "b": "INNOVATION Block\u2122 and YIELD Block\u2122", "w": "Checked every two weeks", "t": 30, "ts": [30, 50, 100], "l": 25, "x": 40, "e": 30, "v": 7}, {"n": "Hive Orange Zone\u2122", "c": "#F07C22", "b": "INNOVATION Block\u2122 only", "w": "Checked weekly", "t": 20, "ts": [20, 40, 80], "l": 20, "x": 35, "e": 25, "v": 9}, {"n": "Hive Red Zone\u2122", "c": "#D93A3A", "b": "INNOVATION Block\u2122 only, kept tiny", "w": "Checked daily", "t": 15, "ts": [15, 30, 60], "l": 15, "x": 25, "e": 20, "v": 11}, {"n": "Hive Black Zone\u2122", "c": "#000000", "b": "No Block: off the ladder", "w": "Closed out", "t": null, "l": null, "v": 0, "m": "Off the ladder: no Block can hold it, and it is closed out."}]</script>
 <p class="sc5-nx"><a href="#routes">Next: 4 · Hive Flow Routes™ &darr;</a></p>
 </div></section>
 
@@ -1055,7 +1057,7 @@ $$('.hp').forEach(Player);
 /* ---------- 3 · ladder ---------- */
 (function(){
   var Z=J('zones-data'); if(!Z) return;
-  var bar=$$('.sc4-z'), g=$('.sc5-chart [data-g]'), msg=$('[data-msg]'), play_=$('.sc5-play'), tiers=$('[data-tiers]'), NS='http://www.w3.org/2000/svg';
+  var bar=$$('.sc4-z'), g=$('.sc5-chart [data-g]'), msg=$('[data-msg]'), play_=$('.sc5-play'), tiers=$('[data-tiers]'), chips=$$('[data-tier]'), NS='http://www.w3.org/2000/svg';
   var cur=1, timers=[], N=40, X0=14, X1=306, TOP=14, BOT=204, lo=-10, hi=60;
   function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;g.appendChild(e);return e}
   function Y(p){return +(BOT-(p-lo)/(hi-lo)*(BOT-TOP)).toFixed(1)}
@@ -1063,24 +1065,25 @@ $$('.hp').forEach(Player);
   /* a line that sits l% below the highest price reached so far */
   function under(peak,l){return (100+peak)*(100-l)/100-100}
   function clear(){timers.forEach(clearTimeout); timers=[]; while(g.firstChild) g.removeChild(g.firstChild)}
-  function mark(rows){$$('li',tiers).forEach(function(li){li.classList.toggle('on', rows.indexOf(li.getAttribute('data-t'))>-1)})}
+  /* light: the levels the animation is showing; open: the one the reader tapped */
+  function mark(rows,open){chips.forEach(function(c){var t=c.getAttribute('data-tier'); c.classList.toggle('on', rows.indexOf(t)>-1); c.setAttribute('aria-pressed', t===open?'true':'false')})}
   function startLine(){el('line',{x1:X0,x2:X1,y1:Y(0),y2:Y(0),'class':'ln-0'}); el('text',{x:X0+2,y:Y(0)+13,'class':'ln-s'},'start')}
   function frame(mode){
     var z=Z[cur]; clear();
     lo=mode==='up'?-12:-(z.x+14); hi=mode==='up'?z.ts[2]*1.12:Math.max(30,z.t*.8);
     startLine();
-    el('text',{x:160,y:224,'text-anchor':'middle','class':'ln-s'},'time →');
-    if(mode==='up') z.ts.forEach(function(t){
+    if(mode==='up') z.ts.forEach(function(t,i){
       el('line',{x1:X0,x2:X1,y1:Y(t),y2:Y(t),'class':'ln-up'});
-      el('text',{x:X0+2,y:Y(t)-5},'Tier 1 · +'+t+'%')});
+      el('text',{x:X0+2,y:Y(t)-5},'Target '+(i+1)+' · +'+t+'%')});
   }
-  function path(vals){
+  function path(vals,still){
     var p=el('polyline',{'class':'ln-p',points:vals.map(function(v,j){return X(j)+','+Y(v)}).join(' ')});
-    if(RM) return;
+    if(RM||still) return;
     var len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len; void p.getBoundingClientRect();
     p.style.transition='stroke-dashoffset 2.6s linear'; p.style.strokeDashoffset=0;
   }
-  function dot(j,v,n){timers.push(setTimeout(function(){el('circle',{cx:X(j),cy:Y(v),r:8,'class':'ln-hit'}); el('text',{x:X(j),y:Y(v)+3.5,'text-anchor':'middle','class':'ln-n'},n)}, RM?0:2600*j/N))}
+  function later(j,still,fn){if(still||RM) fn(); else timers.push(setTimeout(fn,2600*j/N))}
+  function dot(j,v,still){later(j,still,function(){el('circle',{cx:X(j),cy:Y(v),r:7,'class':'ln-hit'})})}
   function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   /* straight legs between turning points [step, value], with a little noise */
   function series(legs,noise,r){
@@ -1093,15 +1096,16 @@ $$('.hp').forEach(Player);
     }
     return out;
   }
-  function rise(){
-    var z=Z[cur], r=rng(cur*7+1); frame('up'); mark(['1']);
+  function rise(still){
+    var z=Z[cur], r=rng(cur*7+1); frame('up');
     var t=z.ts, v=series([[0,0],[9,t[0]],[13,t[0]*.7],[22,t[1]],[27,t[1]*.8],[N,t[2]]],z.v*.5,r), hits=[[9,t[0]],[22,t[1]],[N,t[2]]];
     var from=0; hits.forEach(function(h){for(var j=from;j<h[0];j++) v[j]=Math.min(v[j],h[1]-1); from=h[0]+1});
-    path(v); hits.forEach(function(h){dot(h[0],h[1],'1')});
-    msg.textContent='Rise: each time a Tier 1 line is reached, a part is trimmed and settles in stablecoin.';
+    path(v,still); hits.forEach(function(h){dot(h[0],h[1],still)});
+    if(!still){mark(['1']); msg.textContent='At each target a part is trimmed (Tier 1) and settles in stablecoin.'}
   }
-  function fall(){
-    var z=Z[cur], r=rng(cur*7+2); frame('dn'); mark(['2','3']);
+  /* only: '2' or '3' draws that line alone; empty draws both and plays the fall */
+  function fall(still,only){
+    var z=Z[cur], r=rng(cur*7+2); frame('dn'); mark([]);
     var top=Math.round(z.t*.4), l2=under(top,z.l), l3=under(top,z.x);
     var v=series([[0,0],[10,top],[24,l2],[29,l2+(top-l2)*.25],[N,l3]],z.v*.4,r), peak=0, d2=[], d3=[];
     for(var j=0;j<=N;j++){
@@ -1110,10 +1114,25 @@ $$('.hp').forEach(Player);
       if(j<24) v[j]=Math.max(v[j],under(peak,z.l)+1); else if(j<N) v[j]=Math.max(Math.min(v[j],top-1),l3+1);
       d2.push(X(j)+','+Y(under(peak,z.l))); d3.push(X(j)+','+Y(under(peak,z.x)));
     }
-    el('polyline',{'class':'ln-dn',points:d2.join(' ')}); el('polyline',{'class':'ln-ex',points:d3.join(' ')});
-    el('text',{x:X0+2,y:Y(under(0,z.l))-7},'Tier 2 · De-risk'); el('text',{x:X0+2,y:Y(under(0,z.x))+15},'Tier 3 · Exit');
-    path(v); dot(24,l2,'2'); dot(N,l3,'3');
-    msg.textContent='Fall: at the Tier 2 line a larger part is reduced; at the Tier 3 line the rest is closed.';
+    if(only!=='3'){el('polyline',{'class':'ln-dn',points:d2.join(' ')}); el('text',{x:X0+2,y:Y(under(top,z.l))-5},'De-risk −'+z.l+'%')}
+    if(only!=='2'){el('polyline',{'class':'ln-ex',points:d3.join(' ')}); el('text',{x:X1,y:Y(under(top,z.x))+17,'text-anchor':'end'},'Exit −'+z.x+'%')}
+    path(v,still);
+    if(only!=='3') dot(24,l2,still);
+    if(only!=='2') dot(N,l3,still);
+    if(!still){
+      msg.textContent='At the first line a larger part is reduced; at the second the rest is closed.';
+      later(24,false,function(){mark(['2'])}); later(N,false,function(){mark(['2','3'])});
+    }
+  }
+  function tell(t){
+    var z=Z[cur];
+    if(t==='1'){rise(true); msg.textContent='Tier 1, Trim: a part is trimmed at +'+z.ts[0]+'%, +'+z.ts[1]+'% and +'+z.ts[2]+'% from the start.'}
+    else {
+      fall(true,t);
+      msg.textContent=t==='2' ? 'Tier 2, De-risk: a larger part is reduced '+z.l+'% below the highest point.'
+        : 'Tier 3, Exit: the rest is closed '+z.x+'% below the highest point, or '+z.e+'% below the start.';
+    }
+    mark([t],t);
   }
   function zone(i){
     cur=i; var z=Z[i];
@@ -1123,10 +1142,7 @@ $$('.hp').forEach(Player);
     var on=!!z.t, off=i===Z.length-1;
     tiers.hidden=!on; play_.style.display=off?'none':''; mark([]);
     if(on){
-      frame('up'); msg.textContent='Press play to see what happens.';
-      $('[data-t1]').textContent='A part of the position is trimmed at +'+z.ts[0]+'%, +'+z.ts[1]+'% and +'+z.ts[2]+'% from the start.';
-      $('[data-t2]').textContent='A larger part is reduced '+z.l+'% below its highest point.';
-      $('[data-t3]').textContent='The rest is closed '+z.x+'% below its highest point, or '+z.e+'% below the start.';
+      frame('up'); msg.textContent='Play a rise or a fall, or tap a level below.';
     } else {
       clear(); lo=-45; hi=45; startLine();
       if(off){N=13; path([0,-4,-2,-3,-14,-11,-22,-20,-27,-31,-36,-38,-40,-41]); N=40; msg.textContent=z.m}
@@ -1135,8 +1151,12 @@ $$('.hp').forEach(Player);
   }
   function flat(dir){var z=Z[cur]; clear(); lo=-45; hi=45; startLine(); path(series([[0,0],[20,dir==='up'?2:-2],[N,dir==='up'?3:-3]],z.v,rng(dir==='up'?5:6))); msg.textContent=z.m}
   bar.forEach(function(b){b.addEventListener('click',function(){zone(+b.getAttribute('data-i'))})});
+  /* one level at a time: tapping it again closes it */
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    if(c.getAttribute('aria-pressed')==='true') zone(cur); else tell(c.getAttribute('data-tier'));
+  })});
   $$('[data-play]').forEach(function(b){b.addEventListener('click',function(){
-    var d=b.getAttribute('data-play'); if(!Z[cur].t){flat(d);return} if(d==='up')rise(); else fall();
+    var d=b.getAttribute('data-play'); if(!Z[cur].t){flat(d);return} mark([]); if(d==='up')rise(); else fall();
   })});
   zone(1);
 })();
@@ -1174,7 +1194,7 @@ show(1); fromHash(); window.addEventListener('hashchange',fromHash);
 })();
 
 </script>
-<script src="site-nav.js?v=20261211b" defer></script>
-<script src="terms.js?v=20261211b" defer></script>
+<script src="site-nav.js?v=20261211d" defer></script>
+<script src="terms.js?v=20261211d" defer></script>
 </body>
 </html>

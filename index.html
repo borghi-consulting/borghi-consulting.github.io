@@ -26,7 +26,7 @@
 <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site-nav.css?v=20261205e">
-<link rel="stylesheet" href="/site.css?v=20261211b">
+<link rel="stylesheet" href="/site.css?v=20261211d">
 <style>/* home v3 */
 /* hero */
 .hero{padding:1rem 0 calc(var(--r-xl) + 2.5rem)}
@@ -141,9 +141,13 @@
 .steps .pill{margin-top:auto}
 /* blocks */
 .blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:3rem 0 0;padding:0;list-style:none}
-.blocks li{position:relative;display:flex;flex-direction:column;padding:1.5rem 1.3rem;border-radius:var(--r-lg);background:#fff;color:var(--ink);transition:transform .25s}
-.blocks li:hover{transform:translateY(-6px)}
-.blocks li:nth-child(even){margin-top:2.5rem}
+.blocks li{position:relative;display:flex;flex-direction:column;padding:1.5rem 1.3rem;border-radius:var(--r-lg);background:#fff;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.blocks li:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(17,17,17,.24),0 0 0 3px var(--yellow)}
+.blocks li.tilting{transition:transform .12s ease-out,box-shadow .25s!important}
+/* the same information mark in the same corner on every card */
+.blocks .tm-term{border-bottom:0}
+.blocks .tm-term::after{position:absolute;top:1.6rem;right:1.2rem;margin:0;font-size:.85rem}
+.blocks .bk-hx{transition:transform .35s}.blocks li:hover .bk-hx{transform:scale(1.14)}
 .bk-hx{width:56px;height:48px;clip-path:var(--hex);margin-bottom:1rem}
 .bk-seed .bk-hx{background:var(--ink)}.bk-core .bk-hx{background:var(--yellow)}.bk-flow .bk-hx{background:var(--azure)}.bk-innov .bk-hx{background:#7fd1f0}.bk-yield .bk-hx{background:#ffe680}
 .blocks b{font-family:var(--f-display);font-weight:400;font-size:1.65rem;line-height:1}
@@ -398,13 +402,13 @@
 <section class="sheet s-azure" id="blocks" aria-labelledby="blocks-t"><div class="wrapx">
   <span class="chip">The framework</span>
   <h2 class="h-xl" id="blocks-t">Hive Block <em>Strategy™</em></h2>
-  <p class="lede">Five Blocks organise your holdings: four hold them, and the FLOW Block™ moves capital between them. Each block is a structural container, not a fund and not a recommendation: every position has a reason.</p>
-  <ul class="blocks">
-    <li class="bk-seed"><span class="bk-hx" aria-hidden="true"></span><b>SEED Block™</b><span>Base of Value</span><p>Stablecoins: the liquidity reserve, activated first.</p></li>
-    <li class="bk-core"><span class="bk-hx" aria-hidden="true"></span><b>CORE Block™</b><span>Conviction Holdings</span><p>Long-term foundation: your key assets and their role.</p></li>
-    <li class="bk-flow"><span class="bk-hx" aria-hidden="true"></span><b>FLOW Block™</b><span>Capital in Motion</span><p>Every movement between Blocks, from start to landing.</p></li>
-    <li class="bk-innov"><span class="bk-hx" aria-hidden="true"></span><b>INNOVATION Block™</b><span>Asymmetric Opportunity</span><p>Thesis-driven positions with measured exposure.</p></li>
-    <li class="bk-yield"><span class="bk-hx" aria-hidden="true"></span><b>YIELD Block™</b><span>Staking and Rewards</span><p>Staking and rewards, when market and readiness align.</p></li>
+  <p class="lede">Five Blocks organise your holdings: four hold them, and the <span class="notm">FLOW Block™</span> moves capital between them. Each block is a structural container, not a fund and not a recommendation: every position has a reason.</p>
+  <ul class="blocks" data-tm-all>
+    <li class="bk-seed" data-tilt><span class="bk-hx" aria-hidden="true"></span><b>SEED Block™</b><span>Base of Value</span><p>Stablecoins: the liquidity reserve, activated first.</p></li>
+    <li class="bk-core" data-tilt><span class="bk-hx" aria-hidden="true"></span><b>CORE Block™</b><span>Conviction Holdings</span><p>Long-term foundation: your key assets and their role.</p></li>
+    <li class="bk-flow" data-tilt><span class="bk-hx" aria-hidden="true"></span><b>FLOW Block™</b><span>Capital in Motion</span><p>Every movement between Blocks, from start to landing.</p></li>
+    <li class="bk-innov" data-tilt><span class="bk-hx" aria-hidden="true"></span><b>INNOVATION Block™</b><span>Asymmetric Opportunity</span><p>Thesis-driven positions with measured exposure.</p></li>
+    <li class="bk-yield" data-tilt><span class="bk-hx" aria-hidden="true"></span><b>YIELD Block™</b><span>Staking and Rewards</span><p>Staking and rewards, when market and readiness align.</p></li>
   </ul>
   <p class="more"><a class="pill" href="services#hive-block-strategy">How the blocks work <span class="arr" aria-hidden="true">&rarr;</span></a></p>
 </div></section>
@@ -538,6 +542,6 @@
 </script>
 
 <script src="site-nav.js?v=20261211b" defer></script>
-<script src="terms.js?v=20261211b" defer></script>
+<script src="terms.js?v=20261211d" defer></script>
 </body>
 </html>

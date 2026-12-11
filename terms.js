@@ -24,8 +24,11 @@
   nodes.forEach(function(node){
     var text = node.nodeValue, m, frag = null, last = 0, g = new RegExp(re.source, 'g');
     while ((m = g.exec(text))) {
-      var t = byKey[m[1]]; if (!t || done[t.s]) continue;
-      done[t.s] = 1; frag = frag || document.createDocumentFragment();
+      var t = byKey[m[1]];
+      /* inside data-tm-all every name gets its mark, not only the first on the page */
+      var all = node.parentNode.closest && node.parentNode.closest('[data-tm-all]');
+      if (!t || (done[t.s] && !all)) continue;
+      if (!all) done[t.s] = 1; frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(text.slice(last, m.index)));
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tm-term'; b.textContent = m[1];
