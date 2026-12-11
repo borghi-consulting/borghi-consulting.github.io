@@ -1,0 +1,26 @@
+// "Send us a message" (/contact): posts to /api/contact (worker/index.js), which hands the message to the
+// Google Form read by Hive Manager.
+import { FIELDS, CONSENT, validField } from './contact-form.js?v=20261211a';
+
+const d = document, form = d.getElementById('f'), err = d.getElementById('err'), btn = d.getElementById('go'), card = d.getElementById('card');
+const started = Date.now();
+d.querySelector('.tick span').textContent = CONSENT;
+const MSG = { name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'That phone number is too long.', message: 'Please write your message.', consent: 'Please tick the consent box.' };
+
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const answers = {};
+  for (const k in FIELDS) answers[k] = k === 'consent' ? (d.getElementById(k).checked ? CONSENT : '') : d.getElementById(k).value.trim();
+  const bad = Object.keys(FIELDS).find(k => !validField(k, answers[k]));
+  if (bad) { err.textContent = MSG[bad]; d.getElementById(bad).focus(); return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers, hp: d.getElementById('hp').value, ms: Date.now() - started }) });
+    if (!res.ok) throw new Error(res.status);
+    card.innerHTML = '<p class="sec">Talk to us</p><h1 tabindex="-1">Thank you, we have your message</h1><p class="help">We will reply to you personally.</p><div class="nav"><a class="btn" href="/">Back to the site</a><a class="btn ghost" href="/check">Take the 2-minute Quick Check</a></div>';
+    card.querySelector('h1').focus();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Send message';
+    err.innerHTML = 'Your message was not sent. Please try again, or write to <a href="mailto:info@borghiconsulting.com">info@borghiconsulting.com</a>.';
+  }
+});

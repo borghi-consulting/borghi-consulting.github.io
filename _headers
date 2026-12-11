@@ -49,3 +49,12 @@ https://:version.:project.:subdomain.workers.dev/*
 
 /check-form.js
   Cache-Control: public, max-age=300
+
+/contact-form.js
+  Cache-Control: public, max-age=300
+
+/contact.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/forms.css
+  Cache-Control: public, max-age=31536000, immutable
