@@ -1,4 +1,5 @@
 import re, json, pathlib, html, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 root = pathlib.Path(sys.argv[1]); pages = {p.stem: p for p in root.glob('*.html')}
 ids = {k: set(re.findall(r'\bid="([^"]+)"', v.read_text())) for k, v in pages.items()}
 errs = []
@@ -40,3 +41,13 @@ for e in json.loads((root/'search-index.json').read_text())['entries']: resolve(
 for u in re.findall(r"'((?:/|[a-z_A-Z-]+)(?:#[\w-]+)?)'", (root/'ask-hive.js').read_text()):
     if u.split('#')[0] in pages or u.startswith('/'): resolve(u, 'ask-hive')
 print('errors:', len(errs)); [print(e) for e in errs[:40]]
+
+# Funnel rule: the booking links are offered only at the end of the Quick Check; no WhatsApp.
+funnel = []
+for f in list(root.glob('*.html')) + list(root.glob('*.js')) + [root / 'llms.txt']:
+    if f.name == 'check.js' or f.name.startswith('terms'): continue
+    t = f.read_text()
+    funnel += [(f.name, w) for w in ('calendar.app.google', 'whatsapp.com') if w in t]
+for n in __import__('closing').PAGES:
+    if (__import__('closing').BLOCK) not in (root / (n + '.html')).read_text(): funnel.append((n, 'closing block differs from tools/closing.py'))
+print('funnel errors:', len(funnel)); [print(e) for e in funnel]

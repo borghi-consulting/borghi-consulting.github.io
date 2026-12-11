@@ -6,8 +6,8 @@
       (Cloudflare Web Analytics) load only after an opt-in; remembering invitations for
       30 days needs the "preferences" opt-in. The choice is kept 12 months.
    6. v3 header: dropdown groups, mobile menu, carousels, scrolled state, back-to-top.
-   5. One invitation per page view, chosen by the page: newsletter, Quick Check, 30-minute
-      chat, Telegram or social. Closed: it rests until the browser closes. Used: it rests
+   5. One invitation per page view, chosen by the page: newsletter, Quick Check,
+      Telegram or social. Closed: it rests until the browser closes. Used: it rests
       30 days. Other invitations keep showing. Nothing on the Terms pages. */
 (function () {
   /* ---- settings ---- */
@@ -23,8 +23,6 @@
       links: [['Subscribe', 'https://thehive5dispatch.beehiiv.com']] },
     quickcheck: { k: 'Make Crypto Make Sense\u2122', t: 'Where does your portfolio sit?', p: 'The free 2-minute Quick Check is the first step. It points you to the right next step.',
       links: [['Take the Quick Check', '/check']] },
-    call: { k: 'Free 30-minute chat', t: 'Talk it through with us.', p: 'Bring your questions and ask us directly. Pick whoever suits you.',
-      links: [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']] },
     telegram: { k: 'Community', t: 'Join the hive on Telegram.', p: 'Updates from Uncrypto The Crypto\u2122, straight to your phone.',
       links: [['Open the Telegram channel', 'https://t.me/uncryptothecrypto']] },
     social: { k: 'Follow us', t: 'Follow Uncrypto The Crypto\u2122.', p: 'Videos, posts and short lessons on the channels you already use.', chips: true,
@@ -108,7 +106,7 @@
 
 
   /* ---- Ask the hive: the site assistant, loaded after the page ---- */
-  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211e'; ah.defer = true; d.body.appendChild(ah);
+  var ah = d.createElement('script'); ah.src = '/ask-hive.js?v=20261211g'; ah.defer = true; d.body.appendChild(ah);
 
   /* ---- cookie consent ---- */
   var CONSENT_KEY = 'bc-consent', CONSENT_DAYS = 365, consent = null;

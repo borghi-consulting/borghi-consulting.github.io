@@ -1,10 +1,11 @@
 // The on-site Quick Check: one question per screen. Questions come from check-form.js (same
 // wording as the Google Form); answers are posted to /api/check (worker/index.js).
-import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261211a';
+import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261211b';
 
 const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar'), fill = bar.firstElementChild;
-const CHAT = [['Chat with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Chat with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
-const CHANNELS = [['Telegram', 'https://t.me/uncryptothecrypto'], ['WhatsApp', 'https://whatsapp.com/channel/0029VbBU2QfHbFV6K93Rki3Y'], ['Facebook group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/'], ['Newsletter', 'https://thehive5dispatch.beehiiv.com']];
+// shown only to a qualified result (the Worker answers book: true)
+const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
+const CHANNELS = [['Telegram', 'https://t.me/uncryptothecrypto'], ['Facebook group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/']];
 const STORE = 'bc-check';
 let answers = {}, step = -1, started = Date.now(), invited = false, idle = null, sending = false;
 try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
@@ -117,22 +118,35 @@ async function send(err) {
     res = await r.json();
   } catch (e) {}
   sending = false;
-  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} done(); return; }
+  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} done(res.book === true); return; }
   btn.disabled = false; btn.textContent = 'Try again';
   if (res && res.error === 'answers') { err.textContent = 'One answer is missing: we took you back to it.'; const i = screens().indexOf(res.field); if (i > -1) setTimeout(() => go(i), 900); return; }
   err.textContent = 'Your answers could not be sent. Please try again, or use the form below.';
   if (!d.getElementById('fallback')) err.after(el('p', { id: 'fallback' }, el('a', { class: 'btn ghost', href: FORM_VIEW }, 'Open the Quick Check form')));
 }
 
-function done() {
+function done(book) {
   fill.style.width = '100%'; bar.setAttribute('aria-valuenow', 100);
-  card.replaceChildren(el('p', { class: 'sec' }, 'Quick Check complete'),
+  card.replaceChildren(...[el('p', { class: 'sec' }, 'Quick Check complete'),
     el('h1', { tabindex: '-1' }, "You're all set. Thanks for sharing."),
     el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
-    el('p', null, el('strong', null, 'Prefer to talk now? Book a free 30-minute chat.')), links(CHAT, 'btn'),
+    book ? el('p', null, el('strong', null, 'Your next step: a free 30-minute chat.')) : null, book ? links(BOOK, 'btn') : null,
     el('p', { class: 'small', style: 'margin-top:1.6rem' }, 'Follow along in the meantime:'), links(CHANNELS),
-    el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site')));
+    el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site'))].filter(Boolean));
   card.querySelector('h1').focus();
+  if (book) offer();
+}
+
+// The booking pop-up. The same two buttons stay on the page, so closing it loses nothing.
+function offer() {
+  const box = el('dialog', { class: 'offer', 'aria-labelledby': 'offer-t' },
+    el('button', { class: 'x', type: 'button', 'aria-label': 'Close', on: { click: () => box.close() } }, '×'),
+    el('h2', { id: 'offer-t' }, 'Book your free 30-minute chat'),
+    el('p', null, 'From what you told us, a short conversation is the right next step. Choose who you would like to talk to.'),
+    links(BOOK, 'btn'));
+  box.addEventListener('close', () => box.remove());
+  d.body.append(box);
+  box.showModal();
 }
 
 function render() {
