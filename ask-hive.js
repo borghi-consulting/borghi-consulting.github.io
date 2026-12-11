@@ -33,7 +33,7 @@
   var INTENTS = [
     [/\b(nfts?|naughty seals?|opensea|cartoon seals?|mascot)\b/i, ['collection']],
     [/\b(currenc\w*|aud|eur|euros?|dollars?|usdt|stripe|card|payments?|pay (with|in|by))\b/i, ['faq#faq-payments', 'terms_UtC#s9']],
-    [/\b(reviews?|testimonials?|what (do )?(clients|people) say|case (history|histories|studies)|results?)\b/i, ['/#reviews', '/#solved']],
+    [/\b(reviews?|testimonials?|what (do )?(clients|people) say|case (history|histories|studies)|results?)\b/i, ['/#reviews', '/scenarios#cases']],
     [/\b(consultan\w*|advis\w*|licensed|who are you)\b/i, ['faq#faq-advisers', 'faq#faq-what-is', 'about']],
     [/\b(consumer|rights|acl|guarantee\w*)\b/i, ['faq#faq-consumer-rights', 'terms_UtC#s8']],
     [/\b(pause|suspend\w*|holiday)\b/i, ['faq#faq-pause', 'terms_UtC#s10']],
