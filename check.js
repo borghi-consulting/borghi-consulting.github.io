@@ -7,7 +7,7 @@ const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar
 const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
 const CHANNELS = [['Telegram Channel', 'https://t.me/uncryptothecrypto'], ['Facebook Group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/']];
 const STORE = 'bc-check';
-let answers = {}, step = -1, started = Date.now(), invited = false, idle = null, sending = false;
+let answers = {}, step = -1, started = Date.now(), sending = false;
 try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
 
 const keys = () => answers.profile ? path(answers.profile).keys : ['profile', 'home'];
@@ -39,8 +39,7 @@ function intro() {
   return [el('p', { class: 'sec' }, 'Make Crypto Make Sense™ · Quick Check'),
     el('h1', { tabindex: '-1' }, ...words('This is the first step')),
     el('p', { class: 'help' }, 'About 2 minutes, free. The Quick Check helps us understand who you are and what you are looking for, so we can point you to the right next step.\n\nThere are no right answers. Only useful ones.'),
-    el('div', { class: 'nav' }, el('button', { class: 'btn start', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start')),
-    el('p', { class: 'alt' }, 'Not now? ', el('button', { type: 'button', on: { click: () => invite(true) } }, 'Follow us instead'))];
+    el('div', { class: 'nav' }, el('button', { class: 'btn start', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start'))];
 }
 
 function question(key) {
@@ -105,7 +104,6 @@ function question(key) {
   out.push(err, el('div', { class: 'nav' },
     auto && !answers[key] ? null : el('button', { class: 'btn', type: 'button', id: 'ok', on: { click: next } }, key === 'consent' ? 'Send my answers' : 'Continue'),
     el('button', { class: 'back', type: 'button', on: { click: () => go(step - 1) } }, '← Back')));
-  if (step < 2) out.push(el('p', { class: 'alt' }, 'Not sure yet? ', el('button', { type: 'button', on: { click: () => invite(true) } }, 'Follow us instead')));
   return out;
 }
 
@@ -160,28 +158,8 @@ function render() {
   card.replaceChildren(...(step < 0 ? intro() : question(list[step])));
   const t = step < 0 ? null : card.querySelector('.f') || card.querySelector('h1');
   if (t) t.focus({ preventScroll: true });
-  progress(); watch();
+  progress();
 }
-
-// Someone hesitating on the first screens is invited to follow along instead (shown once).
-function invite(asked) {
-  if (!asked && (invited || step > 1)) return;
-  if (d.querySelector('.invite')) return;
-  invited = true;
-  const box = el('aside', { class: 'invite', 'aria-label': 'Follow us' },
-    el('button', { class: 'x', type: 'button', 'aria-label': 'Close', on: { click: () => box.remove() } }, '×'),
-    el('h2', null, 'Not ready for questions?'),
-    el('p', null, 'That is fine. Follow along and come back when it suits you.'),
-    links(CHANNELS));
-  d.body.append(box);
-}
-function watch() {
-  clearTimeout(idle);
-  const open = d.querySelector('.invite'); if (open && step > 1) open.remove();
-  if (step <= 1) idle = setTimeout(() => invite(false), 25000);
-}
-['pointerdown', 'keydown'].forEach(ev => d.addEventListener(ev, e => { if (!e.target.closest('.invite')) watch(); }));
-d.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) invite(false); });
 
 d.addEventListener('keydown', e => {
   if (step < 0 || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
