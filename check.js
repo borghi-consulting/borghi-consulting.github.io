@@ -5,7 +5,7 @@ import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261214a';
 const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar'), fill = bar.firstElementChild;
 // shown only to a qualified result (the Worker answers book: true)
 const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
-const CHANNELS = [['Telegram', 'https://t.me/uncryptothecrypto'], ['Facebook group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/']];
+const CHANNELS = [['Telegram Channel', 'https://t.me/uncryptothecrypto'], ['Facebook Group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/']];
 const STORE = 'bc-check';
 let answers = {}, step = -1, started = Date.now(), invited = false, idle = null, sending = false;
 try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
@@ -32,11 +32,14 @@ function progress() {
   fill.style.width = pct + '%'; bar.setAttribute('aria-valuenow', pct);
 }
 
+// headline words, each in its own mask so they can rise one after the other (same idea as the site-wide motion system)
+const words = t => t.split(' ').flatMap((w, i) => [i ? ' ' : null, el('span', { class: 'w', style: '--n:' + i }, el('i', null, w))]).filter(x => x !== null);
+
 function intro() {
   return [el('p', { class: 'sec' }, 'Make Crypto Make Sense™ · Quick Check'),
-    el('h1', { tabindex: '-1' }, 'This is the first step'),
+    el('h1', { tabindex: '-1' }, ...words('This is the first step')),
     el('p', { class: 'help' }, 'About 2 minutes, free. The Quick Check helps us understand who you are and what you are looking for, so we can point you to the right next step.\n\nThere are no right answers. Only useful ones.'),
-    el('div', { class: 'nav' }, el('button', { class: 'btn', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start')),
+    el('div', { class: 'nav' }, el('button', { class: 'btn start', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start')),
     el('p', { class: 'alt' }, 'Not now? ', el('button', { type: 'button', on: { click: () => invite(true) } }, 'Follow us instead'))];
 }
 
@@ -153,6 +156,7 @@ function render() {
   const list = screens();
   if (step >= list.length) step = list.length - 1;
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  card.classList.toggle('intro', step < 0);
   card.replaceChildren(...(step < 0 ? intro() : question(list[step])));
   const t = step < 0 ? null : card.querySelector('.f') || card.querySelector('h1');
   if (t) t.focus({ preventScroll: true });
