@@ -44,3 +44,8 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
   Checked: visible text of the section identical to `main` (4051 characters), div balance 0, no horizontal overflow at 390 / 820 / 1024 / 1440 px, navigation test 14/14, `tools/verify.py` funnel errors 0 (its 40 "missing anchor" lines for search-index terms are the same on `main`: not caused by this change; to be looked at separately).
   Rollback: `git revert <commit>` (or branch `backup-main-2026-12-14-pre-nav-fixes` for everything of this plan).
 
+
+### Piece 2b-1 (14 Dec 2026): info icons everywhere in "The system"
+- Cause of the "i" only on FLOW Block: `terms.js` marks a term only on its first mention per page, and the Hive Black Zone™ was not in its list.
+- Fix: Hive Black Zone™ added to `terms.js` (same text as the glossary); `data-tm-all` on the zones list and on both five-block diagrams (every name gets its "i"); Block names inside zone sentences are left plain (`notm`). `terms.js` cache-bust `20261214b` on 16 pages.
+- Rollback: branch `backup-main-2026-12-14-pre-nav-fixes` or revert this commit.
