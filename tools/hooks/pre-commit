@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs before every commit (enable once per clone: git config core.hooksPath tools/hooks).
+# 1. syntax of the Quick Check files   2. option lists vs the Hive Manager (QC_CHOICES)   3. site/Hive Manager booking parity
+# The live Google Form comparison (tools/check_form_sync.mjs) needs the network: it runs daily in .github/workflows/check-quiz.yml.
+# The Hive Manager repo is read from $HBM_DIR or from a folder named hive-beehive-manager-gas next to this repo.
+set -e
+root=$(git rev-parse --show-toplevel); cd "$root"
+for f in check.js check-form.js contact-form.js worker/index.js worker/qualify.js; do cp "$f" /tmp/_chk.mjs; node --check /tmp/_chk.mjs || { echo "pre-commit: syntax error in $f"; exit 1; }; done
+node tools/check_lists_vs_hbm.mjs || { echo "pre-commit: Quick Check lists differ from the Hive Manager. Commit refused."; exit 1; }
+hbm="${HBM_DIR:-$root/../hive-beehive-manager-gas}"; [ -d "$hbm" ] || hbm=/home/claude/hive-beehive-manager-gas
+if [ -f "$hbm/tests/site_qualify_parity.test.cjs" ]; then node "$hbm/tests/site_qualify_parity.test.cjs" "$hbm" "$root" || { echo "pre-commit: booking parity with the Hive Manager failed. Commit refused."; exit 1; }
+else echo "pre-commit: Hive Manager tests not found at $hbm. Commit refused."; exit 1; fi

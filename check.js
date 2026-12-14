@@ -1,6 +1,6 @@
 // The on-site Quick Check: one question per screen. Questions come from check-form.js (same
 // wording as the Google Form); answers are posted to /api/check (worker/index.js).
-import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261211b';
+import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261214a';
 
 const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar'), fill = bar.firstElementChild;
 // shown only to a qualified result (the Worker answers book: true)
@@ -98,7 +98,7 @@ function question(key) {
     if (!q.required) out.push(el('p', { class: 'small' }, 'Optional.'));
   }
 
-  const auto = q.type === 'choice' || q.type === 'scale';
+  const auto = (q.type === 'choice' || q.type === 'scale') && q.required;       // an optional question always shows Continue, so it can be skipped
   out.push(err, el('div', { class: 'nav' },
     auto && !answers[key] ? null : el('button', { class: 'btn', type: 'button', id: 'ok', on: { click: next } }, key === 'consent' ? 'Send my answers' : 'Continue'),
     el('button', { class: 'back', type: 'button', on: { click: () => go(step - 1) } }, '← Back')));

@@ -19,3 +19,17 @@ The content of this site is educational and is not financial advice.
 - The closing block of each page comes from one file: edit `tools/closing.py`, run it, never edit the block in a page.
 - `python3 tools/verify.py .` must report `funnel errors: 0`.
 
+## Quick Check mirror (read before touching `/check`)
+The site is a MIRROR of the Google Form "Make Crypto Make Sense™ - Quick Check", and the form feeds the Hive Manager (HBM). The site posts to the form by entry id and sends the exact labels; it never decides what the form or HBM decide.
+- Never touch the Google Form and never run "Create or update Quick Check form" in HBM: it recreates the questions and breaks the entry ids. The form is edited in place; every question keeps its entry id.
+- Source of truth for wording: `QC` / `QC_CHOICES` in `hive-beehive-manager-gas/30_Lead_Qualification.gs`. Old labels HBM still reads (`QC_LEGACY`) must never be sent.
+- Wording uses "crypto"; never "invest", "buy", "sell", "predict". Education, never advice.
+- **Before every commit** (enable once per clone: `git config core.hooksPath tools/hooks`): `tools/hooks/pre-commit` runs a syntax check, `node tools/check_lists_vs_hbm.mjs` (every option list, grid row and title in `check-form.js` against HBM, character for character; the lists are read from HBM, never retyped) and HBM's `tests/site_qualify_parity.test.cjs`. Set `HBM_DIR` if the HBM repo is not next to this one. The live form comparison `tools/check_form_sync.mjs` runs daily in `.github/workflows/check-quiz.yml`.
+- Booking pop-up (`worker/qualify.js`): every partner gets `book = true`; customers get it when HBM would give "ICP - Customer Profile". The site shows no fit label next to a result. If one is ever added, use HBM's rule: next to "To Qualify" only "Moderate Fit" (a genuine fit of 3 with every answer given) or "Pending Assessment"; never "Strong Fit", "Perfect Match", "Low Fit" or "Not a Fit".
+- Entry ids (31): the 30 of `claude/quick-check-form-baseline-2026-12-14.md` plus `1225389983` (optional partner question).
+
+### Change history
+- **2026-12-14, Quick Check re-aligned with the form and HBM build 2026-12-14.113.** Channel list now 15 options; profile option 5 "None of the above describes me right now"; profession "Other" replaced by "Insurance or wealth adviser" (no real estate agent); role "Other" replaced by "I work in the practice as an employee or contractor"; the three income questions lose "Prefer not to say" (savings levels keep it); help text under income and savings "A rough feel is enough."; "Crypto" in the three assets lists; trigger question "What brings you here now?" with the two crypto-holder options; grid rows 2 and 3 renamed; new optional partner question (shown after the licence question, can be skipped); Worker: partners always `book = true`. New test `tools/check_lists_vs_hbm.mjs` and `tools/hooks/pre-commit`. Cache-busting version of `check.js` / `check-form.js` is now `20261214a`.
+  Checked: 31/31 questions (id, title, options, required) identical to the live form; list test 24/24; parity 60,000 answer sets, 0 mismatches.
+- **Rollback:** branch `backup-main-2026-12-14-pre-quickcheck-mirror` = `main` before this change (`e6fd94a`). To return: `git revert <merge commit>` on `main` (or restore the three files `check-form.js`, `check.js`, `worker/qualify.js`, plus `check.html`, from that branch). Rolling back the site alone leaves it out of step with the form: the daily sync check will then fail until the form or the site is aligned again.
+
