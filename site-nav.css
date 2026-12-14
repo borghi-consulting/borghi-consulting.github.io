@@ -231,3 +231,8 @@ html.mo-on .mo-x.mo-done{transition:none}
   html.mo-on .mo-x,html.mo-on .mo-x.mo-in,.mo-wi,.mo-h.mo-in .mo-wi{opacity:1;transform:none;transition:none}
   html.mo-on .mo-card.mo-done:hover{transform:none}
 }
+
+/* no focus ring after a mouse or touch click, no tap flash on phones; keyboard focus keeps its ring */
+html{-webkit-tap-highlight-color:transparent}
+main:focus,[tabindex="-1"]:focus{outline:none}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline:none}

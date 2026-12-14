@@ -5,7 +5,6 @@ import { Q, path, validValue, FORM_VIEW } from './check-form.js?v=20261214a';
 const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar'), fill = bar.firstElementChild;
 // shown only to a qualified result (the Worker answers book: true)
 const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
-const CHANNELS = [['Telegram Channel', 'https://t.me/uncryptothecrypto'], ['Facebook Group', 'https://www.facebook.com/share/g/14QjBqbLdYQ/']];
 const STORE = 'bc-check';
 let answers = {}, step = -1, started = Date.now(), sending = false;
 try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
@@ -132,7 +131,6 @@ function done(book) {
     el('h1', { tabindex: '-1' }, "You're all set. Thanks for sharing."),
     el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
     book ? el('p', null, el('strong', null, 'Your next step: a free 30-minute chat.')) : null, book ? links(BOOK, 'btn') : null,
-    el('p', { class: 'small', style: 'margin-top:1.6rem' }, 'Follow along in the meantime:'), links(CHANNELS),
     el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site'))].filter(Boolean));
   card.querySelector('h1').focus();
   if (book) offer();

@@ -5,6 +5,11 @@ import { FIELDS, CONSENT, validField } from './contact-form.js?v=20261211a';
 const d = document, form = d.getElementById('f'), err = d.getElementById('err'), btn = d.getElementById('go'), card = d.getElementById('card');
 const started = Date.now();
 d.querySelector('.tick span').textContent = CONSENT;
+// same entrance as the Quick Check start screen: headline words rise, the rest follows
+{ const h = card.querySelector('h1'); h.setAttribute('tabindex', '-1');
+  const ws = h.textContent.trim().split(' '); h.textContent = '';
+  ws.forEach((w, i) => { if (i) h.append(' '); const o = d.createElement('span'), n = d.createElement('i'); o.className = 'w'; o.style.setProperty('--n', i); n.textContent = w; o.append(n); h.append(o); });
+  card.classList.add('intro'); }
 const MSG = { name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'That phone number is too long.', message: 'Please write your message.', consent: 'Please tick the consent box.' };
 
 form.addEventListener('submit', async ev => {
