@@ -332,9 +332,7 @@ body.mm-lock{overflow:hidden}
 .foot .foot-ind{margin:.5rem 0 0;font-size:.85rem;color:rgba(255,255,255,.6);letter-spacing:0;text-transform:none}
 
 /* ===================== v4: motion ===================== */
-/* sections and cards rise in as they enter the screen (added by site-nav.js) */
-html.rv-on .rv-x{opacity:0;transform:translateY(42px)}
-html.rv-on .rv-x.in{opacity:1;transform:none;transition:opacity .8s ease-out,transform 1.2s cubic-bezier(.19,1,.22,1);transition-delay:var(--rv-d,0s)}
+/* the scroll motion system lives in site-nav.css / site-nav.js */
 /* inner-page hero builds up on load */
 .vb .hero>*{animation:buildUp 1s cubic-bezier(.19,1,.22,1) both}
 .vb .hero>*:nth-child(2){animation-delay:.08s}.vb .hero>*:nth-child(3){animation-delay:.16s}.vb .hero>*:nth-child(4){animation-delay:.24s}.vb .hero>*:nth-child(n+5){animation-delay:.3s}
@@ -345,8 +343,7 @@ html.rv-on .rv-x.in{opacity:1;transform:none;transition:opacity .8s ease-out,tra
 /* pills and cards answer the pointer */
 .pill,.mx-tab-open,.rail-btn{transition:background .2s,color .2s,border-color .2s,transform .25s cubic-bezier(.19,1,.22,1)}
 .pill:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){html.rv-on .rv-x{opacity:1;transform:none}.vb .hero>*{animation:none}}
-html.rv-on .rv-x[id]{transform:none}
+@media(prefers-reduced-motion:reduce){.vb .hero>*{animation:none}}
 .mc-d{max-width:min(30ch,62%)}
 .mc-big .mc-d{max-width:min(34ch,55%)}
 @media(max-width:600px){.mc-big .mc-art i:nth-child(2){width:78px;height:68px;right:auto;left:1.4rem;bottom:1.1rem}.mc-big .mc-d{max-width:68%}.mc-d{max-width:72%}.mc-big a{padding-bottom:7.5rem}.mc-bee{height:108px;right:5.5rem;bottom:.8rem}}

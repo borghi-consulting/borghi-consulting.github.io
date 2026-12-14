@@ -295,25 +295,99 @@
     });
   }
 
-  /* scroll reveal: cards and headings rise in, staggered within their row */
-  if ('IntersectionObserver' in window && !reduce) {
-    var SEL = '.sheet .chip,.sheet .h-xl,.sheet .lede,.dc,.facts>div,.ex,.plan,.steps>li,.blocks>li,.rv,.pb-grid>li,.ch,.yt-card,.conn-card,.about-card,.band-in,.proof>li,' +
-      '.vb main .section h2,.vb main .section .eyebrow,.vb .card,.vb .layer,.vb .menu-list>li,.vb .blog-card,.vb .sc-card,.vb .nft-card,.vb .hv-block,.vb .steps3>li,.vb .cmp-wrap';
-    var els = [].slice.call(d.querySelectorAll(SEL)).filter(function (e) { return !e.closest('.mm,.hero,.gnav,.cc'); });
-    if (els.length) {
-      d.documentElement.classList.add('rv-on');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      els.forEach(function (e) {
-        var sib = e.parentNode ? [].indexOf.call(e.parentNode.children, e) : 0;
-        e.style.setProperty('--rv-d', Math.min(sib, 5) * 0.07 + 's');
-        e.classList.add('rv-x'); io.observe(e);
-      });
-      /* a hash jump or print shows everything at once */
-      window.addEventListener('beforeprint', function () { els.forEach(function (e) { e.classList.add('in'); }); });
+  /* ---- motion system: ONE default rule for every page, no whitelist ----
+     Headlines: each word rises out of a mask, line by line. Blocks and cards rise from below.
+     Everything plays once, when it first enters the screen. Cards lift on hover (CSS).
+     The targets are found from the page structure, so a new section animates without being listed.
+     Reduced motion: nothing is hidden and nothing moves. */
+  if ('IntersectionObserver' in window && !reduce) (function () {
+    var scope = d.getElementById('main') || d.querySelector('main') || d.body;
+    var SKIP = '.mm,.hero,.gnav,.cc,.nudge,.ah-panel,.pnav,.foot,footer,header,nav,script,style,template,noscript,[hidden],[aria-hidden="true"],[data-no-motion],#tm-pop,dialog';
+    var BLOCK = /^(P|UL|OL|TABLE|FIGURE|BLOCKQUOTE|IMG|PICTURE|SVG|VIDEO|CANVAS|IFRAME|PRE|DETAILS|FORM|DL|H3|H4|H5|H6|A|BUTTON|HR)$/;
+    var INLINE = /^(A|SPAN|EM|STRONG|B|I|BR|SMALL|CODE|MARK|BUTTON|SVG|IMG|SUP|SUB|LABEL|INPUT|TIME|ABBR|U)$/;
+    var list = [], MAX = 500;
+    function cs(e) { return getComputedStyle(e); }
+    function shown(e) {
+      var s = cs(e);
+      if (s.display === 'none' || s.visibility === 'hidden' || /^(fixed|sticky|absolute)$/.test(s.position)) return false;
+      var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0;
     }
-  }
+    function boxed(e) {
+      var s = cs(e), bg = s.backgroundColor;
+      return (bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0 || s.boxShadow !== 'none';
+    }
+    function onlyInline(e) {
+      if (!e.children.length) return !!e.textContent.trim();
+      return [].every.call(e.children, function (k) { return INLINE.test(k.tagName); });
+    }
+    function add(e, idx, card) {
+      if (e.__mo || list.length >= MAX) return;
+      e.__mo = 1; e.classList.add('mo-x');
+      e.style.setProperty('--mo-d', (Math.min(idx || 0, 5) * 0.07).toFixed(2) + 's');
+      if (card && !e.hasAttribute('data-tilt') && boxed(e)) e.classList.add('mo-card');
+      list.push(e);
+    }
+    /* a headline is split into words, each inside its own mask; the line a word sits on is read at reveal time */
+    function head(h) {
+      if (h.__mo || list.length >= MAX) return;
+      if (h.querySelector('a,button,input,svg,img,[data-tm],.tm-term') || /flex|grid/.test(cs(h).display)) { add(h, 0); return; }
+      h.__mo = 1;
+      var tw = d.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = tw.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+      nodes.forEach(function (t) {
+        var f = d.createDocumentFragment();
+        t.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { f.appendChild(d.createTextNode(part)); return; }
+          var w = d.createElement('span'), i = d.createElement('span');
+          w.className = 'mo-w'; i.className = 'mo-wi'; i.textContent = part; w.appendChild(i); f.appendChild(w);
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+      h.classList.add('mo-h'); list.push(h);
+    }
+    function walk(el) {
+      [].forEach.call(el.children, function (c) {
+        if (c.matches(SKIP) || !shown(c)) return;
+        var s = cs(c), tag = c.tagName;
+        if (/^H[12]$/.test(tag) || c.classList.contains('h-xl')) { head(c); return; }
+        var kids = [].filter.call(c.children, function (k) { return !k.matches(SKIP) && shown(k); });
+        var multi = kids.length >= 2 && kids.length <= 24 && s.overflowX === 'visible' && !/^(TABLE|FORM|SELECT)$/.test(tag) &&
+          (/grid/.test(s.display) || (/flex/.test(s.display) && s.flexDirection.indexOf('column') < 0) || (/^(UL|OL)$/.test(tag) && boxed(kids[0])));
+        if (multi) {
+          kids.forEach(function (k, i) { if (/^H[12]$/.test(k.tagName)) head(k); else add(k, i, true); });
+          return;
+        }
+        if (BLOCK.test(tag) || s.overflowX !== 'visible' || onlyInline(c)) { add(c, 0); return; }
+        walk(c);
+      });
+    }
+    walk(scope);
+    if (!list.length) return;
+    d.documentElement.classList.add('mo-on');
+    function lines(h) {                                   /* line number of each word, for the stagger */
+      var ws = h.querySelectorAll('.mo-w'), top = null, ln = -1;
+      [].forEach.call(ws, function (w) {
+        var y = Math.round(w.getBoundingClientRect().top / 4);
+        if (top === null || Math.abs(y - top) > 1) { ln++; top = y; }
+        w.firstChild.style.setProperty('--mo-l', ln);
+      });
+    }
+    function done(e) {                                    /* once the entrance has played, hand the element's transitions back to hover */
+      setTimeout(function () { e.classList.add('mo-done'); }, 1800);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var e = en.target; io.unobserve(e);
+        if (e.classList.contains('mo-h')) lines(e);
+        e.classList.add('mo-in'); done(e);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    list.forEach(function (e) { io.observe(e); });
+    /* print shows everything */
+    window.addEventListener('beforeprint', function () { list.forEach(function (e) { e.classList.add('mo-in', 'mo-done'); }); });
+  })();
 
   /* 3D tilt on the bee cards, pointer devices only */
   if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
