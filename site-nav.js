@@ -96,6 +96,20 @@
     if (stack.length > 20) stack.shift();
     back.hidden = false;
   });
+  /* the page index (How we work, The system ...) and Top scroll in place and replace the
+     address instead of adding to it, so the browser's Back button leaves the page in one step
+     (the Back pill above is the way to return to the previous place on the same page) */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.pnav a[href^="#"], .to-top[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? d.getElementById(decodeURIComponent(id)) : d.body;
+    if (!el || !window.history || !history.replaceState) return;
+    e.preventDefault();
+    el.scrollIntoView({ block: 'start' });
+    history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+    setTimeout(settle, 700);
+  });
   back.addEventListener('click', function () {
     if (!stack.length) return;
     var y = stack.pop();
@@ -248,6 +262,13 @@
     setTimeout(function () { mm.hidden = true; }, reduce ? 0 : 220);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  /* coming back with the browser's Back button restores the page as it was left:
+     a menu that was open when the visitor tapped a link must not come back open */
+  window.addEventListener('pageshow', function () {
+    if (!mm) return;
+    mm.hidden = true; mm.classList.remove('on'); body.classList.remove('mm-lock');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+  });
   [].forEach.call(d.querySelectorAll('.mx-tab-open'), function (b) {
     b.addEventListener('click', function () { openMenu(b.getAttribute('data-tab'), b); });
   });

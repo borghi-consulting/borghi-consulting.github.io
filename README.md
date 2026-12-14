@@ -33,3 +33,10 @@ The site is a MIRROR of the Google Form "Make Crypto Make Sense™ - Quick Check
   Checked: 31/31 questions (id, title, options, required) identical to the live form; list test 24/24; parity 60,000 answer sets, 0 mismatches.
 - **Rollback:** branch `backup-main-2026-12-14-pre-quickcheck-mirror` = `main` before this change (`e6fd94a`). To return: `git revert <merge commit>` on `main` (or restore the three files `check-form.js`, `check.js`, `worker/qualify.js`, plus `check.html`, from that branch). Rolling back the site alone leaves it out of step with the form: the daily sync check will then fail until the form or the site is aligned again.
 
+
+## Site navigation and motion (done in pieces, 14 Dec 2026)
+Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icons, old graphics, glossary focus ring), (3) one motion system applied by default to every section (sober and uniform, not static; no new libraries), (4) table hover / highlight, (5) Quick Check start screen. Each piece is its own commit.
+- **Piece 1, navigation (`site-nav.js?v=20261214b`).** The mega menu is closed whenever the browser shows the page again (`pageshow`): before, Back returned to the page with the menu still open. The page index ("How we work", "The system" ...) and the Top button scroll in place and replace the address (`history.replaceState`) instead of adding history entries, so the browser's Back button leaves the page in one step; the "Back" pill (previous place on the same page) is unchanged. Modified clicks (ctrl / cmd / shift / middle) and the skip link are left to the browser.
+  Test: `JSDOM=<path to jsdom/lib/api.js> node tools/test_nav.mjs .` (14 checks on services, faq, index; the same test fails 8 checks on the previous `site-nav.js`). Not covered: real Safari back/forward cache behaviour (check by hand: open the menu, tap a link, press Back).
+  Rollback: branch `backup-main-2026-12-14-pre-nav-fixes` = `main` before piece 1 (`faf0b12`); or `git revert <commit>`.
+- Pricing / Stripe idea parked: see the Project note `claude/note-prezzi-fine-quiz-2026-12-14.md`.
