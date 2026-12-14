@@ -120,7 +120,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .sys-frame strong{display:block;font-family:var(--f-display);font-weight:400;letter-spacing:.1em;font-size:1.25rem;line-height:1.1;color:var(--black)}
 .sys-frame span{font-size:var(--fs-small)}
 .sys-body{display:flex;flex-direction:column;gap:12px;padding:1.2rem}
-.sys-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sys-row{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){
+  .layer.ladder .zones{grid-template-columns:1fr 1fr}
+  .layer .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+  .layer .routes{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+}
 .layer{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
 .layer h3{margin:.2rem 0 .6rem}
 .layer p{font-size:var(--fs-small);line-height:1.7}
@@ -321,6 +326,9 @@ footer .script{display:block;font-size:2.2rem;margin-bottom:2rem}
   .nav-menu{padding:.45rem .75rem}
   .hero{padding:7rem 1.25rem 3rem}.menu-box{padding:1.5rem 1.1rem}
   .plans,.how-grid,.steps5,.hde,.recv{grid-template-columns:1fr}
+  /* Hive Shield steps: number beside the text, so five steps take about half the height */
+  .steps5 li{display:grid;grid-template-columns:2.2rem 1fr;column-gap:.7rem;align-items:start;padding:.65rem .8rem}
+  .steps5 li::before{content:counter(st);grid-row:1 / span 2;margin:0;letter-spacing:0;font-size:1.6rem;line-height:1;font-family:var(--f-display);align-self:center}
   .band .container{flex-direction:column;align-items:flex-start}
   .card{padding:1.5rem 1.25rem}
 }
@@ -511,7 +519,7 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
         <ul class="chips"><li>Wallet Compromise</li><li>Exchange Freeze</li><li>Scam Exposure</li><li>SIM Swap Attack</li><li>Lost Keys</li><li>Bridge Failure</li><li>Smart Contract Exploit</li><li>Phishing / Social Engineering</li></ul>
       </div>
       <div class="sys-row">
-        <div class="layer">
+        <div class="layer ladder">
           <span class="q">Risk measurement</span><h3>Hive Risk Ladder™</h3>
           <p>Every asset is classified into one of six zones. The zone decides which block it can enter, how large the position can be and how often it is reviewed.</p>
           <ul class="zones" aria-label="The six zones of the Hive Risk Ladder™, from lowest to highest risk">
@@ -523,21 +531,20 @@ a.bk.on-dark:hover,a.bk.on-dark:focus-visible{background:transparent;color:#FFD1
             <li class="z-black" style="border-color:#000"><b>Hive Black Zone™ · Off the Ladder</b>No Block: failed or abandoned projects are closed out.</li>
           </ul>
           <p>The higher the zone, the tighter the limits and the more frequent the monitoring.</p>
-          <span class="sub">Severity setting</span>
-          <p>A holding can stay in its Block on stricter lines when it carries an extra risk, such as depending on a single exchange: its de-risk and exit lines sit closer to the peak.</p>
-          <span class="sub">Pre-set responses</span>
+          <div class="pair"><div><span class="sub">Severity setting</span>
+          <p>A holding can stay in its Block on stricter lines when it carries an extra risk, such as depending on a single exchange: its de-risk and exit lines sit closer to the peak.</p></div><div><span class="sub">Pre-set responses</span>
           <p>Each zone has triggers defined in advance. When one is reached, the response is already chosen:</p>
           <ol class="chips light flow" aria-label="Pre-set responses, from mildest to strongest">
             <li>Monitor</li><li>Trim (take profit)</li><li>De-risk</li><li>Exit</li><li>Freeze</li>
-          </ol>
+          </ol></div></div>
         </div>
-        <div class="layer">
+        <div class="layer flowr">
           <span class="q">Cash flow routing</span><h3>Hive Flow Routes™</h3>
           <p>When a pre-set response reduces part of a position, the proceeds already have a destination. Decided in advance, when you are calm, before the move. Two routing maps cover both cases:</p>
-          <div class="route"><b>Take Profit Routing</b><small>When a position reaches its target</small>
+          <div class="routes"><div class="route"><b>Take Profit Routing</b><small>When a position reaches its target</small>
             <ul><li><strong>Liquidity</strong> → into the SEED Block™, as stablecoin</li><li><strong>Reinvest</strong> → back into the same asset</li><li><strong>New Asset</strong> → into the block its zone allows</li><li><strong>Personal</strong> → withdrawn to you</li></ul></div>
           <div class="route"><b>Exit &amp; Defense Routing</b><small>When you reduce a position to protect the portfolio</small>
-            <ul><li><strong>Safety Reserve</strong> → into the SEED Block™, as stablecoin</li><li><strong>Recovery Position</strong> → Bitcoin and Ethereum in the CORE Block™</li><li><strong>Core Consolidation</strong> → strengthens the CORE Block™</li></ul></div>
+            <ul><li><strong>Safety Reserve</strong> → into the SEED Block™, as stablecoin</li><li><strong>Recovery Position</strong> → Bitcoin and Ethereum in the CORE Block™</li><li><strong>Core Consolidation</strong> → strengthens the CORE Block™</li></ul></div></div>
           <p style="margin-top:.9rem">Hive Flow Routes™ give every sale a destination: a system for what happens after the decision.</p>
         </div>
       </div>
