@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-11T13:11:09.173Z",
+  "updated": "2026-12-16T18:16:49.907Z",
   "videos": [
+    {
+      "id": "585Mv0ra7_U",
+      "title": "Who's on the Other Side of Your Swap?",
+      "date": 1797409037,
+      "url": "https://www.youtube.com/watch?v=585Mv0ra7_U",
+      "thumb": "https://i.ytimg.com/vi/585Mv0ra7_U/mqdefault.jpg"
+    },
     {
       "id": "V2_wn1pc3C8",
       "title": "Who Do You Trust With Your Money?",
@@ -35,13 +42,6 @@
       "date": 1795485127,
       "url": "https://www.youtube.com/watch?v=4SmT_zfO70s",
       "thumb": "https://i.ytimg.com/vi/4SmT_zfO70s/mqdefault.jpg"
-    },
-    {
-      "id": "IxDltSfsNh8",
-      "title": "Write Your Exit Rule Before the Market Does",
-      "date": 1795060565,
-      "url": "https://www.youtube.com/watch?v=IxDltSfsNh8",
-      "thumb": "https://i.ytimg.com/vi/IxDltSfsNh8/mqdefault.jpg"
     }
   ]
 }
