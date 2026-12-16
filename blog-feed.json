@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-14T17:33:27.427Z",
+  "updated": "2026-12-16T18:00:50.292Z",
   "posts": [
+    {
+      "title": "Who's on the Other Side of Your Swap?",
+      "description": "No company, no help desk. A pool of other people's money, held by code.",
+      "date": 1797409109,
+      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/61509b05-7d68-4421-a91d-a7b5ab693391/BC___Covers.png",
+      "url": "https://thehive5dispatch.beehiiv.com/p/who-s-on-the-other-side-of-your-swap"
+    },
     {
       "title": "Bitcoin finally snapped its losing streak. The real story is happening inside the pools.",
       "description": "",
@@ -77,13 +84,6 @@
       "date": 1794461211,
       "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/21f6358a-5a8f-4805-8e16-f539fa5405f5/Your_Exchange_Froze._Can_You_Still_Pay_the_Bills_.png",
       "url": "https://thehive5dispatch.beehiiv.com/p/your-exchange-froze-can-you-still-pay-the-bills"
-    },
-    {
-      "title": "You Own Crypto. But Could You Actually Account for All of It?",
-      "description": "Five questions, one blank page and ten minutes could reveal more about your crypto position than another hour watching the market.",
-      "date": 1793798396,
-      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/7a25fd1e-6686-4663-8c9f-b6a305d875fe/The_One-Page_Crypto_Map-_Do_You_Actually_Know_What_You_Own_.png",
-      "url": "https://thehive5dispatch.beehiiv.com/p/you-own-crypto-but-could-you-actually-account-for-all-of-it"
     }
   ]
 }
