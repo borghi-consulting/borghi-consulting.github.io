@@ -42,7 +42,14 @@ if (!process.argv[2]) {
   const bad = [];
   for (const [key, d] of Object.entries(contact.FIELDS)) {
     const l = items.get(d.entry);
-    if (!l || l.title !== d.title || l.required !== d.required || JSON.stringify(l.options) !== JSON.stringify(d.options || [])) bad.push(`${key}: ${JSON.stringify(l)}`);
+    // country is a text question in the Google Form (the site holds the list); consent may carry the old wording as a
+    // second choice (kept so a cached page is not refused): the site's wording must be among the form's choices.
+    // required: the site may be stricter than the form (country is required on the site only).
+    const optsOk = d.sentAsText ? l && l.options.length === 0
+      : key === 'consent' ? l && (d.options || []).every(o => l.options.includes(o))
+      : l && JSON.stringify(l.options) === JSON.stringify(d.options || []);
+    const reqOk = l && (l.required === d.required || (d.sentAsText && d.required && !l.required));
+    if (!l || l.title !== d.title || !reqOk || !optsOk) bad.push(`${key}: ${JSON.stringify(l)}`);
   }
   if (items.size !== Object.keys(contact.FIELDS).length) bad.push('the number of questions changed');
   if (bad.length) { console.error('Contact page is out of step with the Google Form:\n- ' + bad.join('\n- ')); process.exit(1); }
