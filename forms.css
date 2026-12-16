@@ -91,3 +91,7 @@ body:has(.card.intro) main::after{background:#00A3E0;opacity:.32;bottom:-12%;lef
 @keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sweep{0%,60%,100%{transform:scaleX(1);transform-origin:left}70%{transform:scaleX(1);transform-origin:right}80%{transform:scaleX(0);transform-origin:right}90%{transform:scaleX(0);transform-origin:left}95%{transform:scaleX(1);transform-origin:left}}
 @media (prefers-reduced-motion:reduce){body:has(.card.intro) main::before,body:has(.card.intro) main::after,.card.intro h1::after{animation:none}.card.intro h1 .w i,.card.intro .sec,.card.intro .help,.card.intro .nav,.card.intro .alt,.card.intro .btn.start{animation:none}.btn,.alt button,.btn.start::after,.alt button::after{transition:none}.btn:hover,.alt button:hover{transform:none}}
+/* contact: dial code next to the mobile field */
+.tel{display:flex;gap:.5rem;align-items:stretch}.tel .f{flex:1;min-width:0}.dial{display:flex;align-items:center;padding:0 .9rem;border:2px solid var(--line);border-radius:14px;background:#F5F7FA;font:700 1.1rem var(--b);color:var(--ink)}.dial[hidden]{display:none}
+.fh{margin:.35rem 0 0;font-size:.95rem;color:var(--muted)}
+.tick a{color:var(--azure-ink);font-weight:600;text-decoration:underline}

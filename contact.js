@@ -1,16 +1,23 @@
 // "Send us a message" (/contact): posts to /api/contact (worker/index.js), which hands the message to the
 // Google Form read by Hive Manager.
-import { FIELDS, CONSENT, validField } from './contact-form.js?v=20261211a';
+import { FIELDS, CONSENT, PRIVACY_URL, COUNTRIES, DIAL, validField } from './contact-form.js?v=20261216a';
 
 const d = document, form = d.getElementById('f'), err = d.getElementById('err'), btn = d.getElementById('go'), card = d.getElementById('card');
 const started = Date.now();
-d.querySelector('.tick span').textContent = CONSENT;
+// consent text with "Privacy Policy" as a link (opens in a new tab so the form keeps what was typed)
+{ const span = d.querySelector('.tick span'), [pre, post] = CONSENT.split('Privacy Policy');
+  const a = d.createElement('a'); a.href = PRIVACY_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Privacy Policy';
+  span.append(pre, a, post); }
+// country list (same as the Quick Check) and the dial code shown next to the mobile field
+const sel = d.getElementById('country'), dial = d.getElementById('dial');
+COUNTRIES.forEach(c => { const o = d.createElement('option'); o.value = o.textContent = c; sel.append(o); });
+sel.addEventListener('change', () => { const p = DIAL[sel.value]; dial.textContent = p ? '+' + p : ''; dial.hidden = !p; });
 // same entrance as the Quick Check start screen: headline words rise, the rest follows
 { const h = card.querySelector('h1'); h.setAttribute('tabindex', '-1');
   const ws = h.textContent.trim().split(' '); h.textContent = '';
   ws.forEach((w, i) => { if (i) h.append(' '); const o = d.createElement('span'), n = d.createElement('i'); o.className = 'w'; o.style.setProperty('--n', i); n.textContent = w; o.append(n); h.append(o); });
   card.classList.add('intro'); }
-const MSG = { name: 'Please enter your name.', email: 'Please enter a valid email address.', phone: 'That phone number is too long.', message: 'Please write your message.', consent: 'Please tick the consent box.' };
+const MSG = { name: 'Please enter your name.', email: 'Please enter a valid email address.', country: 'Please choose your country.', phone: 'Please check your mobile number (digits only, country code optional).', message: 'Please write your message.', consent: 'Please tick the consent box.' };
 
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
