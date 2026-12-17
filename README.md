@@ -57,6 +57,6 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 
 ### 2026-12-17: events pages (branch `events-page`, not on `main` yet)
 - New pages `events.html` and `crypto-and-your-family.html` (first free online workshop, 4 February 2027, registration on Humanitix). "Events" added to the footer and to the "Work with us" menu; sitemap and `llms.txt` updated.
-- Poster files: `event-crypto-and-your-family-v2.webp` and `event-crypto-and-your-family-og-v2.jpg` (same artwork as the Humanitix banner).
+- Poster files: `event-crypto-and-your-family-v3.webp` and `event-crypto-and-your-family-og-v3.jpg` (same artwork as the Humanitix banner).
 - Publish only after the Humanitix event is published: until then the registration buttons point to a draft.
 - Rollback: before merge, delete the branch; after merge, `git revert` the merge commit.
