@@ -51,3 +51,14 @@ for f in list(root.glob('*.html')) + list(root.glob('*.js')) + [root / 'llms.txt
 for n in __import__('closing').PAGES:
     if (__import__('closing').BLOCK) not in (root / (n + '.html')).read_text(): funnel.append((n, 'closing block differs from tools/closing.py'))
 print('funnel errors:', len(funnel)); [print(e) for e in funnel]
+
+# Blog bylines: Olga and Julian are pen names, so any article carrying their byline must disclose it
+# and must not describe them as a Person in structured data.
+pen = []
+for k, v in pages.items():
+    s = v.read_text()
+    for name in ('Olga Kristiansen-Williams', 'Julian Conti'):
+        if re.search(r'class="art-meta">[^<]*By ' + name, s):
+            if name + ' is an editorial pen name of Borghi Consulting' not in s: pen.append((k, name, 'pen-name line missing'))
+            if re.search(r'"@type": ?"Person",[^}]*"name": ?"' + name, s): pen.append((k, name, 'Person schema not allowed'))
+print('byline errors:', len(pen)); [print(e) for e in pen]
