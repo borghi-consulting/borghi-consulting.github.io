@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-16T18:16:49.907Z",
+  "updated": "2026-12-17T19:13:51.336Z",
   "videos": [
+    {
+      "id": "DFhDnd6XJi8",
+      "title": "Where Did That Answer Come From?",
+      "date": 1797517724,
+      "url": "https://www.youtube.com/watch?v=DFhDnd6XJi8",
+      "thumb": "https://i.ytimg.com/vi/DFhDnd6XJi8/mqdefault.jpg"
+    },
     {
       "id": "585Mv0ra7_U",
       "title": "Who's on the Other Side of Your Swap?",
@@ -35,13 +42,6 @@
       "date": 1795848988,
       "url": "https://www.youtube.com/watch?v=Ju8dzZRjwhQ",
       "thumb": "https://i.ytimg.com/vi/Ju8dzZRjwhQ/mqdefault.jpg"
-    },
-    {
-      "id": "4SmT_zfO70s",
-      "title": "Can You Get It Back, and How Fast?",
-      "date": 1795485127,
-      "url": "https://www.youtube.com/watch?v=4SmT_zfO70s",
-      "thumb": "https://i.ytimg.com/vi/4SmT_zfO70s/mqdefault.jpg"
     }
   ]
 }
