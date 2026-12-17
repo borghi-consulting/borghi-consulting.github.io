@@ -50,3 +50,7 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 - Cause of the "i" only on FLOW Block: `terms.js` marks a term only on its first mention per page, and the Hive Black Zone™ was not in its list.
 - Fix: Hive Black Zone™ added to `terms.js` (same text as the glossary); `data-tm-all` on the zones list and on both five-block diagrams (every name gets its "i"); Block names inside zone sentences are left plain (`notm`). `terms.js` cache-bust `20261214b` on 16 pages.
 - Rollback: branch `backup-main-2026-12-14-pre-nav-fixes` or revert this commit.
+
+### 2026-12-17: founders order in photos
+- Names on the site read "Alessandro & Giulia"; two images showed Giulia first. `about.html` hero now uses `about-founders-v2.webp` (same two portraits, halves swapped: Alessandro left). The joint photo on the home page is unchanged (not mirrored); its caption and bee icons now read Giulia then Alessandro.
+- Rollback: `git revert` this commit.
