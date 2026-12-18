@@ -307,10 +307,17 @@
 .ev-poster{position:relative;z-index:1;display:block;margin:2rem 0 0;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14)}
 .ev-poster img{display:block;width:100%;height:auto}
 .ev-cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.8rem}
-.ev-times{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin:2.5rem 0 0}
-.ev-times div{padding:1.1rem 1.2rem;border-radius:var(--r-md);background:#fff}
-.ev-times dt{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azure-ink)}
-.ev-times dd{margin:.3rem 0 0;font-family:var(--f-display);font-size:1.8rem;line-height:1}
+.ev-times{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin:2.5rem 0 0;padding:0;list-style:none}
+.ev-times li{margin:0}
+.ev-times a{display:block;height:100%;padding:1.1rem 1.2rem;border-radius:var(--r-md);background:#fff;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ev-times a:hover,.ev-times a:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(17,17,17,.14)}
+.ev-times span{display:block;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azure-ink)}
+.ev-times b{display:block;margin:.3rem 0 0;font-family:var(--f-display);font-weight:400;font-size:1.8rem;line-height:1}
+.ev-pick{position:relative;z-index:1;margin:1.8rem 0 0;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.ev-times.ev-top{position:relative;z-index:1;margin-top:.7rem}
+.ev-times.ev-top a{padding:.8rem 1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff}
+.ev-times.ev-top span{color:var(--azure)}
+.ev-times.ev-top b{font-size:1.5rem}
 .ev-list{margin:2.5rem 0 0;padding:0;list-style:none}
 .ev-list li{margin:0 0 2.5rem}
 .ev-list .ev-poster{margin:0;box-shadow:0 18px 40px rgba(17,17,17,.18)}
@@ -335,9 +342,11 @@
       <p class="crumbs ab-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="events">Events</a> / <span aria-current="page">Crypto and Your Family</span></p>
       <p class="hero-eyebrow">Free online workshop</p>
       <h1 id="hero-t">CRYPTO AND <span>YOUR FAMILY</span></h1>
-      <p class="hero-tag">Thursday 4 February 2027 · <span>4:30 PM Perth time</span></p>
+      <p class="hero-tag">Thursday 4 February 2027 · <span>4:30 PM Perth time (Australia)</span></p>
       <p class="hero-body">Start right, structure what you already hold, and protect it for your family. 45 minutes on Google Meet, 15 seats.</p>
     </div>
+    <p class="ev-pick">Pick your city and reserve</p>
+    <ul class="ev-times ev-top"><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Perth</span><b>4:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Brisbane</span><b>6:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Adelaide</span><b>7:00 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Sydney / Melbourne</span><b>7:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Auckland</span><b>9:30 PM</b></a></li></ul>
     <div class="ev-cta" data-end="2027-02-04T17:15:00+08:00"><a class="pill y" href="https://events.humanitix.com/crypto-and-your-family">Reserve your free seat</a></div>
     <figure class="ev-poster"><img src="event-crypto-and-your-family-v3.webp" width="1456" height="728" alt="Crypto and Your Family: free online workshop with Alessandro Borghi and Giulia D’Agostino, Thursday 4 February 2027, 4:30 PM Perth time"></figure>
   </div>
@@ -348,8 +357,8 @@
   <p class="lede">Most people in crypto do not lack information. They lack structure. In 45 minutes you see where your family stands, and you leave knowing what to do next. Plain language, no hype, no tips.</p>
   <ul class="lede">
     <li>A clear answer to “who can actually reach this if I can’t?”</li>
-    <li>A 3-point self-check: access, structure, records</li>
-    <li>A one-page family map template to fill in at home</li>
+    <li>Your 3-point check: access, structure, records</li>
+    <li>The Workshop Guide (PDF), yours to keep: the 3-gap checklist, the one-page family map and a first-steps action list</li>
     <li>A simple way to start, or to restructure what you already hold, with the Hive Block Strategy™</li>
     <li>Your own questions answered</li>
   </ul>
@@ -365,16 +374,13 @@
     <li><strong>Your questions:</strong> open Q&amp;A with Alessandro and Giulia</li>
     <li><strong>Your next step:</strong> the free 30-minute call and the Quick Check</li>
   </ul>
-  <dl class="ev-times">
-    <div><dt>Perth</dt><dd>4:30 PM</dd></div><div><dt>Brisbane</dt><dd>6:30 PM</dd></div><div><dt>Adelaide</dt><dd>7:00 PM</dd></div><div><dt>Sydney / Melbourne</dt><dd>7:30 PM</dd></div><div><dt>Auckland</dt><dd>9:30 PM</dd></div>
-  </dl>
+  <ul class="ev-times"><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Perth</span><b>4:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Brisbane</span><b>6:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Adelaide</span><b>7:00 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Sydney / Melbourne</span><b>7:30 PM</b></a></li><li><a href="https://events.humanitix.com/crypto-and-your-family"><span>Auckland</span><b>9:30 PM</b></a></li></ul>
 </div></section>
 
 <section class="sheet s-light" aria-labelledby="who-t"><div class="wrapx">
   <h2 class="h-xl" id="who-t">Who it is <em>for</em></h2>
   <p class="lede">People starting with crypto or already holding some, families, business owners, and the accountants, lawyers and advisers who support them. No prior knowledge needed.</p>
-  <p class="lede"><strong>What it is not:</strong> no asset names, no tips, no recommendations.</p>
-  <p class="lede"><strong>After the session:</strong> you receive the one-page map template by email, and you can book a free 30-minute call if you want to go further.</p>
+  <p class="lede"><strong>After the session:</strong> you receive the Workshop Guide (PDF) by email, and you can book a free 30-minute call if you want to go further.</p>
   <p class="lede">Your hosts are Alessandro Borghi and Giulia D’Agostino, co-founders of Uncrypto The Crypto™ by Borghi Consulting™. Small group on purpose: 15 seats, so everyone can ask questions. The joining link arrives by email after you register.</p>
   <div class="ev-cta" data-end="2027-02-04T17:15:00+08:00"><a class="pill y" href="https://events.humanitix.com/crypto-and-your-family">Reserve your free seat</a></div>
   <p class="updated">Education only. This session is not financial, legal or tax advice, and nothing in it is a recommendation about any asset.</p>
