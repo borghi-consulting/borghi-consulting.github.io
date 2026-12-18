@@ -58,3 +58,7 @@ https://:version.:project.:subdomain.workers.dev/*
 
 /forms.css
   Cache-Control: public, max-age=31536000, immutable
+
+# The search index is rebuilt by a bot on every page change: five minutes of cache, then a background refresh.
+/search-index.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600

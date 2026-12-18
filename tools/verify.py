@@ -20,6 +20,8 @@ def resolve(u, cur):
         if p.endswith('.html'): errs.append((cur, u, 'still .html')); return
         name = p
     if name not in pages: errs.append((cur, u, 'missing page')); return
+    # Glossary term ids (#term-...) are generated in the browser from glossary.html's data, so they are not in the HTML.
+    if name == 'glossary' and frag and frag.startswith('#term-'): return
     if frag and len(frag) > 1 and frag[1:] not in ids[name]: errs.append((cur, u, 'missing anchor'))
 for k, v in pages.items():
     s = v.read_text()
@@ -62,3 +64,40 @@ for k, v in pages.items():
             if name + ' is an editorial pen name of Borghi Consulting' not in s: pen.append((k, name, 'pen-name line missing'))
             if re.search(r'"@type": ?"Person",[^}]*"name": ?"' + name, s): pen.append((k, name, 'Person schema not allowed'))
 print('byline errors:', len(pen)); [print(e) for e in pen]
+
+# Head and asset rules for every page. services_pricing.html is deliberately private: noindex, not linked, not in the sitemap
+# (prices are parked, see the project note of 14 Dec 2026). Do not "fix" it with a canonical, a link or a sitemap entry.
+head = []
+private = {'services_pricing'}
+sitemap = (root / 'sitemap.xml').read_text()
+titles = {}
+for k, v in pages.items():
+    s = v.read_text()
+    robots = re.search(r'<meta name="robots" content="([^"]*)"', s)
+    noindex = bool(robots and 'noindex' in robots.group(1))
+    t = re.search(r'<title>(.*?)</title>', s, re.S)
+    if not t: head.append((k, 'no title'))
+    elif t.group(1).strip() in titles: head.append((k, 'duplicate title with', titles[t.group(1).strip()]))
+    else: titles[t.group(1).strip()] = k
+    if not re.search(r'<meta name="description" content="[^"]+"', s): head.append((k, 'no meta description'))
+    if not re.search(r'<html[^>]*\blang="en"', s): head.append((k, 'html lang is not en'))
+    for img in re.findall(r'<img\b[^>]*>', s):
+        if not re.search(r'\balt="', img): head.append((k, 'img without alt', img[:60]))
+    if k in private:
+        if not noindex: head.append((k, 'must stay noindex'))
+        if '/' + k in sitemap or k + '.html' in sitemap: head.append((k, 'must stay out of the sitemap'))
+        for o, ov in pages.items():
+            if o != k and re.search(r'href="/?' + k + r'(\.html)?["#?]', ov.read_text()): head.append((o, 'links to private page', k))
+        continue
+    if noindex: continue
+    if not re.search(r'<link rel="canonical" href="https://borghiconsulting\.com[^"]*"', s): head.append((k, 'no canonical'))
+    for p in ('og:title', 'og:description', 'og:image', 'og:url'):
+        if 'property="%s"' % p not in s: head.append((k, 'missing', p))
+    for p in ('twitter:card', 'twitter:image', 'twitter:title', 'twitter:description'):
+        if 'name="%s"' % p not in s: head.append((k, 'missing', p))
+print('head errors:', len(head)); [print(e) for e in head]
+
+# Exit code: lets a CI job fail (or warn) when anything above is wrong.
+total = len(errs) + len(funnel) + len(pen) + len(head)
+print('TOTAL problems:', total)
+sys.exit(1 if total else 0)

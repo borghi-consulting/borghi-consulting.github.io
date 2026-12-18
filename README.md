@@ -54,3 +54,13 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 ### 2026-12-17: founders order in photos
 - Names on the site read "Alessandro & Giulia"; two images showed Giulia first. `about.html` hero now uses `about-founders-v2.webp` (same two portraits, halves swapped: Alessandro left). The joint photo on the home page is unchanged (not mirrored); its caption and bee icons now read Giulia then Alessandro.
 - Rollback: `git revert` this commit.
+
+### 2026-12-19: audit follow-up (cache, social tags, CI)
+- Source: external audit of 19 Dec 2026, checked point by point against the files before acting. Dropped on purpose: SearchAction (Google removed the sitelinks search box on 21 Nov 2024); a canonical/OG on `404.html` (it is `noindex` by design); any change to `services_pricing.html` (it stays `noindex`, unlinked and out of the sitemap, prices are parked).
+- `_headers`: `/search-index.json` now has `max-age=300, stale-while-revalidate=3600`. The file was already revalidated with ETag (304), so the gain is one skipped round trip per visit.
+- `ask-hive.js`: fetch uses the normal HTTP cache (was `cache: 'no-cache'`). Versions bumped: `ask-hive.js?v=20261219a` (in `site-nav.js`) and `site-nav.js?v=20261219a` (every page).
+- Twitter card tags added to `check.html` and `contact.html`; `twitter:title` and `twitter:description` added to `scenarios.html`, `collection.html`, `insights.html`.
+- `tools/verify.py`: glossary `#term-` anchors are no longer reported (ids are generated in the browser); new head checks (title, description, lang, canonical, Open Graph, Twitter card, img alt); guard rule for `services_pricing`; exit code 1 on any problem.
+- New workflow `.github/workflows/verify-site.yml`: runs `verify.py` on push, pull request and manually. Warn-only for now (`continue-on-error: true`); remove that line to make it blocking.
+- Not done (optional, not asked): font preloads, `fetchpriority`/lazy images, `color-scheme`, apple-touch-icon 180x180 (needs the logo source).
+- Rollback: tag `backup-2026-12-19-pre-audit` = branch state before this change. `git revert <commit>`, or restore the single files from the tag.

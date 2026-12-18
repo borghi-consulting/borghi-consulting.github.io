@@ -1,0 +1,26 @@
+name: Verify the site
+
+# Runs tools/verify.py on every push and pull request: links and anchors, one H1, JSON-LD, closing block,
+# funnel rule, byline rule, and the head checks (title, description, canonical, Open Graph, Twitter card,
+# img alt). It also guards the private pricing page: services_pricing must stay noindex, unlinked and out of the sitemap.
+#
+# WARN-ONLY until the first clean week: the job is allowed to fail without blocking anything.
+# To make it blocking, delete the line "continue-on-error: true" below.
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', '*.js', '*.json', 'sitemap.xml', 'llms.txt', 'tools/verify.py', 'tools/closing.py', '.github/workflows/verify-site.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/verify.py .
