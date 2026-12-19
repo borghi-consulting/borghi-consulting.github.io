@@ -74,6 +74,12 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 - New `/.well-known/security.txt` (RFC 9116): contact admin@borghiconsulting.com, Expires 2027-12-19. Renew the Expires line every year (calendar reminder).
 - Rollback: branch `backup-main-2026-12-19-pre-phase1b` = `main` before this change; `git revert <commit>`.
 
+### 2026-12-19: review added (Alan Quinton, Google)
+- `index.html`: new first card in `#rv-rail`, Google, 5 stars, text copied in full from the Google Business Profile (Reviews panel, read 19 Dec 2026, posted that day). Label "Client" per the standing rule; whether he is a client is not stated in the review, to confirm. The profile now shows 4 reviews (Alan Quinton, Sonia, Giulia Palombi, Dave Kitchen), still 5.0. Badge "5.0 on Google" unchanged. `verify.py`: 0 problems.
+- Routine: when the profile shows "new review", add one card at the start of `#rv-rail` with the same markup; Facebook reviews at facebook.com/uncryptothecrypto/reviews.
+- Still OPEN: "Paul H." labelled Google is not on the profile.
+- Rollback: `git revert <commit>`.
+
 ### 2026-12-19: home, reviews moved up and a second Quick Check button (branch `home-front-door-2026-12-19`, not on `main` until approved)
 - Why (Clarity, 30 days): on mobile half of the visitors left before a quarter of the page; reviews sat at screen 11.5 of 17.5 and the second Quick Check button at screen 14.9. Option A of the 19 Dec flow: keep every section, change only the order and add one button.
 - `index.html`: section `#reviews` moved from after Hive Block Strategy to right after `#what-is` and before `#solved` (From problem to structure), keeping its light background; `#solved` changed from light to white so the colour alternation still holds (white, light, white, black, white, azure, black, light); new button `Take the 2-minute Quick Check` under the reviews (`.rv-cta`). Section ids unchanged, so every `/#reviews`, `/#how`, `/#connect` link still works (they land on the new position).
