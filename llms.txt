@@ -15,6 +15,7 @@
 - [Naughty Seal](https://borghiconsulting.com/collection): an NFT collection of cartoon seals created by Borghi Consulting™ on Ethereum, with an explanation of what an NFT is, each seal's story and traits; collection page on OpenSea: https://opensea.io/collection/naughty-seal
 - [About](https://borghiconsulting.com/about): why we exist and who we are
 - [Blog](https://borghiconsulting.com/insights): articles and the latest posts from The Hive5 Dispatch Chronicle Edition™ newsletter
+- [What is a stablecoin, and what can go wrong?](https://borghiconsulting.com/what-is-a-stablecoin-and-what-can-go-wrong): what a stablecoin is, the three ways stablecoins try to stay stable, what can go wrong according to the RBA, and the questions to ask.
 - [What should you check before using a crypto exchange?](https://borghiconsulting.com/what-should-you-check-before-using-a-crypto-exchange): the checks to make before using a crypto exchange in Australia: AUSTRAC registration, ASIC licensing, custody, withdrawals, fees and account safety.
 - [How can you tell if a crypto offer is a scam?](https://borghiconsulting.com/how-can-you-tell-if-a-crypto-offer-is-a-scam): the warning signs of crypto scams in Australia, the three registers to check and what to do if you have already paid.
 - [Why would a bank block a payment to a crypto exchange?](https://borghiconsulting.com/why-would-a-bank-block-a-payment-to-a-crypto-exchange): why Australian banks decline, hold or cap some payments to crypto exchanges, and what to check before trying again.

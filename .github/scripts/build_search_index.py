@@ -14,6 +14,7 @@ PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: 
     'why-would-a-bank-block-a-payment-to-a-crypto-exchange.html': 'Article: bank blocks on crypto payments',
     'how-can-you-tell-if-a-crypto-offer-is-a-scam.html': 'Article: spotting a crypto scam',
     'what-should-you-check-before-using-a-crypto-exchange.html': 'Article: checking a crypto exchange',
+    'what-is-a-stablecoin-and-what-can-go-wrong.html': 'Article: stablecoins',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
 def url(page):  # clean URLs: about.html -> about, index.html -> /
