@@ -119,3 +119,11 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - `/check` (WebPage) and `/contact` (ContactPage) now carry JSON-LD linked to the home `#website` and `#org` nodes. Both stay `index,follow`; the visible intro already exists in the static HTML.
 - `services_pricing.html` (not in the sitemap) still has a 61-character title; left as is.
 - Rollback: branch `backup-main-2026-12-19-pre-titles` (main before this change), or revert the merge commit.
+
+## 2026-12-19 Interactive workshop guide (`/workshop-guide`)
+- Replaces the static 4-page PDF as the main deliverable: a working page the attendee opens from the link in the post-workshop email. Part 1 who holds the keys (holdings table: where it sits, which Block, why), Part 2 the three gaps (12 ticks, live result), Part 3 Hive Flow Routes in the attendee's own words, Part 4 family map, Part 5 first steps with dates, Part 6 build the guide, then Save as PDF (browser print, no library), plus links to the Quick Check and the two booking pages.
+- Files: `workshop-guide.html`, `workshop-guide.css`, `workshop-guide.js`. `noindex,nofollow`, not in the sitemap, not linked from any page, not in the search index (whitelist) or IndexNow (sitemap only). It is a soft gate: nothing confidential on it.
+- Privacy: no network calls. Answers live in the browser's localStorage and nowhere else. A field that looks like a seed phrase (12 or more short lowercase words) is refused and cleared. "Clear everything" wipes the device copy.
+- Tested headless at 390 and 1440 px: no overflow, persistence after reload, seed guard, composed PDF (3 pages A4), no console errors.
+- The static PDF (`workshop/`, branch `events-page`) is kept as a fallback.
+- Rollback: delete the three files.

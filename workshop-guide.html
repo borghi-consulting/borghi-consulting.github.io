@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Crypto and Your Family Workshop Guide | Uncrypto The Crypto™</title>
+<meta name="description" content="Your interactive workshop guide. Fill it in, tick the boxes, and save your own copy as a PDF. Everything stays on your device.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F5F7FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,6 75,6 100,50 75,94 25,94 0,50' fill='%23FFD100'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="workshop-guide.css?v=20261219a">
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="/" aria-label="Uncrypto The Crypto™, home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a>
+  <span class="saved" id="saved" aria-live="polite">Saved on this device</span>
+</header>
+<div class="bar" role="progressbar" aria-label="Guide completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+
+<main id="main" class="wrap">
+<div id="form">
+
+  <section class="intro">
+    <p class="sec">Crypto and Your Family · Workshop Guide</p>
+    <h1>Your guide, made by you</h1>
+    <p class="lead">This is the working page that goes with the workshop. Answer the questions, tick the boxes and fill in your map. At the end the page builds your own guide, and you choose whether to save it as a PDF.</p>
+    <p class="private"><b>Private by design.</b> What you write stays on this device, in this browser. It is not sent to us or to anyone else. If you come back on the same device, your answers will still be here.</p>
+    <label class="fl" for="name">Your name, for the front page of your guide</label>
+    <input class="f" id="name" data-k="name" autocomplete="name" maxlength="80">
+    <p class="warn" id="warn" role="alert" hidden>That looks like a seed phrase, so it was not saved. A seed phrase, a password or a private key never goes into this guide or any other page. Write only where something is kept.</p>
+  </section>
+
+  <section id="s1" class="blk">
+    <p class="sec">Part 1</p>
+    <h2>Who holds the keys</h2>
+    <p>Every crypto holding sits in one of two places. In an exchange account, the platform holds the keys and you hold a login. In your own wallet, you hold the keys yourself, and the seed phrase is the only way back in. Neither is wrong. What matters is that you know which is which, and that you chose it on purpose.</p>
+    <p>List what you hold, one line each. Leave out amounts. Choose where it sits, and, if you already know, which Block it belongs to.</p>
+    <details class="legend"><summary>What the Blocks are, in one line each</summary>
+      <ul>
+        <li><b>SEED Block™</b> is the base of value. Stablecoins, the reserve.</li>
+        <li><b>CORE Block™</b> is conviction. Proven coins held for years.</li>
+        <li><b>YIELD Block™</b> is the coins that work in place, such as staked Ethereum.</li>
+        <li><b>INNOVATION Block™</b> is measured bets. Newer projects, kept small, with a written reason to enter and to leave.</li>
+        <li><b>FLOW Block™</b> is capital in motion between the four others. It holds nothing for long.</li>
+      </ul>
+      <p class="small">The Blocks organise a wallet. They are not accounts, products or places to deposit money.</p>
+    </details>
+    <div id="hold" class="rows"></div>
+    <button class="btn ghost" type="button" id="addrow">Add a holding</button>
+  </section>
+
+  <section id="s2" class="blk">
+    <p class="sec">Part 2</p>
+    <h2>The three gaps</h2>
+    <p>Tick only what is already true today. Be honest rather than generous. Every empty box is a gap worth closing.</p>
+    <div id="gaps"></div>
+    <div class="note" id="score" aria-live="polite"></div>
+  </section>
+
+  <section id="s3" class="blk">
+    <p class="sec">Part 3</p>
+    <h2>Where capital goes, in your own words</h2>
+    <p>In the Hive Block Strategy™, what happens when a holding reaches a level is decided in advance, so it is not decided in a hurry. The routes below are the ones we showed in the workshop. This is a mapping exercise about how you think, not an instruction for any coin.</p>
+    <fieldset class="chk"><legend>When part of a holding is taken out at a target, which routes do you want to understand better</legend>
+      <div id="routes-gain"></div>
+    </fieldset>
+    <fieldset class="chk"><legend>When risk is reduced at a line, which routes do you want to understand better</legend>
+      <div id="routes-risk"></div>
+    </fieldset>
+    <label class="fl" for="rule">One rule, in a sentence, that you would like to decide before the market moves</label>
+    <textarea class="f" id="rule" data-k="rule" maxlength="400" rows="3"></textarea>
+  </section>
+
+  <section id="s4" class="blk">
+    <p class="sec">Part 4</p>
+    <h2>Your family map</h2>
+    <p>The map tells your family what exists and where to look. It contains no secrets. Write only locations and names.</p>
+    <label class="fl" for="m_trusted">The person who knows this map exists</label>
+    <input class="f" id="m_trusted" data-k="map.trusted" maxlength="120">
+    <label class="fl" for="m_helper">The person who can help them with the technical side</label>
+    <input class="f" id="m_helper" data-k="map.helper" maxlength="120">
+    <label class="fl" for="m_page">Where the written page is kept</label>
+    <input class="f" id="m_page" data-k="map.page" maxlength="160">
+    <label class="fl" for="m_seed">Where the seed phrase backup is kept, as a location only</label>
+    <input class="f" id="m_seed" data-k="map.seed" maxlength="160">
+    <label class="fl" for="m_review">When you will review this map</label>
+    <input class="f" id="m_review" data-k="map.review" type="date">
+  </section>
+
+  <section id="s5" class="blk">
+    <p class="sec">Part 5</p>
+    <h2>Your first steps</h2>
+    <p>Small steps, in this order. Tick each one when it is done, and add a date if it helps.</p>
+    <div id="steps"></div>
+  </section>
+
+  <section id="s6" class="blk final">
+    <p class="sec">Part 6</p>
+    <h2>Build your guide</h2>
+    <p>The page puts your answers together into one document. You can read it here first. Saving it is your choice.</p>
+    <div class="nav">
+      <button class="btn" type="button" id="build">Build my guide</button>
+      <button class="btn ghost" type="button" id="reset">Clear everything</button>
+    </div>
+  </section>
+
+</div>
+
+<section id="out" hidden>
+  <div class="nav noprint">
+    <button class="btn" type="button" id="print">Save as PDF</button>
+    <button class="btn ghost" type="button" id="edit">Back to my answers</button>
+  </div>
+  <p class="small noprint">Save as PDF opens your browser's print window. Choose Save as PDF as the destination. On a phone, use Share and then Save to Files.</p>
+  <article id="doc" class="doc"></article>
+</section>
+</main>
+
+<footer>Educational information only, not financial, legal or tax advice. <a href="/terms_UtC">Terms</a> · <a href="/terms_UtC#privacy">Privacy Policy</a></footer>
+<script src="workshop-guide.js?v=20261219a" defer></script>
+</body>
+</html>
