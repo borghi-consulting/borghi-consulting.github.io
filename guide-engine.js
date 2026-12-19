@@ -315,6 +315,7 @@
     function render() {
       var id = S.cur, L = screens(); if (L.indexOf(id) < 0) id = S.cur = 'welcome';
       var t = id.split(':')[0]; (R[t] || R.welcome)(id); progress();
+      var PART = { coin: 1, where: 1, work: 1, block: 1, why: 1, more: 1, gap: 2, routes: 3, rule: 3, fam: 4, accounts: 4, steps: 5 }; if (PART[t]) hooks.event('part' + PART[t]);
       if (id !== lastShown) { lastShown = id; W.classList.remove('enter'); void W.offsetWidth; W.classList.add('enter'); if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'smooth' }); } var hd = W.querySelector('h1,h2'); if (hd) { hd.setAttribute('tabindex', '-1'); }
     }
     render();

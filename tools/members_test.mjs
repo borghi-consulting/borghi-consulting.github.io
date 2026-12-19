@@ -52,8 +52,11 @@ const tokenE = await makeToken(env.MEMBERS_SECRET, k, Date.now(), 'alice@example
 await ok('started and completed are recorded once and sent to HBM with the email', async () => {
   assert.equal((await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'started' } })).s, 200);
   await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'started' } });
+  assert.equal((await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'part2' } })).s, 200);
+  await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'part2' } });
+  assert.equal((await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'part9' } })).s, 400);
   await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'completed' } });
-  assert.deepEqual(sent.map(x => x.body.event), ['started', 'completed']);
+  assert.deepEqual(sent.map(x => x.body.event), ['started', 'part2', 'completed']);
   assert.equal(sent[0].body.email, 'alice@example.com'); assert.equal(sent[0].key, 'k1'); assert.equal(sent[0].body.source, 'workshop-guide');
   assert.equal((await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: cookieE, body: { type: 'bogus' } })).s, 400);
 });

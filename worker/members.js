@@ -138,7 +138,7 @@ export async function handle(request, env, url) {
     return json(200, { ok: true, code });
   }
 
-  // Progress events: 'started' when the member begins the guide, 'completed' when the last screen is reached.
+  // Progress events: 'started' when the member begins the guide, 'part1'..'part5' when a part is first reached (shows where they stopped), 'completed' when the last screen is reached.
   const ev = p.match(/^\/api\/members\/(event|save)\/([a-z0-9-]{1,60})$/);
   if (ev && post) {
     const slug = ev[2];
@@ -146,7 +146,7 @@ export async function handle(request, env, url) {
     let d; try { const raw = await request.text(); if (raw.length > 40000) return json(413, { ok: false, error: 'size' }); d = JSON.parse(raw); } catch (e) { return json(400, { ok: false, error: 'json' }); }
     if (await limited(env, request, 120, 'save')) return json(429, { ok: false, error: 'slow' });
     if (ev[1] === 'event') {
-      if (d.type !== 'started' && d.type !== 'completed') return json(400, { ok: false, error: 'type' });
+      if (!/^(started|completed|part[1-5])$/.test(String(d.type))) return json(400, { ok: false, error: 'type' });
       await noteEvent(env, s.key, s.rec, s.email, slug, d.type);
       return json(200, { ok: true });
     }
