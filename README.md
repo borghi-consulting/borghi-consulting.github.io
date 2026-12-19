@@ -74,6 +74,12 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 - New `/.well-known/security.txt` (RFC 9116): contact admin@borghiconsulting.com, Expires 2027-12-19. Renew the Expires line every year (calendar reminder).
 - Rollback: branch `backup-main-2026-12-19-pre-phase1b` = `main` before this change; `git revert <commit>`.
 
+### 2026-12-19: home, reviews moved up and a second Quick Check button (branch `home-front-door-2026-12-19`, not on `main` until approved)
+- Why (Clarity, 30 days): on mobile half of the visitors left before a quarter of the page; reviews sat at screen 11.5 of 17.5 and the second Quick Check button at screen 14.9. Option A of the 19 Dec flow: keep every section, change only the order and add one button.
+- `index.html`: section `#reviews` moved from after Hive Block Strategy to right after `#solved` (From problem to structure), background changed from light to white so the colour alternation still holds (white, light, white, black, white, azure, black, light); new button `Take the 2-minute Quick Check` under the reviews (`.rv-cta`). Section ids unchanged, so every `/#reviews`, `/#how`, `/#connect` link still works (they land on the new position).
+- Measure: Clarity funnels (Home > Services > Quick Check and the others) and the home scroll depth, two weeks after the merge, against the 30 days before (mobile 50% left by 25% of the page; Quick Check clicked on 4 of 83 home views).
+- Rollback: `git revert` the merge commit; branch `backup-main-2026-12-19-pre-phase1b` is `main` before this phase.
+
 ### 2026-12-19: workshop of 4 February 2027 ON HOLD pending OKX, and how to publish it from a phone
 Status (decided by Alessandro, 19 Dec). Nothing about the workshop is public. Online workshop "Crypto and Your Family", Thursday 4 February 2027, 4:30 pm Perth, Google Meet, 15 seats, free. It waits for an answer from OKX (one of the largest crypto exchanges). If OKX accepts the proposal in full, the workshop is run together with OKX: more seats and the OKX logo on the page and graphics. Until then the Humanitix event stays a draft and the site pages stay off `main`. Alessandro is away from 20 Dec to about 15 Jan with a phone only (no terminal, no commits). Everything below runs in a cloud Claude session started from the Claude app in the "Borghi Consulting | Web and Apps" project.
 
