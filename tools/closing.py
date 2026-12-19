@@ -5,7 +5,7 @@ import pathlib, re, sys
 
 PAGES = ['index', 'about', 'services', 'services_pricing', 'uncrypto_live_and_history', 'faq', 'tools',
          'collection', 'scenarios', 'insights', 'gain_loss_calculator',
-         'what-does-diversification-mean-in-crypto', 'how-is-crypto-taxed-in-australia', 'what-happens-to-your-crypto-if-something-happens-to-you', 'why-would-a-bank-block-a-payment-to-a-crypto-exchange', 'how-can-you-tell-if-a-crypto-offer-is-a-scam', 'glossary']
+         'what-does-diversification-mean-in-crypto', 'how-is-crypto-taxed-in-australia', 'what-happens-to-your-crypto-if-something-happens-to-you', 'why-would-a-bank-block-a-payment-to-a-crypto-exchange', 'how-can-you-tell-if-a-crypto-offer-is-a-scam', 'what-should-you-check-before-using-a-crypto-exchange', 'glossary']
 
 BLOCK = '''<!-- closing: edit in tools/closing.py -->
 <section class="nx" id="connect" aria-labelledby="connect-t"><div class="nx-in">
