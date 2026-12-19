@@ -39,13 +39,13 @@
         '<button type="button" class="btn" id="wnext"' + (opts.disabled ? ' disabled' : '') + '>' + esc(opts.next || 'Continue') + '</button></div>' + (opts.skip ? '<p class="skip"><button type="button" class="linkbtn" id="wskip">Skip this one</button></p>' : '');
     }
     function opts(list, sel, multi) {
-      return '<div class="opts" role="' + (multi ? 'group' : 'radiogroup') + '">' + list.map(function (o, i) {
+      return (multi ? '<p class="multi">Choose as many as you like</p>' : '') + '<div class="opts' + (multi ? ' mult' : '') + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + list.map(function (o, i) {
         var on = multi ? sel.indexOf(o.v) > -1 : sel === o.v;
         return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-i="' + i + '" role="' + (multi ? 'checkbox' : 'radio') + '" aria-checked="' + on + '"><b>' + esc(o.t) + '</b>' + (o.s ? '<span>' + esc(o.s) + '</span>' : '') + (o.tag ? '<em>' + esc(o.tag) + '</em>' : '') + '</button>';
       }).join('') + '</div>';
     }
     function chips(list, sel, multi) {
-      return '<div class="chips">' + list.map(function (t, i) {
+      return (multi ? '<p class="multi">Choose as many as you like</p>' : '') + '<div class="chips' + (multi ? ' mult' : '') + '">' + list.map(function (t, i) {
         var on = multi ? sel.indexOf(t) > -1 : sel === t;
         return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
       }).join('') + '</div>';
@@ -311,9 +311,11 @@
     $('edit').addEventListener('click', function () { $('out').hidden = true; W.hidden = false; $('bar').hidden = false; render(); });
     window.addEventListener('beforeprint', function () { if (!$('out').hidden) compose(); });
 
+    var lastShown = null;
     function render() {
       var id = S.cur, L = screens(); if (L.indexOf(id) < 0) id = S.cur = 'welcome';
-      var t = id.split(':')[0]; (R[t] || R.welcome)(id); progress(); var hd = W.querySelector('h1,h2'); if (hd) { hd.setAttribute('tabindex', '-1'); }
+      var t = id.split(':')[0]; (R[t] || R.welcome)(id); progress();
+      if (id !== lastShown) { lastShown = id; W.classList.remove('enter'); void W.offsetWidth; W.classList.add('enter'); if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'smooth' }); } var hd = W.querySelector('h1,h2'); if (hd) { hd.setAttribute('tabindex', '-1'); }
     }
     render();
     return { reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; } };
