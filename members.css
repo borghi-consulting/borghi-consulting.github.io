@@ -148,3 +148,4 @@ button.opt:hover{border-color:var(--ink)}
 @keyframes wizin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .bar i{transition:width .5s ease}
 @media (prefers-reduced-motion:reduce){.wiz.enter>*{animation:none}}
+.wiz .how{margin:.2rem 0 1rem;padding-left:1.2rem}.wiz .how li{margin:.3rem 0}

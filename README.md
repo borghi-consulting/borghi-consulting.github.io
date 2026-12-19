@@ -139,3 +139,6 @@ The first coin to Block map was a guess and is retired. Rules now follow the Ope
 
 ### 2026-12-19 (night) Members guide: multi-select cue and fades
 Screens that allow several answers now say Choose as many as you like, with tick boxes on cards and plus or tick marks on chips. Each new screen fades in (opacity and a small rise, staggered, off when reduced motion is set); taps on the same screen do not replay it. Files: guide-engine.js, members.css, members.html (assets ?v=20261219d). Rollback: revert this commit.
+
+### 2026-12-19 (night) Unlock path made explicit
+Guide final screen now lists the three steps (tick to keep answers, Get my full guide, finish the Quick Check and press Back to your guide). /check shows a banner when it is reached from the guide (code in the URL) and its done screen leads with Your Workshop Guide is unlocked plus the Back to your guide button. No change for visitors who do not come from the guide. Files: guide-engine.js, members.css, check.js (?v=20261219c), check.html, members.html (?v=20261219e). The workshop email with the members link is sent after the workshop; terms and privacy are the existing Terms and the Australian Privacy Act, no new legal line needed (owner decision). Open: HBM workshop drafts (the Quick Check draft is still generic).

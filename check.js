@@ -137,9 +137,10 @@ function done(book) {
   fill.style.width = '100%'; bar.setAttribute('aria-valuenow', 100);
   card.replaceChildren(...[el('p', { class: 'sec' }, 'Quick Check complete'),
     el('h1', { tabindex: '-1' }, "You're all set. Thanks for sharing."),
-    el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
+    GCODE ? el('p', { class: 'help' }, el('strong', null, 'Your Workshop Guide is unlocked.'), ' Press Back to your guide below, then Save as PDF. You can also come back any time: open your members link, sign in with your workshop email and the button is there.') : el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
+    GCODE ? el('p', null, el('a', { class: 'btn', href: '/members#done' }, 'Back to your guide')) : null,
+    GCODE ? el('p', { class: 'help' }, "We will also email you with the right next step, usually within a day.") : null,
     book ? el('p', null, el('strong', null, 'Your next step: a free 30-minute chat.')) : null, book ? links(BOOK, 'btn') : null,
-    GCODE ? el('p', { style: 'margin-top:1.4rem' }, el('a', { class: 'btn', href: '/members#done' }, 'Back to your guide')) : null,
     el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site'))].filter(Boolean));
   card.querySelector('h1').focus();
   if (book) offer();
@@ -182,3 +183,6 @@ d.addEventListener('keydown', e => {
 });
 
 render();
+
+// Coming from the guide: say plainly why this page is here and how to get back.
+if (GCODE) { const n = d.createElement('div'); n.setAttribute('style', 'margin:0 0 1rem;padding:.8rem 1rem;border-left:4px solid #FFD100;background:#FFFBE6;border-radius:6px;font-size:.95rem'); n.textContent = 'You are here to unlock your Workshop Guide. Answer the Quick Check, about two minutes. When you finish, press Back to your guide and your PDF is ready to save.'; card.insertBefore(n, card.firstChild); }
