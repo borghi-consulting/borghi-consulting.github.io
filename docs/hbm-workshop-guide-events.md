@@ -1,6 +1,6 @@
 # Workshop guide events for the Hive Beehive Manager (spec for the HBM project)
 
-Updated 2026-12-19 night with the owner's three levels. The members area sends one small JSON message to HBM at each moment below. Nothing is sent until the Worker secret `HBM_EVENTS_URL` exists (an Apps Script web app in the HBM project). `HBM_EVENTS_KEY` is a shared key sent in the header `x-bc-key`; HBM must refuse a request without it. Deliver the web app as a new, separate entry point: never add a scope to the HBM manifest (see the HBM rules).
+Updated 2026-12-19 night with the owner's three levels. The members area sends one small JSON message to HBM at each moment below. Nothing is sent until the Worker secret `HBM_EVENTS_URL` exists (an Apps Script web app in the HBM project). `HBM_EVENTS_KEY` is a shared key sent in the JSON body as field `key` (Apps Script cannot read headers); HBM refuses a request without it. Superseded where it differs by `docs/GAS - Workshop Guide Receiver.md` in the HBM repo (build 2026-12-19.115). Deliver the web app as a new, separate entry point: never add a scope to the HBM manifest (see the HBM rules).
 
 Payload (POST, JSON):
 

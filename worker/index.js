@@ -18,9 +18,9 @@ async function forward(action, body, extra) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith('/api/members/')) return members(request, env, url);
+    if (url.pathname.startsWith('/api/members/')) return members(request, env, url, ctx);
     const isContact = url.pathname === '/api/contact';
     if (url.pathname !== '/api/check' && !isContact) return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return json(405, { ok: false, error: 'method' });
@@ -62,7 +62,7 @@ export default {
 
     const res = await forward(env.FORM_ACTION || ACTION, body, { book: qualifies(a) });
     // A Quick Check done from the members area unlocks the guide PDF. Worker-only: nothing extra goes to Google or the Hive Manager.
-    if (res.status === 200 && data.gcode) { try { await markUnlocked(env, data.gcode); } catch (e) { console.log('unlock failed: ' + e.message); } }
+    if (res.status === 200 && data.gcode) { try { await markUnlocked(env, data.gcode, ctx); } catch (e) { console.log('unlock failed: ' + e.message); } }
     return res;
   }
 };

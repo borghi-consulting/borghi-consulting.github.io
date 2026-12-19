@@ -5,7 +5,7 @@
 //   m:<sha256 of the lowercase email>  ->  { n: first name, w: [workshop slugs], role: 'workshop', t: accepted-terms time, u: { slug: unlocked-at } }
 //   m:... also holds a: { slug: { at, d } } (the answers, only when the member agreed) and ev: { slug: { started, completed, quickcheck } } (times)
 //   c:<code>                           ->  { h: member hash, slug, e: email }   (Quick Check code, 30 days)
-// Events (started, completed, quickcheck) are also posted to HBM_EVENTS_URL when that Worker secret exists, with HBM_EVENTS_KEY as a shared key.
+// Events (started, part1..part5, completed, quickcheck) are also posted to HBM_EVENTS_URL when that Worker secret exists; HBM_EVENTS_KEY travels in the JSON body as field key.
 //   rl:<sha256 of ip>:<hour>           ->  attempt counter (1 hour)
 // The session is a signed cookie (HMAC-SHA256 with the MEMBERS_SECRET Worker secret), valid 30 days.
 // Roles: 'workshop' signs in with the email used to register. 'client' (later) will also carry a password hash in `p`;
@@ -58,29 +58,51 @@ const view = (rec) => ({
 });
 
 // One place that records an event on the member and tells the Hive Manager. A failure to tell HBM never blocks the member.
-async function noteEvent(env, key, rec, email, slug, event) {
+async function noteEvent(env, key, rec, email, slug, event, ctx) {
   const at = new Date().toISOString();
   rec.ev = { ...(rec.ev || {}) }; rec.ev[slug] = { ...(rec.ev[slug] || {}) };
   if (rec.ev[slug][event] && event !== 'quickcheck') return;
   rec.ev[slug][event] = at;
   await env.MEMBERS.put(key, JSON.stringify(rec));
-  if (!env.HBM_EVENTS_URL) return;
-  try {
-    await fetch(env.HBM_EVENTS_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-bc-key': env.HBM_EVENTS_KEY || '' },
-      body: JSON.stringify({ source: 'workshop-guide', workshop: slug, event, email, name: rec.n || '', at, role: rec.role || 'workshop' }), signal: AbortSignal.timeout(4000) });
-  } catch (e) { console.log('hbm event failed: ' + e.message); }
+  await tellHbm(env, { source: 'workshop-guide', workshop: slug, event, email, name: String(rec.n || '').trim().split(/\s+/)[0].slice(0, 60), at, role: 'workshop' }, ctx);
+}
+
+const HBM_EVENTS = /^(started|part[1-5]|completed|quickcheck)$/;
+// Server side only. The shared key travels in the JSON body (Apps Script cannot read headers) and is never logged or returned.
+// Fire and forget: ctx.waitUntil when the platform gives one, with two short retries on a network error, busy or server_error.
+function tellHbm(env, p, ctx) {
+  if (!env.HBM_EVENTS_URL || !env.HBM_EVENTS_KEY) { console.log('hbm events: config error, HBM_EVENTS_URL or HBM_EVENTS_KEY is not set'); return; }
+  if (!HBM_EVENTS.test(p.event) || !/^[a-z0-9-]{1,60}$/.test(p.workshop) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.email || ''))) { console.log('hbm events: payload not sent (event, workshop or email invalid)'); return; }
+  const body = JSON.stringify({ key: env.HBM_EVENTS_KEY, ...p });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const run = async () => {
+    const gap = Number(env.HBM_RETRY_MS ?? 700);
+    for (let i = 0; i < 3; i++) {
+      let retry = false;
+      try {
+        const r = await fetch(env.HBM_EVENTS_URL, { method: 'POST', redirect: 'follow', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(8000) });
+        let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
+        if (j && j.ok === true) return;
+        if (j && (j.error === 'busy' || j.error === 'server_error')) retry = true;
+        else { console.log('hbm events: not accepted' + (j && j.error ? ' (' + j.error + (j.detail ? ': ' + j.detail : '') + ')' : '') + (j && j.error === 'refused' ? ', CONFIG ERROR: check HBM_EVENTS_KEY' : '')); return; }
+      } catch (e) { retry = true; console.log('hbm events: network error'); }
+      if (retry && i < 2) await wait(gap * (i + 1)); else return;
+    }
+  };
+  const done = run().catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(done); else return done;
 }
 
 // Quick Check hook, called by the Worker after Google took a Quick Check submission that carried a guide code.
 // It never changes what is sent to Google or to the Hive Manager: it only marks the PDF as unlocked.
-export async function markUnlocked(env, code) {
+export async function markUnlocked(env, code, ctx) {
   if (!env.MEMBERS || !/^[0-9a-f]{24}$/.test(String(code || ''))) return false;
   const c = await env.MEMBERS.get('c:' + code, 'json');
   if (!c) return false;
   const rec = await env.MEMBERS.get(c.h, 'json');
   if (!rec) return false;
   rec.u = { ...(rec.u || {}), [c.slug]: new Date().toISOString() };
-  await noteEvent(env, c.h, rec, c.e || '', c.slug, 'quickcheck');
+  await noteEvent(env, c.h, rec, c.e || '', c.slug, 'quickcheck', ctx);
   return true;
 }
 
@@ -93,7 +115,7 @@ async function limited(env, request, max, scope) {
   return false;
 }
 
-export async function handle(request, env, url) {
+export async function handle(request, env, url, ctx) {
   const p = url.pathname.replace(/\/$/, '');
   if (!env.MEMBERS || !env.MEMBERS_SECRET) return json(503, { ok: false, error: 'setup' });
   const post = request.method === 'POST';
@@ -147,7 +169,7 @@ export async function handle(request, env, url) {
     if (await limited(env, request, 120, 'save')) return json(429, { ok: false, error: 'slow' });
     if (ev[1] === 'event') {
       if (!/^(started|completed|part[1-5])$/.test(String(d.type))) return json(400, { ok: false, error: 'type' });
-      await noteEvent(env, s.key, s.rec, s.email, slug, d.type);
+      await noteEvent(env, s.key, s.rec, s.email, slug, d.type, ctx);
       return json(200, { ok: true });
     }
     // save: only with the member's explicit consent, and only a plain object of answers
