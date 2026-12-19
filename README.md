@@ -64,3 +64,7 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 - New workflow `.github/workflows/verify-site.yml`: runs `verify.py` on push, pull request and manually. Warn-only for now (`continue-on-error: true`); remove that line to make it blocking.
 - Not done (optional, not asked): font preloads, `fetchpriority`/lazy images, `color-scheme`, apple-touch-icon 180x180 (needs the logo source).
 - Rollback: tag `backup-2026-12-19-pre-audit` = branch state before this change. `git revert <commit>`, or restore the single files from the tag.
+
+### 2026-12-19: home meta description
+- `index.html`: the description repeated "Take the 2-minute Quick Check" twice (198 characters). The repeat is removed; nothing else in the sentence changed (wording is the owner's).
+- Rollback: `git revert <commit>`; branch `backup-main-2026-12-19-pre-phase1-2` = `main` before this change.
