@@ -7,6 +7,11 @@ const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar
 const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
 const STORE = 'bc-check';
 let answers = {}, step = -1, started = Date.now(), sending = false;
+// Funnel events for Microsoft Clarity. site-nav.js loads Clarity only after the visitor's Statistics opt-in, so without it
+// window.clarity does not exist and nothing is sent. Names carry no answers: only the step reached and the outcome.
+const track = n => { try { if (typeof window.clarity === 'function') window.clarity('event', n); } catch (e) {} };
+const tag = (k, v) => { try { if (typeof window.clarity === 'function') window.clarity('set', k, v); } catch (e) {} };
+const reached = new Set();
 try { const s = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (s) { answers = s.answers; step = s.step; } } catch (e) {}
 
 const keys = () => answers.profile ? path(answers.profile).keys : ['profile', 'home'];
@@ -38,7 +43,7 @@ function intro() {
   return [el('p', { class: 'sec' }, 'Make Crypto Make Sense™ · Quick Check'),
     el('h1', { tabindex: '-1' }, ...words('This is the first step')),
     el('p', { class: 'help' }, 'About 2 minutes, free. The Quick Check helps us understand who you are and what you are looking for, so we can point you to the right next step.\n\nThere are no right answers. Only useful ones.'),
-    el('div', { class: 'nav' }, el('button', { class: 'btn start', type: 'button', on: { click: () => { started = Date.now(); go(0); } } }, 'Start'))];
+    el('div', { class: 'nav' }, el('button', { class: 'btn start', type: 'button', on: { click: () => { started = Date.now(); track('qc_start'); go(0); } } }, 'Start'))];
 }
 
 function question(key) {
@@ -118,7 +123,8 @@ async function send(err) {
     res = await r.json();
   } catch (e) {}
   sending = false;
-  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} done(res.book === true); return; }
+  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} track('qc_complete'); if (res.book === true) track('qc_booking_offered'); done(res.book === true); return; }
+  track('qc_submit_error');
   btn.disabled = false; btn.textContent = 'Try again';
   if (res && res.error === 'answers') { err.textContent = 'One answer is missing: we took you back to it.'; const i = screens().indexOf(res.field); if (i > -1) setTimeout(() => go(i), 900); return; }
   err.textContent = 'Your answers could not be sent. Please try again, or use the form below.';
@@ -154,6 +160,12 @@ function render() {
   card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   card.classList.toggle('intro', step < 0);
   card.replaceChildren(...(step < 0 ? intro() : question(list[step])));
+  if (step >= 0 && !reached.has(step)) {                       // once per screen and visit, so Back does not count twice
+    reached.add(step);
+    track('qc_screen_' + String(step + 1).padStart(2, '0'));
+    tag('qc_last_question', list[step]);
+    if (list[step] === 'consent') track('qc_consent_screen');
+  }
   const t = step < 0 ? null : card.querySelector('.f') || card.querySelector('h1');
   if (t) t.focus({ preventScroll: true });
   progress();
