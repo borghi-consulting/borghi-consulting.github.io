@@ -108,8 +108,9 @@ await ok('a slow HBM answer (timeout) is never retried, so one event makes one d
   const ct = 'bc_m=' + await makeToken(env.MEMBERS_SECRET, kt, Date.now(), 'tina@example.com');
   const saved = globalThis.fetch; let calls = 0; env.HBM_TIMEOUT_MS = 30;
   globalThis.fetch = (u, o) => { calls++; return new Promise((res, rej) => o.signal.addEventListener('abort', () => rej(o.signal.reason))); };
+  const keep = setTimeout(() => {}, 2000);   // AbortSignal.timeout does not keep Node alive by itself
   assert.equal((await call('/api/members/event/crypto-and-your-family', { method: 'POST', cookie: ct, body: { type: 'completed' } })).s, 200);
-  assert.equal(calls, 1); delete env.HBM_TIMEOUT_MS; globalThis.fetch = saved;
+  clearTimeout(keep); assert.equal(calls, 1); delete env.HBM_TIMEOUT_MS; globalThis.fetch = saved;
 });
 await ok('without the secrets the Worker skips the call, logs a config error and does not crash', async () => {
   const e2 = { ...env }; delete e2.HBM_EVENTS_URL; const n = sent.length; logs.length = 0;
