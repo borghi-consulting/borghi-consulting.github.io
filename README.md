@@ -113,3 +113,9 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Source: Microsoft Clarity API page (event and set calls; no documented limits), read 19 Dec 2026.
 - Checked: `node --check`, `tools/verify.py` (0 problems), `tools/check_lists_vs_hbm.mjs` (24 lists identical, HBM d58c3a6). Answers, entry ids and the Worker are untouched.
 - Rollback: branch `backup-main-2026-12-19-pre-phase1-2` = `main` before this change (978c830). `git revert <commit>`, or restore `check.js` and the version in `check.html`.
+
+## 2026-12-19 SEO: titles, descriptions, JSON-LD on /check and /contact
+- 18 sitemap pages: title at most 60 characters (shortened brand ending "Uncrypto The Crypto™"), description 110 to 160 characters, og:title and twitter:title aligned. Proposal table: project doc `claude/titles-descriptions-proposal-2026-12-19.md`. Wording only shortened or extended from the live copy; the About description adds "based in Perth, Western Australia", present on the page.
+- `/check` (WebPage) and `/contact` (ContactPage) now carry JSON-LD linked to the home `#website` and `#org` nodes. Both stay `index,follow`; the visible intro already exists in the static HTML.
+- `services_pricing.html` (not in the sitemap) still has a 61-character title; left as is.
+- Rollback: branch `backup-main-2026-12-19-pre-titles` (main before this change), or revert the merge commit.
