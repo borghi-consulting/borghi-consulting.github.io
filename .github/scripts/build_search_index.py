@@ -13,6 +13,7 @@ PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: 
     'what-happens-to-your-crypto-if-something-happens-to-you.html': 'Article: crypto and your family',
     'why-would-a-bank-block-a-payment-to-a-crypto-exchange.html': 'Article: bank blocks on crypto payments',
     'how-can-you-tell-if-a-crypto-offer-is-a-scam.html': 'Article: spotting a crypto scam',
+    'what-should-you-check-before-using-a-crypto-exchange.html': 'Article: checking a crypto exchange',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
 def url(page):  # clean URLs: about.html -> about, index.html -> /
