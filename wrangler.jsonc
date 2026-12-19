@@ -3,7 +3,7 @@
 {
   "name": "borghi-consulting",
   "compatibility_date": "2026-12-04",
-  // worker/index.js only handles /api/check (the on-site Quick Check). Every other request is a static file.
+  // worker/index.js handles /api/check (the on-site Quick Check), /api/contact and /api/members/*. Every other request is a static file.
   "main": "worker/index.js",
   "assets": {
     "directory": "./",
@@ -11,6 +11,8 @@
     "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   },
+  // Members area (worker/members.js): registered workshop attendees, hashed. The MEMBERS_SECRET Worker secret signs the session cookie.
+  "kv_namespaces": [{ "binding": "MEMBERS", "id": "4da4cc9fe5ef44b0aea3bff60d5e4fdd" }],
   // Required by Worker Previews: non-production branches are built with `npx wrangler preview`,
   // which refuses to run without this block. It can stay empty: assets and compatibility settings
   // above apply to previews too. Production (`wrangler deploy` on main) is not affected.

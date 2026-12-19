@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Members area | Uncrypto The Crypto™</title>
+<meta name="description" content="The reserved area for people who joined one of our workshops. Sign in with the email you registered with.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F5F7FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,6 75,6 100,50 75,94 25,94 0,50' fill='%23FFD100'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="members.css?v=20261219b">
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="/" aria-label="Uncrypto The Crypto™, home">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></a>
+  <span class="top"><span class="saved" id="saved" aria-live="polite" hidden>Saved on this device</span><button type="button" class="linkbtn" id="leave" hidden>Sign out</button></span>
+</header>
+<div class="bar" id="bar" role="progressbar" aria-label="Guide completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i id="barfill"></i></div>
+
+<main id="main" class="wrap">
+
+<section id="gate" class="gate" hidden>
+  <p class="sec">Members area</p>
+  <h1>Welcome back</h1>
+  <p class="lead">This area is for people who joined one of our workshops. Enter the email address you registered with.</p>
+  <form id="gateform" novalidate>
+    <label class="fl" for="email">Your email address</label>
+    <input class="f" id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+    <input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="acc"><input type="checkbox" id="accept"><span>I have read and accept the <a href="/terms_UtC" target="_blank" rel="noopener">Terms</a> and the <a href="/terms_UtC#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <p class="err" id="gateerr" role="alert"></p>
+    <button class="btn" type="submit" id="gatego">Enter</button>
+  </form>
+  <p class="small" style="margin-top:1.2rem">Not sure which email you used? Write to us from the <a href="/contact">contact page</a> and we will help.</p>
+</section>
+
+<section id="dash" hidden>
+  <p class="sec">Members area</p>
+  <div id="hello"></div>
+  <p class="lead">Your guides are below. What you write in them stays on this device.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="guide" hidden>
+  <p class="noprint"><button type="button" class="linkbtn" id="back">← All my workshops</button></p>
+  <div id="form"></div>
+  <section id="out" hidden>
+    <div class="nav noprint">
+      <button class="btn" type="button" id="print">Save as PDF</button>
+      <button class="btn ghost" type="button" id="edit">Back to my answers</button>
+    </div>
+    <div class="lock noprint" id="lock" hidden>
+      <p><b>One quick step before you save it.</b></p>
+      <p>To save your guide as a PDF, complete our free Quick Check once. It takes about two minutes, and at the end you can book a free call if you would like one.</p>
+      <div class="nav"><button class="btn" type="button" id="lockgo">Take the Quick Check</button><button class="btn ghost" type="button" id="lockrefresh">I have finished it</button></div>
+      <p class="err" id="lockerr" role="alert"></p>
+    </div>
+    <p class="small noprint">Save as PDF opens your browser's print window. Choose Save as PDF as the destination. On a phone, use Share and then Save to Files.</p>
+    <article id="doc" class="doc"></article>
+  </section>
+</section>
+</main>
+
+<footer>Educational information only, not financial, legal or tax advice. <a href="/terms_UtC">Terms</a> · <a href="/terms_UtC#privacy">Privacy Policy</a><br>Uncrypto The Crypto™ · Borghi Consulting™ · Alessandro Borghi · Giulia D’Agostino · Perth, Western Australia</footer>
+<script src="guide-engine.js?v=20261219b" defer></script>
+<script src="members.js?v=20261219b" defer></script>
+</body>
+</html>

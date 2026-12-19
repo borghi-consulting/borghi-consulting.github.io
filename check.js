@@ -6,6 +6,8 @@ const d = document, card = d.getElementById('card'), bar = d.querySelector('.bar
 // shown only to a qualified result (the Worker answers book: true)
 const BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
 const STORE = 'bc-check';
+// Coming from the members area: the guide code travels with the answers so the Worker can unlock the guide PDF. Nothing else changes.
+const GCODE = (() => { try { const c = new URLSearchParams(location.search).get('guide'); if (c && /^[0-9a-f]{24}$/.test(c)) { sessionStorage.setItem('bc-gcode', c); return c; } const k = sessionStorage.getItem('bc-gcode'); return k && /^[0-9a-f]{24}$/.test(k) ? k : ''; } catch (e) { return ''; } })();
 let answers = {}, step = -1, started = Date.now(), sending = false;
 // Funnel events for Microsoft Clarity. site-nav.js loads Clarity only after the visitor's Statistics opt-in, so without it
 // window.clarity does not exist and nothing is sent. Names carry no answers: only the step reached and the outcome.
@@ -119,11 +121,11 @@ async function send(err) {
   const clean = {}; keys().forEach(k => { if (answers[k] !== undefined) clean[k] = answers[k]; });
   let res = null;
   try {
-    const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers: clean, hp, ms: Date.now() - started }) });
+    const r = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ answers: clean, hp, ms: Date.now() - started, ...(GCODE ? { gcode: GCODE } : {}) }) });
     res = await r.json();
   } catch (e) {}
   sending = false;
-  if (res && res.ok) { try { sessionStorage.removeItem(STORE); } catch (e) {} track('qc_complete'); if (res.book === true) track('qc_booking_offered'); done(res.book === true); return; }
+  if (res && res.ok) { try { sessionStorage.removeItem(STORE); sessionStorage.removeItem('bc-gcode'); } catch (e) {} track('qc_complete'); if (res.book === true) track('qc_booking_offered'); done(res.book === true); return; }
   track('qc_submit_error');
   btn.disabled = false; btn.textContent = 'Try again';
   if (res && res.error === 'answers') { err.textContent = 'One answer is missing: we took you back to it.'; const i = screens().indexOf(res.field); if (i > -1) setTimeout(() => go(i), 900); return; }
@@ -137,6 +139,7 @@ function done(book) {
     el('h1', { tabindex: '-1' }, "You're all set. Thanks for sharing."),
     el('p', { class: 'help' }, "What you've shared helps us point you to the right next step. Keep an eye on your inbox: we will review your answers and send you the right next step shortly."),
     book ? el('p', null, el('strong', null, 'Your next step: a free 30-minute chat.')) : null, book ? links(BOOK, 'btn') : null,
+    GCODE ? el('p', { style: 'margin-top:1.4rem' }, el('a', { class: 'btn', href: '/members#done' }, 'Back to your guide')) : null,
     el('p', { style: 'margin-top:1.6rem' }, el('a', { href: '/' }, '← Back to the site'))].filter(Boolean));
   card.querySelector('h1').focus();
   if (book) offer();
