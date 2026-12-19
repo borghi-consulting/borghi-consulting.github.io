@@ -21,7 +21,7 @@
     /* the list of screens depends on how many coins were added */
     function screens() {
       var L = ['welcome', 'intro1'];
-      S.h.forEach(function (h, i) { L.push('coin:' + i, 'where:' + i, 'block:' + i, 'why:' + i, 'more:' + i); });
+      S.h.forEach(function (h, i) { L.push('coin:' + i, 'where:' + i, 'work:' + i, 'block:' + i, 'why:' + i, 'more:' + i); });
       L.push('ms1', 'gap:0', 'gap:1', 'gap:2', 'ms2', 'routes:gain', 'routes:risk', 'rule', 'ms3', 'fam:trusted', 'fam:helper', 'fam:page', 'fam:seed', 'fam:review', 'accounts', 'ms4', 'steps', 'ms5', 'final');
       return L;
     }
@@ -71,8 +71,11 @@
     /* holdings helpers */
     function cur(id) { return S.h[+id.split(':')[1]]; }
     function coinName(h) { return h.n || 'this coin'; }
-    function suggestFor(h) { return D.suggest[h.t] || D.suggestDefault; }
-    function placeLabel(h) { var t = TYPE[h.w]; if (!t) return ''; return h.w === 'unsure' ? 'Not sure yet' : (h.a ? h.a + ' · ' : '') + (h.w === 'exchange' ? 'Exchange' : h.w === 'wallet' ? 'Wallet app' : 'Hardware wallet'); }
+    function suggestFor(h) {
+      if (h.y === 'staked' || h.y === 'lent' || h.y === 'pooled') return ['YIELD Block™', 'You said it is ' + (h.y === 'pooled' ? 'in a liquidity pool' : h.y) + '. Anything staked, lent or pooled sits in the YIELD Block, whatever the coin.'];
+      return D.suggest[h.t] || null;
+    }
+    function placeLabel(h) { var t = TYPE[h.w]; if (!t) return ''; var y = h.y === 'staked' ? ' · staked' : h.y === 'lent' ? ' · lent' : h.y === 'pooled' ? ' · in a pool' : ''; return (h.w === 'unsure' ? 'Not sure yet' : (h.a ? h.a + ' · ' : '') + (h.w === 'exchange' ? 'Exchange' : h.w === 'wallet' ? 'Wallet app' : 'Hardware wallet')) + y; }
     function tidy() { S.h = S.h.filter(function (h) { return h.n; }); if (!S.h.length) S.h = [{}]; }
     function placed() { return S.h.filter(function (h) { return h.n; }); }
 
@@ -139,11 +142,19 @@
       }
       draw();
     };
+    R.work = function (id) {
+      var h = cur(id), can = D.stakeable.indexOf(h.t) > -1;
+      W.innerHTML = head('s1', 'Is ' + esc(coinName(h)) + ' working in place?', 'Some holdings earn rewards while they stay where they are. That changes the Block they belong to.') +
+        opts(D.working.map(function (w) { return { v: w[0], t: w[1], s: w[2] }; }), h.y, false) + nav({ disabled: !h.y });
+      W.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { h.y = D.working[+b.getAttribute('data-i')][0]; h.b = ''; h.bset = false; save(); render(); }); });
+      bindNav();
+    };
     R.block = function (id) {
-      var h = cur(id), sg = suggestFor(h);
-      if (!h.b && !h.bset) { h.b = sg[0]; h.bset = true; save(); }
-      var list = D.blockCards.map(function (b) { return { v: b[0], t: b[0] === 'Not sure yet' ? b[0] : b[0] + ' · ' + b[1], s: b[2], tag: b[0] === sg[0] ? 'Suggested for ' + coinName(h) : '' }; });
-      W.innerHTML = head('s1', 'Which Block does ' + esc(coinName(h)) + ' belong to?', 'We suggest one, with the reason. You can keep it or change it. ' + esc(sg[1])) + opts(list, h.b, false) + nav({ disabled: !h.b });
+      var h = cur(id), sg = suggestFor(h), working = h.y === 'staked' || h.y === 'lent' || h.y === 'pooled';
+      if (!h.b && !h.bset && sg) { h.b = sg[0]; h.bset = true; save(); }
+      var list = D.blockCards.map(function (b) { return { v: b[0], t: b[0] === 'Not sure yet' ? b[0] : b[0] + ' · ' + b[1], s: b[2], tag: sg && b[0] === sg[0] ? 'Suggested for ' + coinName(h) : '' }; });
+      var note = (h.b === 'YIELD Block™' || working) ? '<div class="note">' + esc(D.yieldNote) + '</div>' : (D.stakeable.indexOf(h.t) > -1 && h.y !== 'unsure' ? '<p class="small">' + esc(coinName(h)) + ' can be staked. If you do that later, it moves to the YIELD Block, which needs an adequate level of knowledge first.</p>' : '');
+      W.innerHTML = head('s1', 'Which Block does ' + esc(coinName(h)) + ' belong to?', (sg ? 'We suggest one, with the reason. You can keep it or change it. ' + esc(sg[1]) : esc(D.suggestNone))) + opts(list, h.b, false) + note + nav({ disabled: !h.b });
       W.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { h.b = D.blockCards[+b.getAttribute('data-i')][0]; save(); render(); }); });
       bindNav();
     };

@@ -1,5 +1,6 @@
 // Guide content for the workshop Crypto and Your Family. Served only to signed-in members (worker/members.js).
 // Plain data: a new workshop is a new file here and an entry in index.js. The step-by-step page is built from `data` and `explain`.
+// Block rules follow the Hive Block Strategy Operating System Manual V5 (Blocks, Hive Risk Ladder zones). YIELD is never chosen by coin: it is whatever is staked, lent or pooled.
 export default {
  "slug": "crypto-and-your-family",
  "title": "Crypto and Your Family",
@@ -113,7 +114,7 @@ export default {
   "hint": {
    "SEED Block™": "Base of value. Stablecoins, the reserve.",
    "CORE Block™": "Conviction. Proven coins held for years.",
-   "YIELD Block™": "Coins that work in place, such as staked Ethereum.",
+   "YIELD Block™": "Anything staked, lent or pooled, producing rewards.",
    "INNOVATION Block™": "Measured bets. Newer projects, kept small, with a written reason to enter and to leave."
   },
   "gaps": [
@@ -536,17 +537,17 @@ export default {
    [
     "SEED Block™",
     "Base of value",
-    "Stablecoins, the reserve. Nothing has to be reduced in a hurry."
+    "Stablecoins from recognised issuers, the reserve. Nothing has to be reduced in a hurry."
    ],
    [
     "CORE Block™",
     "Conviction",
-    "Proven coins held for years, such as Bitcoin and Ethereum."
+    "Bitcoin, Ethereum and other proven networks, held for years."
    ],
    [
     "YIELD Block™",
     "Working in place",
-    "Coins that earn rewards while they stay put, such as staked Ethereum."
+    "Anything staked, lent or pooled, producing rewards. It needs an adequate level of knowledge."
    ],
    [
     "INNOVATION Block™",
@@ -562,45 +563,74 @@ export default {
   "suggest": {
    "USDT": [
     "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
+    "A stablecoin from a recognised issuer. The SEED Block holds the base of value and the reserve."
    ],
    "USDC": [
     "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
+    "A stablecoin from a recognised issuer. The SEED Block holds the base of value and the reserve."
    ],
    "DAI": [
     "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
-   ],
-   "USDe": [
-    "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
+    "A stablecoin from a recognised issuer. The SEED Block holds the base of value and the reserve."
    ],
    "PYUSD": [
     "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
-   ],
-   "FDUSD": [
-    "SEED Block™",
-    "It is a stablecoin, designed to hold a steady value."
+    "A stablecoin from a recognised issuer. The SEED Block holds the base of value and the reserve."
    ],
    "BTC": [
     "CORE Block™",
-    "Proven over many years."
+    "Bitcoin and Ethereum are the main long-term holdings of the CORE Block."
    ],
    "ETH": [
     "CORE Block™",
-    "Proven over many years."
+    "Bitcoin and Ethereum are the main long-term holdings of the CORE Block."
    ],
-   "stETH": [
-    "YIELD Block™",
-    "It is Ethereum that earns staking rewards while it stays in place."
+   "SOL": [
+    "CORE Block™",
+    "A top layer-1 or infrastructure network with a long record. It belongs in CORE when it meets the proven-asset criteria, which we check together."
+   ],
+   "ADA": [
+    "CORE Block™",
+    "A top layer-1 or infrastructure network with a long record. It belongs in CORE when it meets the proven-asset criteria, which we check together."
+   ],
+   "DOT": [
+    "CORE Block™",
+    "A top layer-1 or infrastructure network with a long record. It belongs in CORE when it meets the proven-asset criteria, which we check together."
+   ],
+   "AVAX": [
+    "CORE Block™",
+    "A top layer-1 or infrastructure network with a long record. It belongs in CORE when it meets the proven-asset criteria, which we check together."
+   ],
+   "LINK": [
+    "CORE Block™",
+    "A top layer-1 or infrastructure network with a long record. It belongs in CORE when it meets the proven-asset criteria, which we check together."
+   ],
+   "BNB": [
+    "CORE Block™",
+    "It can sit in CORE on stricter lines, because it depends on one exchange."
+   ],
+   "ARB": [
+    "INNOVATION Block™",
+    "An emerging leader with a shorter record. These sit in INNOVATION, sized small, with a written reason to enter and to leave."
+   ],
+   "OP": [
+    "INNOVATION Block™",
+    "An emerging leader with a shorter record. These sit in INNOVATION, sized small, with a written reason to enter and to leave."
+   ],
+   "POL": [
+    "INNOVATION Block™",
+    "An emerging leader with a shorter record. These sit in INNOVATION, sized small, with a written reason to enter and to leave."
+   ],
+   "AAVE": [
+    "INNOVATION Block™",
+    "An emerging leader with a shorter record. These sit in INNOVATION, sized small, with a written reason to enter and to leave."
+   ],
+   "UNI": [
+    "INNOVATION Block™",
+    "An emerging leader with a shorter record. These sit in INNOVATION, sized small, with a written reason to enter and to leave."
    ]
   },
-  "suggestDefault": [
-   "INNOVATION Block™",
-   "Coins outside Bitcoin, Ethereum and the stablecoins are usually placed here, kept small."
-  ],
+  "suggestDefault": null,
   "why": [
    "A long-term holding for my family",
    "A reserve I can reach quickly",
@@ -653,6 +683,54 @@ export default {
     "In 12 months",
     12
    ]
-  ]
+  ],
+  "suggestNone": "We do not guess on this one. Where a coin goes depends on its score on five criteria: size and liquidity, track record, security, volatility and clarity of use. Not sure yet is the right answer for now. We place it together later.",
+  "working": [
+   [
+    "no",
+    "No, it just sits",
+    "It is held as it is, with no rewards."
+   ],
+   [
+    "staked",
+    "Staked",
+    "Locked in a network to help run it, in return for rewards."
+   ],
+   [
+    "lent",
+    "Lent",
+    "Lent out through a lending service or protocol, in return for interest."
+   ],
+   [
+    "pooled",
+    "In a liquidity pool",
+    "Supplied to a pool so others can trade against it, in return for fees."
+   ],
+   [
+    "unsure",
+    "I am not sure",
+    "That is a fine answer."
+   ]
+  ],
+  "stakeable": [
+   "ETH",
+   "SOL",
+   "ADA",
+   "DOT",
+   "ATOM",
+   "AVAX",
+   "NEAR",
+   "SUI",
+   "APT",
+   "TON",
+   "TRX",
+   "XTZ",
+   "ALGO",
+   "INJ",
+   "SEI",
+   "TIA",
+   "stETH"
+  ],
+  "yieldNote": "Staking, lending and pools are operations that need an adequate level of knowledge. They carry their own risks, such as a fault in the protocol, a pool that loses value against holding, or a loan that is closed out. In the Hive Block Strategy this Block opens only when your knowledge allows, so we look at it together in the Risk Profile before anything is put to work."
  }
 };
