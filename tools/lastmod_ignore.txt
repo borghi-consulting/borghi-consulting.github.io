@@ -1,0 +1,2 @@
+# Commits that touched many pages without changing their content (meta tags only). One hash per line.
+978c8302c150e14fc78bc6adc68a01e8517d2e73

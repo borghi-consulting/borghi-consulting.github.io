@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-16T18:00:50.292Z",
+  "updated": "2026-12-18T09:44:31.570Z",
   "posts": [
+    {
+      "title": "Where Did That Answer Come From?",
+      "description": "AI, scams and learning before you trade: what we took away from our PodVibe with Tanya, co-founder of Mirror AI.",
+      "date": 1797563354,
+      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/3b907215-7f7e-4c43-b0be-3e8e2ddb96ec/1216-Cover.jpg",
+      "url": "https://thehive5dispatch.beehiiv.com/p/where-did-that-answer-come-from"
+    },
     {
       "title": "Who's on the Other Side of Your Swap?",
       "description": "No company, no help desk. A pool of other people's money, held by code.",
@@ -77,13 +84,6 @@
       "date": 1794542646,
       "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/a0d0bd14-9960-4123-9d82-cf90d18bf63f/_820M_.png",
       "url": "https://thehive5dispatch.beehiiv.com/p/820m-gone-in-24-hours"
-    },
-    {
-      "title": "Your Exchange Froze. Can You Still Pay the Bills?",
-      "description": "Three exchanges shut the door in two weeks. Here’s the ten-minute test that shows whether your household would feel it.",
-      "date": 1794461211,
-      "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/21f6358a-5a8f-4805-8e16-f539fa5405f5/Your_Exchange_Froze._Can_You_Still_Pay_the_Bills_.png",
-      "url": "https://thehive5dispatch.beehiiv.com/p/your-exchange-froze-can-you-still-pay-the-bills"
     }
   ]
 }

@@ -69,7 +69,7 @@
   function load() {
     if (idx) return Promise.resolve(idx);
     if (loading) return loading;
-    loading = fetch('/search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
       idx = j.entries.map(function (e) {
         e._ti = tokens(e.ti); e._tx = tokens(e.x + ' ' + (e.k || '')); e._nt = norm(e.ti);
         return e;
