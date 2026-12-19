@@ -1,191 +1,310 @@
-/* Interactive workshop guide for the members area. Content comes from the Worker (G), answers stay in this browser (localStorage). */
+/* Step-by-step guide for the members area. One question per screen. Content comes from the Worker (G); answers stay in this browser and,
+   only if the member agrees at the end, are also kept on the member's account (hooks.save). */
 (function () {
   'use strict';
   window.BCGuide = { start: start };
   function start(G, hooks) {
-  var D = G.data, X = G.explain, KEY = 'bc-guide-' + G.slug + '-v1';
-  var mem = null;
-  function load() {
-    try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {}
-    return mem || null;
-  }
-  var S = load() || { name: '', holdings: [{}, {}, {}], gaps: {}, routes: {}, rule: '', map: {}, steps: {} };
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; }
-    var el = document.getElementById('saved'); if (el) el.textContent = 'Saved on this device';
-    progress();
-  }
-  function $(id) { return document.getElementById(id); }
-  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var D = G.data, X = G.explain, KEY = 'bc-guide-' + G.slug + '-v2', mem = null;
+    var blank = function () { return { name: hooks.name || '', h: [{}], g: {}, routes: {}, rule: '', map: {}, steps: {}, cur: 'welcome', consent: false }; };
+    function load() { try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {} return mem; }
+    var S = load() || hooks.answers || blank();
+    if (!S.h || !S.h.length) S.h = [{}];
+    var $ = function (id) { return document.getElementById(id); };
+    var W = $('wiz');
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; } var el = $('saved'); if (el) el.textContent = 'Saved on this device'; }
+    function looksLikeSeed(v) { var w = String(v).trim().split(/\s+/); if (w.length < 12) return false; var ok = 0; w.forEach(function (x) { if (/^[a-z]{3,8}$/.test(x)) ok++; }); return ok >= 12 && ok / w.length > 0.9; }
 
-  /* A seed phrase is 12 or 24 short lowercase words. Refuse to keep anything shaped like one. */
-  function looksLikeSeed(v) {
-    var w = String(v).trim().split(/\s+/);
-    if (w.length < 12) return false;
-    var ok = 0; w.forEach(function (x) { if (/^[a-z]{3,8}$/.test(x)) ok++; });
-    return ok >= 12 && ok / w.length > 0.9;
-  }
-  function guard(input) {
-    if (looksLikeSeed(input.value)) { input.value = ''; $('warn').hidden = false; $('warn').scrollIntoView({ block: 'center' }); return false; }
-    $('warn').hidden = true; return true;
-  }
-  function getPath(k) { return k.split('.').reduce(function (o, p) { return o && o[p]; }, S) || ''; }
-  function setPath(k, v) { var p = k.split('.'), o = S; while (p.length > 1) { var q = p.shift(); o[q] = o[q] || {}; o = o[q]; } o[p[0]] = v; }
+    var TYPE = {}; D.whereTypes.forEach(function (t) { TYPE[t[0]] = t; });
+    var SECTIONS = { s1: 'Part 1 · Where your crypto sits', s2: 'Part 2 · The three gaps', s3: 'Part 3 · When a target is hit', s4: 'Part 4 · Your family map', s5: 'Part 5 · Your first steps' };
 
-  /* bound simple fields */
-  document.querySelectorAll('[data-k]').forEach(function (i) {
-    i.value = getPath(i.getAttribute('data-k'));
-    i.addEventListener('input', function () { if (guard(i)) { setPath(i.getAttribute('data-k'), i.value); save(); } else { setPath(i.getAttribute('data-k'), ''); save(); } });
-  });
+    /* the list of screens depends on how many coins were added */
+    function screens() {
+      var L = ['welcome', 'intro1'];
+      S.h.forEach(function (h, i) { L.push('coin:' + i, 'where:' + i, 'block:' + i, 'why:' + i, 'more:' + i); });
+      L.push('ms1', 'gap:0', 'gap:1', 'gap:2', 'ms2', 'routes:gain', 'routes:risk', 'rule', 'ms3', 'fam:trusted', 'fam:helper', 'fam:page', 'fam:seed', 'fam:review', 'accounts', 'ms4', 'steps', 'ms5', 'final');
+      return L;
+    }
+    function go(id) { S.cur = id; save(); render(); window.scrollTo(0, 0); }
+    function step(d) { var L = screens(), i = L.indexOf(S.cur); go(L[Math.max(0, Math.min(L.length - 1, i + d))]); }
+    function progress() {
+      var L = screens(), i = L.indexOf(S.cur), pc = Math.round(i / (L.length - 1) * 100);
+      $('barfill').style.width = pc + '%'; $('bar').setAttribute('aria-valuenow', pc);
+    }
 
-  /* holdings */
-  function selectHtml(opts, val, id, label) {
-    return '<label for="' + id + '">' + label + '</label><select class="f" id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o) + '"' + (o === val ? ' selected' : '') + '>' + (o || 'Choose') + '</option>'; }).join('') + '</select>';
-  }
-  function renderHold() {
-    var box = $('hold'); box.innerHTML = '';
-    S.holdings.forEach(function (h, i) {
-      var r = el('div', { 'class': 'row' });
-      r.innerHTML =
-        '<div class="full"><label for="hn' + i + '">Holding, for example Bitcoin or Ethereum</label><input class="f" id="hn' + i + '" maxlength="60" value="' + esc(h.n) + '"></div>' +
-        '<div>' + selectHtml(D.where, h.w, 'hw' + i, 'Where it sits') + '</div>' +
-        '<div>' + selectHtml(D.blocks, h.b, 'hb' + i, 'Which Block') + '</div>' +
-        '<p class="hint" id="hh' + i + '">' + esc(D.hint[h.b] || '') + '</p>' +
-        '<div class="full"><label for="hr' + i + '">In one sentence, why I hold it</label><input class="f" id="hr' + i + '" maxlength="160" value="' + esc(h.r) + '"></div>' +
-        '<button type="button" class="rm" data-i="' + i + '" aria-label="Remove holding ' + (i + 1) + '">Remove</button>';
-      box.appendChild(r);
-      ['n', 'r'].forEach(function (f) {
-        var inp = $('h' + f + i); inp.addEventListener('input', function () { if (guard(inp)) h[f] = inp.value; else h[f] = ''; save(); });
+    /* small building blocks */
+    function nav(opts) {
+      opts = opts || {};
+      return '<div class="wnav">' + (opts.noBack ? '' : '<button type="button" class="btn ghost" id="wback">Back</button>') +
+        '<button type="button" class="btn" id="wnext"' + (opts.disabled ? ' disabled' : '') + '>' + esc(opts.next || 'Continue') + '</button></div>' + (opts.skip ? '<p class="skip"><button type="button" class="linkbtn" id="wskip">Skip this one</button></p>' : '');
+    }
+    function opts(list, sel, multi) {
+      return '<div class="opts" role="' + (multi ? 'group' : 'radiogroup') + '">' + list.map(function (o, i) {
+        var on = multi ? sel.indexOf(o.v) > -1 : sel === o.v;
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-i="' + i + '" role="' + (multi ? 'checkbox' : 'radio') + '" aria-checked="' + on + '"><b>' + esc(o.t) + '</b>' + (o.s ? '<span>' + esc(o.s) + '</span>' : '') + (o.tag ? '<em>' + esc(o.tag) + '</em>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+    function chips(list, sel, multi) {
+      return '<div class="chips">' + list.map(function (t, i) {
+        var on = multi ? sel.indexOf(t) > -1 : sel === t;
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
+      }).join('') + '</div>';
+    }
+    function head(secKey, title, lead) { return (secKey ? '<p class="sec">' + SECTIONS[secKey] + '</p>' : '') + '<h2>' + title + '</h2>' + (lead ? '<p class="lead">' + lead + '</p>' : ''); }
+    function textField(id, label, val, max, ph) {
+      return '<label class="fl" for="' + id + '">' + label + '</label><input class="f" id="' + id + '" maxlength="' + (max || 80) + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '" autocomplete="off"><p class="warn" id="warn" hidden>That looks like a seed phrase. We cleared it. Never type one here.</p>';
+    }
+    function guardInput(inp, set) {
+      inp.addEventListener('input', function () {
+        var w = $('warn');
+        if (looksLikeSeed(inp.value)) { inp.value = ''; if (w) w.hidden = false; set(''); } else { if (w) w.hidden = true; set(inp.value); }
+        save();
       });
-      $('hw' + i).addEventListener('change', function (e) { h.w = e.target.value; save(); });
-      $('hb' + i).addEventListener('change', function (e) { h.b = e.target.value; $('hh' + i).textContent = D.hint[h.b] || ''; save(); });
-    });
-    box.querySelectorAll('.rm').forEach(function (b) { b.addEventListener('click', function () { S.holdings.splice(+b.getAttribute('data-i'), 1); if (!S.holdings.length) S.holdings.push({}); renderHold(); save(); }); });
-  }
-  $('addrow').addEventListener('click', function () { S.holdings.push({}); renderHold(); save(); var last = $('hn' + (S.holdings.length - 1)); if (last) last.focus(); });
+    }
+    function bindNav(onNext, ok) {
+      var b = $('wback'); if (b) b.addEventListener('click', function () { step(-1); });
+      var n = $('wnext'); if (n) n.addEventListener('click', function () { if (!n.disabled) (onNext || function () { step(1); })(); });
+      var s = $('wskip'); if (s) s.addEventListener('click', function () { step(1); });
+    }
+    function enable(ok) { var n = $('wnext'); if (n) n.disabled = !ok; }
 
-  /* ticks */
-  function tick(id, text, store, sub) {
-    var l = el('label', { 'class': 'tk' });
-    l.innerHTML = '<input type="checkbox" id="t_' + id + '"' + (store[id] ? ' checked' : '') + '><span>' + (sub ? '<b>' + esc(text) + '</b> ' + esc(sub) : esc(text)) + '</span>';
-    l.firstChild.addEventListener('change', function (e) { store[id] = e.target.checked; save(); score(); });
-    return l;
-  }
-  function renderGaps() {
-    var box = $('gaps'); box.innerHTML = '';
-    D.gaps.forEach(function (g) { box.appendChild(el('h3', { 'class': 'gh' }, esc(g[0]))); g[1].forEach(function (i) { box.appendChild(tick(i[0], i[1], S.gaps)); }); });
-  }
-  function gapCount() { var t = 0, n = 0; D.gaps.forEach(function (g) { g[1].forEach(function (i) { t++; if (S.gaps[i[0]]) n++; }); }); return { total: t, ticked: n, empty: t - n }; }
-  function verdict(empty) {
-    if (empty <= 2) return 'You are well placed. A short review is enough.';
-    if (empty <= 6) return 'A focused afternoon will close most of it.';
-    return 'This is a common starting point. The family map is the best place to begin.';
-  }
-  function score() {
-    var c = gapCount();
-    $('score').innerHTML = '<b>Your result.</b> ' + c.empty + ' empty box' + (c.empty === 1 ? '' : 'es') + ' out of ' + c.total + '. ' + verdict(c.empty);
-  }
-  function renderRoutes() {
-    [['routes-gain', D.routesGain], ['routes-risk', D.routesRisk]].forEach(function (p) {
-      var box = $(p[0]); box.innerHTML = ''; p[1].forEach(function (r) { box.appendChild(tick(r[0], r[1] + '.', S.routes, r[2])); });
-    });
-  }
-  function renderSteps() {
-    var box = $('steps'); box.innerHTML = '';
-    D.steps.forEach(function (s) {
-      var d = S.steps[s[0]] || (S.steps[s[0]] = {});
-      var row = el('div', { 'class': 'step' });
-      var l = el('label', { 'class': 'tk' }); l.innerHTML = '<input type="checkbox"' + (d.done ? ' checked' : '') + '><span><b>' + esc(s[2]) + '.</b> ' + esc(s[1]) + '</span>';
-      l.firstChild.addEventListener('change', function (e) { d.done = e.target.checked; save(); });
-      var dt = el('input', { type: 'date', 'aria-label': 'Date for: ' + s[1] }); dt.value = d.date || '';
-      dt.addEventListener('input', function () { d.date = dt.value; save(); });
-      row.appendChild(l); row.appendChild(dt); box.appendChild(row);
-    });
-  }
+    /* holdings helpers */
+    function cur(id) { return S.h[+id.split(':')[1]]; }
+    function coinName(h) { return h.n || 'this coin'; }
+    function suggestFor(h) { return D.suggest[h.t] || D.suggestDefault; }
+    function placeLabel(h) { var t = TYPE[h.w]; if (!t) return ''; return h.w === 'unsure' ? 'Not sure yet' : (h.a ? h.a + ' · ' : '') + (h.w === 'exchange' ? 'Exchange' : h.w === 'wallet' ? 'Wallet app' : 'Hardware wallet'); }
+    function tidy() { S.h = S.h.filter(function (h) { return h.n; }); if (!S.h.length) S.h = [{}]; }
+    function placed() { return S.h.filter(function (h) { return h.n; }); }
 
-  function progress() {
-    var c = gapCount(), parts = 0, done = 0;
-    function p(v) { parts++; if (v) done++; }
-    p(S.name); p(S.holdings.some(function (h) { return h.n; })); p(c.ticked > 0);
-    p(Object.keys(S.routes).some(function (k) { return S.routes[k]; }) || S.rule); p(S.map.trusted && S.map.page);
-    p(Object.keys(S.steps).some(function (k) { return S.steps[k] && S.steps[k].done; }));
-    var pc = Math.round(done / parts * 100), bar = document.querySelector('.bar');
-    $('barfill').style.width = pc + '%'; bar.setAttribute('aria-valuenow', pc);
-  }
+    /* the screens */
+    var R = {};
+    R.welcome = function () {
+      W.innerHTML = '<p class="sec">' + esc(G.title) + ' · ' + esc(G.subtitle) + '</p><h1>Your guide, made by you</h1>' +
+        '<p class="lead">Five short parts, one question at a time. It takes about five minutes. At the end you get a guide with your own answers in it.</p>' +
+        '<p class="private">Never type a seed phrase, a password or an amount here. Nothing you write leaves this device unless you choose it at the end.</p>' +
+        textField('nm', 'What should we call you?', S.name, 40, 'Your first name') + nav({ noBack: true, next: 'Start', disabled: !S.name });
+      var i = $('nm'); guardInput(i, function (v) { S.name = v; enable(!!v.trim()); }); bindNav(function () { hooks.event('started'); step(1); });
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter' && S.name.trim()) { hooks.event('started'); step(1); } });
+    };
+    R.intro1 = function () {
+      W.innerHTML = head('s1', 'Every holding sits in one of three places', 'Neither is wrong. What matters is that you know which is which.') +
+        '<div class="opts static">' + D.whereTypes.slice(0, 3).map(function (t) { return '<div class="opt"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></div>'; }).join('') + '</div>' + nav();
+      bindNav();
+    };
+    R.coin = function (id) {
+      var h = cur(id); h.q = h.q || '';
+      W.innerHTML = head('s1', 'Which coin or token do you hold?', 'Start typing and pick it from the list. If yours is not there, type its name.') +
+        '<label class="fl" for="cq">Coin or token</label><input class="f" id="cq" maxlength="40" autocomplete="off" value="' + esc(h.n || '') + '" placeholder="Bitcoin, Ethereum, Solana">' +
+        '<div class="pick" id="pick" role="listbox" aria-label="Matching coins"></div><p class="warn" id="warn" hidden>That looks like a seed phrase. We cleared it. Never type one here.</p>' + nav({ disabled: !h.n });
+      var inp = $('cq'), box = $('pick');
+      function list() {
+        var q = inp.value.trim().toLowerCase(); if (!q) { box.innerHTML = ''; return; }
+        var m = D.coins.filter(function (c) { return c[0].toLowerCase().indexOf(q) > -1 || c[1].toLowerCase().indexOf(q) === 0; }).slice(0, 6);
+        box.innerHTML = m.map(function (c, i) { return '<button type="button" class="pk" data-i="' + i + '" role="option"><b>' + esc(c[0]) + '</b> <span>' + esc(c[1]) + '</span></button>'; }).join('') +
+          (m.some(function (c) { return c[0].toLowerCase() === q; }) ? '' : '<button type="button" class="pk own" data-own="1" role="option">Use “' + esc(inp.value.trim()) + '” as I typed it</button>');
+        box.querySelectorAll('.pk').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (b.getAttribute('data-own')) { h.n = inp.value.trim(); h.t = ''; } else { var c = m[+b.getAttribute('data-i')]; h.n = c[0]; h.t = c[1]; }
+            inp.value = h.n; box.innerHTML = ''; save(); enable(true); step(1);
+          });
+        });
+      }
+      inp.addEventListener('input', function () {
+        if (looksLikeSeed(inp.value)) { inp.value = ''; $('warn').hidden = false; } else $('warn').hidden = true;
+        var q = inp.value.trim(), c = D.coins.filter(function (x) { return x[0].toLowerCase() === q.toLowerCase(); })[0];
+        h.n = q; h.t = c ? c[1] : ''; save(); enable(!!q); list();
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && h.n) { e.preventDefault(); step(1); } });
+      bindNav(); if (!h.n) inp.focus();
+    };
+    R.where = function (id) {
+      var h = cur(id);
+      function draw() {
+        var v = D.venues[h.w], venue = '';
+        if (v) venue = '<p class="fl">Which one?</p>' + chips(v.concat(['Another']), h.a, false) + (h.a === 'Another' || (h.a && v.indexOf(h.a) < 0) ? '' : '') +
+          (h.other ? '<label class="fl" for="vo">Its name</label><input class="f" id="vo" maxlength="40" value="' + esc(h.a === 'Another' ? '' : h.a) + '">' : '');
+        W.innerHTML = head('s1', 'Where does ' + esc(coinName(h)) + ' sit?') +
+          opts(D.whereTypes.map(function (t) { return { v: t[0], t: t[1], s: t[2] }; }), h.w, false) + venue + nav({ disabled: !h.w });
+        W.querySelectorAll('.opts .opt').forEach(function (b) { b.addEventListener('click', function () { h.w = D.whereTypes[+b.getAttribute('data-i')][0]; h.a = ''; h.other = false; save(); draw(); }); });
+        var vl = D.venues[h.w];
+        W.querySelectorAll('.chips .chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var t = (vl.concat(['Another']))[+b.getAttribute('data-i')];
+            if (t === 'Another') { h.other = true; h.a = ''; } else { h.other = false; h.a = t; }
+            save(); draw(); if (h.other) $('vo').focus();
+          });
+        });
+        var vo = $('vo'); if (vo) vo.addEventListener('input', function () { h.a = vo.value.trim(); save(); });
+        bindNav();
+      }
+      draw();
+    };
+    R.block = function (id) {
+      var h = cur(id), sg = suggestFor(h);
+      if (!h.b && !h.bset) { h.b = sg[0]; h.bset = true; save(); }
+      var list = D.blockCards.map(function (b) { return { v: b[0], t: b[0] === 'Not sure yet' ? b[0] : b[0] + ' · ' + b[1], s: b[2], tag: b[0] === sg[0] ? 'Suggested for ' + coinName(h) : '' }; });
+      W.innerHTML = head('s1', 'Which Block does ' + esc(coinName(h)) + ' belong to?', 'We suggest one, with the reason. You can keep it or change it. ' + esc(sg[1])) + opts(list, h.b, false) + nav({ disabled: !h.b });
+      W.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { h.b = D.blockCards[+b.getAttribute('data-i')][0]; save(); render(); }); });
+      bindNav();
+    };
+    R.why = function (id) {
+      var h = cur(id); h.r = h.r || [];
+      W.innerHTML = head('s1', 'Why do you hold ' + esc(coinName(h)) + '?', 'Tap all that apply. You can add a few words of your own if you like.') + chips(D.why, h.r, true) +
+        textField('rt', 'In your own words, optional', h.rt || '', 120) + nav({ skip: false });
+      W.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { var t = D.why[+b.getAttribute('data-i')], k = h.r.indexOf(t); if (k > -1) h.r.splice(k, 1); else h.r.push(t); save(); b.classList.toggle('on'); b.setAttribute('aria-pressed', k < 0); }); });
+      guardInput($('rt'), function (v) { h.rt = v; }); bindNav();
+    };
+    R.more = function (id) {
+      var i = +id.split(':')[1], h = S.h[i], last = i === S.h.length - 1;
+      W.innerHTML = head('s1', esc(coinName(h)) + ' is placed.', 'Do you hold another coin?') +
+        '<div class="wnav"><button type="button" class="btn" id="wadd"' + (S.h.length >= 12 ? ' disabled' : '') + '>Add another coin</button><button type="button" class="btn ghost" id="wdone">That is all</button></div><p class="skip"><button type="button" class="linkbtn" id="wback">Back</button></p>';
+      $('wback').addEventListener('click', function () { step(-1); });
+      $('wadd').addEventListener('click', function () { if (last) { S.h.push({}); } go('coin:' + (i + 1)); });
+      $('wdone').addEventListener('click', function () { tidy(); go('ms1'); });
+    };
+    function milestone(title, body, next) {
+      W.innerHTML = '<div class="ms"><div class="tick" aria-hidden="true">✓</div><p class="sec">Part complete</p><h2>' + title + '</h2>' + body + '</div>' + nav({ next: next || 'Continue' }); bindNav();
+    }
+    R.ms1 = function () {
+      var p = placed(), ex = p.filter(function (h) { return h.w === 'exchange'; }).length, ow = p.filter(function (h) { return h.w === 'wallet' || h.w === 'hardware'; }).length, un = p.filter(function (h) { return h.w === 'unsure' || !h.w; }).length;
+      var by = {}; p.forEach(function (h) { var b = h.b || 'Not placed'; by[b] = (by[b] || 0) + 1; });
+      milestone('You have mapped ' + p.length + ' holding' + (p.length === 1 ? '' : 's') + '.',
+        '<p class="lead">' + ex + ' on exchanges, ' + ow + ' in your own wallets' + (un ? ', ' + un + ' still to find out' : '') + '.</p><p>' + Object.keys(by).map(function (k) { return esc(k) + ': ' + by[k]; }).join(' · ') + '</p>' +
+        '<p class="small">Most people never write this down. You now have.</p>');
+    };
+    R.gap = function (id) {
+      var gi = +id.split(':')[1], g = D.gaps[gi], keys = g[1];
+      W.innerHTML = head('s2', esc(g[0]), esc(X.gaps[g[0]] || '')) + '<div class="yn">' + keys.map(function (k) {
+        var v = S.g[k[0]];
+        return '<div class="ynrow"><p>' + esc(k[1]) + '</p><div class="yb"><button type="button" class="chip' + (v === true ? ' on' : '') + '" data-k="' + k[0] + '" data-v="1" aria-pressed="' + (v === true) + '">Yes</button><button type="button" class="chip' + (v === false ? ' on' : '') + '" data-k="' + k[0] + '" data-v="0" aria-pressed="' + (v === false) + '">Not yet</button></div></div>';
+      }).join('') + '</div>' + nav();
+      W.querySelectorAll('.yb .chip').forEach(function (b) {
+        b.addEventListener('click', function () { var k = b.getAttribute('data-k'); S.g[k] = b.getAttribute('data-v') === '1'; save(); var row = b.parentNode; row.querySelectorAll('.chip').forEach(function (c) { var on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); });
+      });
+      bindNav();
+    };
+    function gapCount() { var t = 0, n = 0; D.gaps.forEach(function (g) { g[1].forEach(function (i) { t++; if (S.g[i[0]] === true) n++; }); }); return { total: t, yes: n, empty: t - n }; }
+    function verdict(e) { return e <= 2 ? 'You are well placed. A short review is enough.' : e <= 6 ? 'A focused afternoon will close most of it.' : 'This is a common starting point. The family map, next, is the best place to begin.'; }
+    R.ms2 = function () { var c = gapCount(); milestone('You have checked the three gaps.', '<p class="lead">' + c.yes + ' of ' + c.total + ' boxes are ticked. ' + verdict(c.empty) + '</p>'); };
+    R.routes = function (id) {
+      var gain = id === 'routes:gain', list = gain ? D.routesGain : D.routesRisk;
+      W.innerHTML = head('s3', gain ? 'When part of a holding is taken out at a target' : 'When risk is reduced at a line', esc(X.routes[0]) + ' Tap the routes you would like to understand better. This is a mapping exercise about how you think, not an instruction for any coin.') +
+        opts(list.map(function (r) { return { v: r[0], t: r[1], s: r[2] }; }), Object.keys(S.routes).filter(function (k) { return S.routes[k]; }), true) + nav();
+      W.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { var r = list[+b.getAttribute('data-i')][0]; S.routes[r] = !S.routes[r]; save(); var on = !!S.routes[r]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); });
+      bindNav();
+    };
+    R.rule = function () {
+      W.innerHTML = head('s3', 'Your rule, decided before the market moves', 'One sentence about what you will do when a number is hit. Writing it while the market is quiet is the point. You can skip this.') + textField('ru', 'My rule', S.rule, 160) + nav({ skip: true });
+      guardInput($('ru'), function (v) { S.rule = v; }); bindNav();
+    };
+    R.ms3 = function () { milestone('You have thought it through before it happens.', '<p class="lead">That is the part most people do in a hurry, when the number is already on the screen.</p>'); };
+    R.fam = function (id) {
+      var k = id.split(':')[1], Q = {
+        trusted: ['The person who knows this map exists', 'Who should know that this map exists and where to find it?', D.family.trusted, 'trusted'],
+        helper: ['The person who can help with the technical side', 'Who could help them with the technical side if needed?', D.family.helper, 'helper'],
+        page: ['Where the written page is kept', 'Where will the written page be kept?', D.family.page, 'page'],
+        seed: ['Where the seed phrase backup is kept', 'Where is your seed phrase backup kept? A location only, never the words.', D.family.seed, 'seed'],
+        review: ['', 'When will you look at this map again?', null, 'review']
+      }[k];
+      if (k === 'review') {
+        W.innerHTML = head('s4', Q[1], 'A map that is not reviewed goes out of date. Pick a moment now.') + chips(D.review.map(function (r) { return r[0]; }), (D.review.filter(function (r) { return r[1] === S.map.rm; })[0] || [''])[0], false) + nav({ disabled: !S.map.rm });
+        W.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { S.map.rm = D.review[+b.getAttribute('data-i')][1]; save(); render(); }); });
+        bindNav(); return;
+      }
+      var val = S.map[Q[3]] || '', known = Q[2].indexOf(val) > -1;
+      W.innerHTML = head('s4', Q[1], k === 'trusted' ? 'The map tells your family what exists and where to look. It contains no secrets.' : '') + chips(Q[2], val, false) +
+        '<label class="fl" for="fo">Or write it in your own words</label><input class="f" id="fo" maxlength="80" value="' + (known ? '' : esc(val)) + '"><p class="warn" id="warn" hidden>That looks like a seed phrase. We cleared it. Never type one here.</p>' + nav({ disabled: !val });
+      W.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { S.map[Q[3]] = Q[2][+b.getAttribute('data-i')]; save(); render(); }); });
+      guardInput($('fo'), function (v) { S.map[Q[3]] = v; enable(!!v.trim()); W.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); }); }); bindNav();
+    };
+    function accounts() {
+      var by = {}, order = [];
+      placed().forEach(function (h) { if (!h.w) return; var name = h.w === 'unsure' ? 'Place still to find' : (h.a || (h.w === 'exchange' ? 'Exchange, name to add' : 'Wallet, name to add')); var kind = h.w === 'unsure' ? 'Not sure yet' : h.w === 'exchange' ? 'Exchange' : h.w === 'wallet' ? 'Wallet app' : 'Hardware wallet'; var k = name + '|' + kind; if (!by[k]) { by[k] = { name: name, kind: kind, coins: [] }; order.push(k); } by[k].coins.push(h.n); });
+      return order.map(function (k) { return by[k]; });
+    }
+    R.accounts = function () {
+      var a = accounts();
+      W.innerHTML = head('s4', 'Your accounts and wallets', 'We filled this in from your answers, so there is nothing to type. These names go into the family map.') +
+        '<div class="acc">' + (a.length ? a.map(function (x) { return '<div class="opt"><b>' + esc(x.name) + '</b><span>' + esc(x.kind) + ' · ' + esc(x.coins.join(', ')) + '</span></div>'; }).join('') : '<p>No holdings added yet.</p>') + '</div>' + nav();
+      bindNav();
+    };
+    R.ms4 = function () { milestone('Your family map is drawn.', '<p class="lead">If something happened tomorrow, the people who matter would know where to start.</p>'); };
+    R.steps = function () {
+      W.innerHTML = head('s5', 'Which of these will you do?', 'Small steps, in this order. Tap the ones you commit to. They go into your guide as a checklist.') +
+        opts(D.steps.map(function (s) { return { v: s[0], t: s[2], s: s[1] }; }), Object.keys(S.steps).filter(function (k) { return S.steps[k]; }), true) + nav();
+      W.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { var k = D.steps[+b.getAttribute('data-i')][0]; S.steps[k] = !S.steps[k]; save(); var on = !!S.steps[k]; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); });
+      bindNav();
+    };
+    R.ms5 = function () { var n = Object.keys(S.steps).filter(function (k) { return S.steps[k]; }).length; milestone('You have chosen your first steps.', '<p class="lead">' + (n ? n + ' step' + (n === 1 ? '' : 's') + ' committed.' : 'You can add steps later.') + ' Your guide is ready.</p>', 'See my guide'); };
 
-  /* the composed guide */
-  function fmtDate(v) { if (!v) return ''; var d = new Date(v + 'T12:00:00'); return isNaN(d) ? v : d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }); }
-  function paras(list) { return list.filter(function (x) { return typeof x === 'string'; }).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }
-  function chosen(list) { return '<ul>' + list.map(function (r) { return '<li class="' + (S.routes[r[0]] ? 'on' : '') + '"><b>' + esc(r[1]) + '.</b> ' + esc(r[2]) + '</li>'; }).join('') + '</ul>'; }
-  function compose() {
-    var c = gapCount(), today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
-    var rows = S.holdings.filter(function (h) { return h.n || h.w || h.b || h.r; });
-    var blank = rows.length ? 0 : 5, m = S.map || {};
-    var h = '<div class="dtop"><div class="wm">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></div><div class="small">' + esc(G.subtitle) + '</div></div>' +
-      '<p class="script">' + esc(G.title) + '</p><h1>My guide' + (S.name ? ', ' + esc(S.name) : '') + '</h1><p class="small">Made on ' + today + ' from my own answers, with the explanations from the workshop. Structure before speculation.</p>';
-    h += '<h2>1. Who holds the keys</h2>' + paras(X.exchangeWallet);
-    h += '<h3>What I hold</h3><table><tr><th style="width:24%">Holding</th><th style="width:19%">Where it sits</th><th style="width:19%">Block</th><th>Why I hold it</th></tr>';
-    rows.forEach(function (r) { h += '<tr><td>' + esc(r.n) + '</td><td>' + esc(r.w) + '</td><td>' + esc(r.b) + '</td><td>' + esc(r.r) + '</td></tr>'; });
-    for (var i = 0; i < blank; i++) h += '<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>';
-    h += '</table><p class="small">Amounts are left out on purpose. This page never holds a secret.</p>';
-    h += '<h2 class="brk">2. The Blocks</h2><p>' + esc(X.blocks[0]) + '</p><div class="kv">' + X.blocks.filter(function (x) { return typeof x !== 'string'; }).map(function (b) { return '<b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span>'; }).join('') + '</div><p>' + esc(X.blocks[X.blocks.length - 1]) + '</p>';
-    h += '<h3>Where my holdings sit in the Blocks</h3>' + (function () {
-      var by = {}; rows.forEach(function (r) { var b = r.b || 'Not placed yet'; (by[b] = by[b] || []).push(r.n || 'Unnamed'); });
-      var keys = Object.keys(by); if (!keys.length) return '<p class="small">Nothing placed yet. Return to your answers, add a holding and choose its Block.</p>';
-      return '<div class="kv">' + keys.map(function (k) { return '<b>' + esc(k) + '</b><span>' + esc(by[k].join(', ')) + '</span>'; }).join('') + '</div>';
-    })();
-    h += '<h2 class="brk">3. The three gaps</h2>';
-    D.gaps.forEach(function (g) { h += '<h3>' + esc(g[0]) + '</h3><p>' + esc(X.gaps[g[0]] || '') + '</p><ul>' + g[1].map(function (i) { return '<li class="' + (S.gaps[i[0]] ? 'on' : '') + '">' + esc(i[1]) + '</li>'; }).join('') + '</ul>'; });
-    h += '<div class="note"><b>My result.</b> ' + c.empty + ' empty box' + (c.empty === 1 ? '' : 'es') + ' out of ' + c.total + '. ' + verdict(c.empty) + '</div>';
-    h += '<h2 class="brk">4. Where capital goes</h2>' + paras(X.routes);
-    h += '<h3>When part of a holding is taken out at a target. Ticked: the routes I want to understand better</h3>' + chosen(D.routesGain);
-    h += '<h3>When risk is reduced at a line. Ticked: the routes I want to understand better</h3>' + chosen(D.routesRisk);
-    h += '<h3>My rule, decided before the market moves</h3><p>' + (S.rule ? esc(S.rule) : '&nbsp;') + '</p><p class="small">A mapping exercise about how I think, not an instruction for any coin.</p>';
-    h += '<h3>When something other than the market goes wrong</h3>' + paras(X.shield);
-    h += '<h2 class="brk">5. My family map</h2><div class="kv"><b>The person who knows this map exists</b><span>' + esc(m.trusted) + '</span><b>The person who can help with the technical side</b><span>' + esc(m.helper) + '</span><b>Where the written page is kept</b><span>' + esc(m.page) + '</span><b>Where the seed phrase backup is kept</b><span>' + esc(m.seed) + '</span><b>I will review this map on</b><span>' + esc(fmtDate(m.review)) + '</span></div>';
-    h += '<h3>Accounts and wallets, names only</h3><table><tr><th style="width:30%">Name</th><th style="width:22%">Exchange or wallet</th><th>Where the login email or the device is kept</th></tr>' + '<tr><td>&nbsp;</td><td></td><td></td></tr>'.repeat(6) + '</table>';
-    h += '<div class="note"><b>Never on this page.</b> Seed phrases, passwords, private keys and recovery codes. The map only points to where things are and who can help.</div>';
-    h += '<h2>6. My first steps</h2><ul>' + D.steps.map(function (s) { var d = S.steps[s[0]] || {}; return '<li class="' + (d.done ? 'on' : '') + '"><b>' + esc(s[2]) + '.</b> ' + esc(s[1]) + (d.date ? ' <i>By ' + esc(fmtDate(d.date)) + '.</i>' : '') + '</li>'; }).join('') + '</ul>';
-    h += '<h2 class="brk">7. Spotting a scam</h2><p>Scams change shape, but they lean on the same few things. Watch for these.</p><ul class="plain">' + X.scam.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p><b>' + esc(X.scamClose) + '</b></p>';
-    h += '<h2>8. A short glossary</h2><div class="kv">' + X.glossary.map(function (g) { return '<b>' + esc(g[0]) + '</b><span>' + esc(g[1]) + '</span>'; }).join('') + '</div>';
-    h += '<h2>9. What comes next</h2><p>' + esc(X.ladder) + '</p>';
-    h += '<div class="note"><b>Where to go from here.</b> The free 2-minute Quick Check at <a href="https://borghiconsulting.com/check">borghiconsulting.com/check</a>. At the end you can book a free 30 minute call with Alessandro or Giulia. There is no obligation.</div>';
-    h += '<p class="script">We take our clients by the hand. Not by the wallet.</p>';
-    h += '<div class="foot"><p>Educational information only. Not financial, legal or tax advice. Nothing in this guide is a recommendation about any asset. Our <a href="https://borghiconsulting.com/terms_UtC">Terms</a> and <a href="https://borghiconsulting.com/terms_UtC#privacy">Privacy Policy</a> apply.</p>' +
-      '<p class="who"><b>Uncrypto The Crypto™ · Borghi Consulting™</b><br>Alessandro Borghi · Giulia D’Agostino<br>Perth, Western Australia</p></div>';
-    $('doc').innerHTML = h;
-  }
-  function ctaLinks() {
-    var s6 = $('s6'), box = el('div', { 'class': 'links', style: 'margin-top:1rem' });
-    box.appendChild(el('a', { 'class': 'btn ghost', href: '/check' }, 'Take the 2-minute Quick Check'));
-    s6.appendChild(el('p', { 'class': 'small', style: 'margin-top:1.2rem' }, 'When you are ready for the next step. It is free, takes about two minutes, and at the end you can book a free 30 minute call.')); s6.appendChild(box);
-  }
+    /* final: summary, preview, and the way to the full PDF */
+    function summaryHtml() {
+      var c = gapCount(), p = placed();
+      return '<div class="sum"><div><b>' + p.length + '</b><span>holdings mapped</span></div><div><b>' + c.yes + '/' + c.total + '</b><span>boxes ticked</span></div><div><b>' + Object.keys(S.steps).filter(function (k) { return S.steps[k]; }).length + '</b><span>first steps chosen</span></div></div>';
+    }
+    function previewHtml() {
+      var p = placed();
+      return '<div class="prev"><p class="sec">Preview of your guide</p><h3>What I hold</h3><table><tr><th>Holding</th><th>Where it sits</th><th>Block</th></tr>' + p.slice(0, 4).map(function (h) { return '<tr><td>' + esc(h.n) + '</td><td>' + esc(placeLabel(h)) + '</td><td>' + esc(h.b) + '</td></tr>'; }).join('') + '</table>' +
+        (p.length > 4 ? '<p class="small">and ' + (p.length - 4) + ' more</p>' : '') + '<div class="fade"><p><b>The full guide also has</b></p><ul><li>The Blocks and where your holdings sit in them</li><li>The three gaps, explained, with your result</li><li>Your routes and your rule</li><li>Your family map and your accounts</li><li>Your first steps as a checklist</li><li>How to spot a scam, and a short glossary</li></ul></div></div>';
+    }
+    R.final = function () {
+      hooks.event('completed');
+      var u = hooks.unlocked();
+      W.innerHTML = '<p class="sec">Your guide is ready</p><h2>' + (S.name ? esc(S.name) + ', here is what you built' : 'Here is what you built') + '</h2>' + summaryHtml() + previewHtml() +
+        (u ? '<div class="cta"><p><b>Your full guide is unlocked.</b></p><div class="wnav"><button class="btn" type="button" id="wpdf">Save as PDF</button><button class="btn ghost" type="button" id="wview">Read it here first</button></div><p class="small">Save as PDF opens your browser’s print window. Choose Save as PDF as the destination. On a phone, use Share and then Save to Files.</p></div>' :
+        '<div class="cta"><p><b>Want the complete guide as a PDF?</b></p><p>It is free. Complete our two-minute Quick Check once and the full guide unlocks for you.</p>' +
+        '<label class="acc"><input type="checkbox" id="cons"' + (S.consent ? ' checked' : '') + '><span>Keep a copy of my answers on my account, so I can open the guide from any device. I can ask for it to be removed at any time.</span></label>' +
+        '<div class="wnav"><button class="btn" type="button" id="wqc">Get my full guide</button></div><p class="err" id="werr" role="alert"></p><p class="skip"><button type="button" class="linkbtn" id="wfin">I have finished the Quick Check</button></p></div>') +
+        '<p class="skip"><button type="button" class="linkbtn" id="wback">Back to my answers</button></p>';
+      $('wback').addEventListener('click', function () { step(-1); });
+      if (u) { $('wpdf').addEventListener('click', wantPdf); $('wview').addEventListener('click', showDoc); return; }
+      $('cons').addEventListener('change', function (e) { S.consent = e.target.checked; save(); });
+      $('wqc').addEventListener('click', function () {
+        var b = $('wqc'); b.disabled = true; b.textContent = 'One moment';
+        (S.consent ? hooks.save(S) : Promise.resolve()).then(function () { return hooks.code(); }).then(function (code) { location.href = '/check?guide=' + encodeURIComponent(code); },
+          function () { b.disabled = false; b.textContent = 'Get my full guide'; $('werr').textContent = 'That did not work. Please try again.'; });
+      });
+      $('wfin').addEventListener('click', function () { hooks.refresh().then(function (ok) { if (ok) render(); else $('werr').textContent = 'The Quick Check is not finished yet. Complete it, then come back and try again.'; }); });
+    };
 
-  /* Saving as a PDF needs the Quick Check once. The guide itself is free to use. */
-  function lockPanel(show) { var p = $('lock'); if (p) p.hidden = !show; }
-  function wantPdf() {
-    compose();
-    if (hooks.unlocked()) { lockPanel(false); window.print(); return; }
-    lockPanel(true); $('lock').scrollIntoView({ block: 'center' });
-  }
-  $('lockgo').addEventListener('click', function () {
-    var b = $('lockgo'); b.disabled = true; b.textContent = 'One moment';
-    hooks.code().then(function (code) { location.href = '/check?guide=' + encodeURIComponent(code); }, function () { b.disabled = false; b.textContent = 'Take the Quick Check'; $('lockerr').textContent = 'That did not work. Please try again.'; });
-  });
-  $('lockrefresh').addEventListener('click', function () {
-    hooks.refresh().then(function (ok) { if (ok) { lockPanel(false); $('lockerr').textContent = ''; wantPdf(); } else $('lockerr').textContent = 'The Quick Check is not finished yet. Complete it, then come back and try again.'; });
-  });
+    /* the composed guide */
+    function fmtDate(months) { var d = new Date(); d.setMonth(d.getMonth() + months); return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    function paras(list) { return list.filter(function (x) { return typeof x === 'string'; }).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''); }
+    function chosen(list) { return '<ul>' + list.map(function (r) { return '<li class="' + (S.routes[r[0]] ? 'on' : '') + '"><b>' + esc(r[1]) + '.</b> ' + esc(r[2]) + '</li>'; }).join('') + '</ul>'; }
+    function compose() {
+      var c = gapCount(), today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }), p = placed(), m = S.map || {};
+      var h = '<div class="dtop"><div class="wm">UNCRYPTO <span>THE CRYPTO™</span><small>by Borghi Consulting™</small></div><div class="small">' + esc(G.subtitle) + '</div></div>' +
+        '<p class="script">' + esc(G.title) + '</p><h1>My guide' + (S.name ? ', ' + esc(S.name) : '') + '</h1><p class="small">Made on ' + today + ' from my own answers, with the explanations from the workshop. Structure before speculation.</p>';
+      h += '<h2>1. Who holds the keys</h2>' + paras(X.exchangeWallet) + '<h3>What I hold</h3><table><tr><th style="width:22%">Holding</th><th style="width:24%">Where it sits</th><th style="width:20%">Block</th><th>Why I hold it</th></tr>' +
+        p.map(function (x) { return '<tr><td>' + esc(x.n) + '</td><td>' + esc(placeLabel(x)) + '</td><td>' + esc(x.b) + '</td><td>' + esc((x.r || []).concat(x.rt ? [x.rt] : []).join('; ')) + '</td></tr>'; }).join('') + '</table><p class="small">Amounts are left out on purpose. This page never holds a secret.</p>';
+      h += '<h2 class="brk">2. The Blocks</h2><p>' + esc(X.blocks[0]) + '</p><div class="kv">' + X.blocks.filter(function (x) { return typeof x !== 'string'; }).map(function (b) { return '<b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span>'; }).join('') + '</div><p>' + esc(X.blocks[X.blocks.length - 1]) + '</p>';
+      h += '<h3>Where my holdings sit in the Blocks</h3>' + (function () { var by = {}; p.forEach(function (x) { var b = x.b || 'Not placed yet'; (by[b] = by[b] || []).push(x.n); }); var k = Object.keys(by); return k.length ? '<div class="kv">' + k.map(function (b) { return '<b>' + esc(b) + '</b><span>' + esc(by[b].join(', ')) + '</span>'; }).join('') + '</div>' : '<p class="small">Nothing placed yet.</p>'; })();
+      h += '<h2 class="brk">3. The three gaps</h2>';
+      D.gaps.forEach(function (g) { h += '<h3>' + esc(g[0]) + '</h3><p>' + esc(X.gaps[g[0]] || '') + '</p><ul>' + g[1].map(function (i) { return '<li class="' + (S.g[i[0]] === true ? 'on' : '') + '">' + esc(i[1]) + '</li>'; }).join('') + '</ul>'; });
+      h += '<div class="note"><b>My result.</b> ' + c.yes + ' of ' + c.total + ' boxes ticked. ' + verdict(c.empty) + '</div>';
+      h += '<h2 class="brk">4. Where capital goes</h2>' + paras(X.routes) + '<h3>When part of a holding is taken out at a target. Ticked: the routes I want to understand better</h3>' + chosen(D.routesGain) + '<h3>When risk is reduced at a line. Ticked: the routes I want to understand better</h3>' + chosen(D.routesRisk);
+      h += '<h3>My rule, decided before the market moves</h3><p>' + (S.rule ? esc(S.rule) : 'Not written yet.') + '</p><p class="small">A mapping exercise about how I think, not an instruction for any coin.</p><h3>When something other than the market goes wrong</h3>' + paras(X.shield);
+      h += '<h2 class="brk">5. My family map</h2><div class="kv"><b>The person who knows this map exists</b><span>' + esc(m.trusted) + '</span><b>The person who can help with the technical side</b><span>' + esc(m.helper) + '</span><b>Where the written page is kept</b><span>' + esc(m.page) + '</span><b>Where the seed phrase backup is kept</b><span>' + esc(m.seed) + '</span><b>I will review this map on</b><span>' + (m.rm ? esc(fmtDate(m.rm)) : '') + '</span></div>';
+      h += '<h3>Accounts and wallets, names only</h3><table><tr><th style="width:30%">Name</th><th style="width:22%">Type</th><th>Holdings on it</th></tr>' + accounts().map(function (a) { return '<tr><td>' + esc(a.name) + '</td><td>' + esc(a.kind) + '</td><td>' + esc(a.coins.join(', ')) + '</td></tr>'; }).join('') + '</table>';
+      h += '<div class="note"><b>Never on this page.</b> Seed phrases, passwords, private keys and recovery codes. The map only points to where things are and who can help.</div>';
+      h += '<h2>6. My first steps</h2><ul>' + D.steps.map(function (s) { return '<li class="' + (S.steps[s[0]] ? 'on' : '') + '"><b>' + esc(s[2]) + '.</b> ' + esc(s[1]) + '</li>'; }).join('') + '</ul>';
+      h += '<h2 class="brk">7. Spotting a scam</h2><p>Scams change shape, but they lean on the same few things. Watch for these.</p><ul class="plain">' + X.scam.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><p><b>' + esc(X.scamClose) + '</b></p>';
+      h += '<h2>8. A short glossary</h2><div class="kv">' + X.glossary.map(function (g) { return '<b>' + esc(g[0]) + '</b><span>' + esc(g[1]) + '</span>'; }).join('') + '</div>';
+      h += '<h2>9. What comes next</h2><p>' + esc(X.ladder) + '</p><p class="script">Structure before speculation.</p>';
+      h += '<div class="foot"><p>Educational information only. Not financial, legal or tax advice. Nothing in this guide is a recommendation about any asset. Our <a href="https://borghiconsulting.com/terms_UtC">Terms</a> and <a href="https://borghiconsulting.com/terms_UtC#privacy">Privacy Policy</a> apply.</p><p class="who"><b>Uncrypto The Crypto™ · Borghi Consulting™</b><br>Alessandro Borghi · Giulia D’Agostino<br>Perth, Western Australia</p></div>';
+      $('doc').innerHTML = h;
+    }
+    function showDoc() { compose(); W.hidden = true; $('bar').hidden = true; $('out').hidden = false; window.scrollTo(0, 0); }
+    function wantPdf() { if (!hooks.unlocked()) return; compose(); showDoc(); window.print(); }
+    $('print').addEventListener('click', wantPdf);
+    $('edit').addEventListener('click', function () { $('out').hidden = true; W.hidden = false; $('bar').hidden = false; render(); });
+    window.addEventListener('beforeprint', function () { if (!$('out').hidden) compose(); });
 
-  $('build').addEventListener('click', function () { compose(); $('form').hidden = true; $('out').hidden = false; lockPanel(false); window.scrollTo(0, 0); });
-  $('edit').addEventListener('click', function () { $('out').hidden = true; $('form').hidden = false; window.scrollTo(0, 0); });
-  $('print').addEventListener('click', wantPdf);
-  window.addEventListener('beforeprint', function () { if (!$('out').hidden) compose(); });
-  $('reset').addEventListener('click', function () {
-    if (!confirm('This clears everything you wrote on this device. Continue?')) return;
-    try { localStorage.removeItem(KEY); } catch (e) {} mem = null; location.reload();
-  });
-
-  renderHold(); renderGaps(); renderRoutes(); renderSteps(); score(); ctaLinks(); progress();
+    function render() {
+      var id = S.cur, L = screens(); if (L.indexOf(id) < 0) id = S.cur = 'welcome';
+      var t = id.split(':')[0]; (R[t] || R.welcome)(id); progress(); var hd = W.querySelector('h1,h2'); if (hd) { hd.setAttribute('tabindex', '-1'); }
+    }
+    render();
+    return { reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; } };
   }
 })();

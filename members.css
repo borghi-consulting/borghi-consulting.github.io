@@ -74,7 +74,7 @@ footer a{color:inherit}
 @page{size:A4;margin:14mm 14mm 18mm;@bottom-center{content:"Uncrypto The Crypto™ · Borghi Consulting™ · Alessandro Borghi · Giulia D’Agostino";font:8pt 'DM Sans',sans-serif;color:#555}}
 @media print{
   body{background:#fff;font-size:10.5pt}
-  .hd,.bar,footer,.noprint,#form,#gate,#dash,#lock{display:none!important}
+  .hd,.bar,footer,.noprint,#wiz,#gate,#dash{display:none!important}
   .wrap{max-width:none;padding:0}
   #out{display:block!important}
   .doc{border:0;padding:0;border-radius:0}
@@ -99,3 +99,39 @@ footer a{color:inherit}
 .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;padding:.4rem}
 .lock{background:#fff;border:2px solid var(--ink);border-left:8px solid var(--yellow);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
 .lock p{margin:.3rem 0}.lock .nav{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem}
+
+/* step-by-step guide */
+.wiz{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1.6rem 1.3rem 1.3rem;margin:0 0 1.2rem;min-height:55vh}
+.wiz h1{font-size:clamp(2rem,6vw,2.8rem)}.wiz h2{font-size:clamp(1.8rem,5.5vw,2.4rem);margin-bottom:.5rem}
+.wiz .lead{margin:.2rem 0 1rem}
+.wiz .private{margin:0 0 1rem;font-size:.95rem}
+.opts{display:grid;gap:.7rem;margin:1rem 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.9rem 1rem;font:inherit;color:var(--ink);cursor:pointer;position:relative}
+.opts.static .opt,.acc .opt{cursor:default;margin:.4rem 0}
+.opt b{display:block;font-weight:700}.opt span{display:block;color:var(--muted);font-size:.93rem;margin-top:.15rem}
+.opt em{display:inline-block;margin:0 0 .35rem;font-style:normal;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);border-radius:999px;padding:.1rem .6rem}
+button.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--yellow);background:#fffbe6}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.55rem 1rem;min-height:44px;font:600 .95rem var(--b);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wnav{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 .4rem}
+.btn[disabled]{opacity:.4;cursor:not-allowed}.btn[disabled]:hover{background:var(--ink);color:#fff}
+.skip{margin:.4rem 0 0}
+.pick{display:grid;gap:.4rem;margin:.5rem 0}
+.pk{text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7rem .9rem;font:inherit;cursor:pointer;min-height:48px}
+.pk:hover{border-color:var(--ink)}.pk span{color:var(--muted);font-size:.9rem}.pk.own{color:var(--azure-ink);font-weight:600}
+.ms{text-align:center;padding:1rem 0}.ms .tick{width:68px;height:68px;border-radius:50%;background:var(--yellow);color:var(--ink);font-size:2.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.ms+.wnav{justify-content:center}
+.yn{display:grid;gap:.2rem;margin:1rem 0}.ynrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding:.7rem 0}
+.ynrow p{margin:0;flex:1}.yb{display:flex;gap:.4rem;flex:0 0 auto}
+@media (max-width:520px){.ynrow{flex-direction:column;align-items:flex-start}}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+.sum div{background:var(--bg);border-radius:12px;padding:.8rem;text-align:center}.sum b{display:block;font:400 2rem var(--d);letter-spacing:.03em}.sum span{font-size:.8rem;color:var(--muted)}
+.prev{border:2px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0;background:#fff}
+.prev table{width:100%;border-collapse:collapse;font-size:.9rem}.prev th{text-align:left;background:var(--ink);color:var(--yellow);font:400 1rem var(--d);letter-spacing:.05em;padding:.35rem .5rem}.prev td{border-bottom:1px solid var(--line);padding:.4rem .5rem}
+.prev h3{font-family:var(--d);font-weight:400;font-size:1.15rem;letter-spacing:.06em;color:var(--azure-ink);margin:.4rem 0}
+.fade{position:relative;margin-top:1rem;padding:.8rem 1rem;background:var(--bg);border-radius:10px}.fade ul{margin:.3rem 0;padding-left:1.1rem}
+.cta{border:2px solid var(--ink);border-left:8px solid var(--yellow);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+.cta p{margin:.3rem 0}
+.cta label.acc{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0;font-size:.95rem}.cta label.acc input{width:24px;height:24px;flex:0 0 24px;accent-color:#111}

@@ -1,11 +1,10 @@
 // Guide content for the workshop Crypto and Your Family. Served only to signed-in members (worker/members.js).
-// Plain data: a new workshop is a new file here and an entry in index.js, with no change to the page or the Worker.
+// Plain data: a new workshop is a new file here and an entry in index.js. The step-by-step page is built from `data` and `explain`.
 export default {
  "slug": "crypto-and-your-family",
  "title": "Crypto and Your Family",
  "subtitle": "Workshop Guide",
  "date": "4 February 2027",
- "html": "<div id=\"form\">\n\n  <section class=\"intro\">\n    <p class=\"sec\">Crypto and Your Family · Workshop Guide</p>\n    <h1>Your guide, made by you</h1>\n    <p class=\"lead\">This is the working page that goes with the workshop. Answer the questions, tick the boxes and fill in your map. At the end the page builds your own guide, and you can read it here or save it as a PDF.</p>\n    <p class=\"private\"><b>Private by design.</b> What you write stays on this device, in this browser. It is not sent to us or to anyone else. If you come back on the same device, your answers will still be here.</p>\n    <label class=\"fl\" for=\"name\">Your name, for the front page of your guide</label>\n    <input class=\"f\" id=\"name\" data-k=\"name\" autocomplete=\"name\" maxlength=\"80\">\n    <p class=\"warn\" id=\"warn\" role=\"alert\" hidden>That looks like a seed phrase, so it was not saved. A seed phrase, a password or a private key never goes into this guide or any other page. Write only where something is kept.</p>\n  </section>\n\n  <section id=\"s1\" class=\"blk\">\n    <p class=\"sec\">Part 1</p>\n    <h2>Who holds the keys</h2>\n    <p>Every crypto holding sits in one of two places. In an exchange account, the platform holds the keys and you hold a login. In your own wallet, you hold the keys yourself, and the seed phrase is the only way back in. Neither is wrong. What matters is that you know which is which, and that you chose it on purpose.</p>\n    <p>List what you hold, one line each. Leave out amounts. Choose where it sits, and, if you already know, which Block it belongs to.</p>\n    <details class=\"legend\"><summary>What the Blocks are, in one line each</summary>\n      <ul>\n        <li><b>SEED Block™</b> is the base of value. Stablecoins, the reserve.</li>\n        <li><b>CORE Block™</b> is conviction. Proven coins held for years.</li>\n        <li><b>YIELD Block™</b> is the coins that work in place, such as staked Ethereum.</li>\n        <li><b>INNOVATION Block™</b> is measured bets. Newer projects, kept small, with a written reason to enter and to leave.</li>\n        <li><b>FLOW Block™</b> is capital in motion between the four others. It holds nothing for long.</li>\n      </ul>\n      <p class=\"small\">The Blocks organise a wallet. They are not accounts, products or places to deposit money.</p>\n    </details>\n    <div id=\"hold\" class=\"rows\"></div>\n    <button class=\"btn ghost\" type=\"button\" id=\"addrow\">Add a holding</button>\n  </section>\n\n  <section id=\"s2\" class=\"blk\">\n    <p class=\"sec\">Part 2</p>\n    <h2>The three gaps</h2>\n    <p>Tick only what is already true today. Be honest rather than generous. Every empty box is a gap worth closing.</p>\n    <div id=\"gaps\"></div>\n    <div class=\"note\" id=\"score\" aria-live=\"polite\"></div>\n  </section>\n\n  <section id=\"s3\" class=\"blk\">\n    <p class=\"sec\">Part 3</p>\n    <h2>Where capital goes, in your own words</h2>\n    <p>In the Hive Block Strategy™, what happens when a holding reaches a level is decided in advance, so it is not decided in a hurry. The routes below are the ones we showed in the workshop. This is a mapping exercise about how you think, not an instruction for any coin.</p>\n    <fieldset class=\"chk\"><legend>When part of a holding is taken out at a target, which routes do you want to understand better</legend>\n      <div id=\"routes-gain\"></div>\n    </fieldset>\n    <fieldset class=\"chk\"><legend>When risk is reduced at a line, which routes do you want to understand better</legend>\n      <div id=\"routes-risk\"></div>\n    </fieldset>\n    <label class=\"fl\" for=\"rule\">One rule, in a sentence, that you would like to decide before the market moves</label>\n    <textarea class=\"f\" id=\"rule\" data-k=\"rule\" maxlength=\"400\" rows=\"3\"></textarea>\n  </section>\n\n  <section id=\"s4\" class=\"blk\">\n    <p class=\"sec\">Part 4</p>\n    <h2>Your family map</h2>\n    <p>The map tells your family what exists and where to look. It contains no secrets. Write only locations and names.</p>\n    <label class=\"fl\" for=\"m_trusted\">The person who knows this map exists</label>\n    <input class=\"f\" id=\"m_trusted\" data-k=\"map.trusted\" maxlength=\"120\">\n    <label class=\"fl\" for=\"m_helper\">The person who can help them with the technical side</label>\n    <input class=\"f\" id=\"m_helper\" data-k=\"map.helper\" maxlength=\"120\">\n    <label class=\"fl\" for=\"m_page\">Where the written page is kept</label>\n    <input class=\"f\" id=\"m_page\" data-k=\"map.page\" maxlength=\"160\">\n    <label class=\"fl\" for=\"m_seed\">Where the seed phrase backup is kept, as a location only</label>\n    <input class=\"f\" id=\"m_seed\" data-k=\"map.seed\" maxlength=\"160\">\n    <label class=\"fl\" for=\"m_review\">When you will review this map</label>\n    <input class=\"f\" id=\"m_review\" data-k=\"map.review\" type=\"date\">\n  </section>\n\n  <section id=\"s5\" class=\"blk\">\n    <p class=\"sec\">Part 5</p>\n    <h2>Your first steps</h2>\n    <p>Small steps, in this order. Tick each one when it is done, and add a date if it helps.</p>\n    <div id=\"steps\"></div>\n  </section>\n\n  <section id=\"s6\" class=\"blk final\">\n    <p class=\"sec\">Part 6</p>\n    <h2>Build your guide</h2>\n    <p>The page puts your answers together into one document, with a short explanation of each part. You can read it here first. To save it as a PDF, you complete our free Quick Check once.</p>\n    <div class=\"nav\">\n      <button class=\"btn\" type=\"button\" id=\"build\">Build my guide</button>\n      <button class=\"btn ghost\" type=\"button\" id=\"reset\">Clear everything</button>\n    </div>\n  </section>\n\n</div>",
  "explain": {
   "exchangeWallet": [
    "Every crypto holding sits in one of two places. In an exchange account, the platform holds the keys and you hold a login. In your own wallet, you hold the keys yourself, and the seed phrase is the only way back in.",
@@ -246,6 +245,413 @@ export default {
     "p5",
     "Complete the written plan on one page, keep it with your other important papers and review it twice a year.",
     "Within three months"
+   ]
+  ],
+  "coins": [
+   [
+    "Bitcoin",
+    "BTC"
+   ],
+   [
+    "Ethereum",
+    "ETH"
+   ],
+   [
+    "Tether",
+    "USDT"
+   ],
+   [
+    "USD Coin",
+    "USDC"
+   ],
+   [
+    "XRP",
+    "XRP"
+   ],
+   [
+    "BNB",
+    "BNB"
+   ],
+   [
+    "Solana",
+    "SOL"
+   ],
+   [
+    "TRON",
+    "TRX"
+   ],
+   [
+    "Dogecoin",
+    "DOGE"
+   ],
+   [
+    "Cardano",
+    "ADA"
+   ],
+   [
+    "Chainlink",
+    "LINK"
+   ],
+   [
+    "Avalanche",
+    "AVAX"
+   ],
+   [
+    "Stellar",
+    "XLM"
+   ],
+   [
+    "Sui",
+    "SUI"
+   ],
+   [
+    "Hedera",
+    "HBAR"
+   ],
+   [
+    "Bitcoin Cash",
+    "BCH"
+   ],
+   [
+    "Litecoin",
+    "LTC"
+   ],
+   [
+    "Toncoin",
+    "TON"
+   ],
+   [
+    "Shiba Inu",
+    "SHIB"
+   ],
+   [
+    "Polkadot",
+    "DOT"
+   ],
+   [
+    "Uniswap",
+    "UNI"
+   ],
+   [
+    "Monero",
+    "XMR"
+   ],
+   [
+    "NEAR Protocol",
+    "NEAR"
+   ],
+   [
+    "Aave",
+    "AAVE"
+   ],
+   [
+    "Cosmos",
+    "ATOM"
+   ],
+   [
+    "Polygon",
+    "POL"
+   ],
+   [
+    "Arbitrum",
+    "ARB"
+   ],
+   [
+    "Optimism",
+    "OP"
+   ],
+   [
+    "Algorand",
+    "ALGO"
+   ],
+   [
+    "Ethereum Classic",
+    "ETC"
+   ],
+   [
+    "Filecoin",
+    "FIL"
+   ],
+   [
+    "VeChain",
+    "VET"
+   ],
+   [
+    "Internet Computer",
+    "ICP"
+   ],
+   [
+    "Aptos",
+    "APT"
+   ],
+   [
+    "Render",
+    "RENDER"
+   ],
+   [
+    "Injective",
+    "INJ"
+   ],
+   [
+    "Dai",
+    "DAI"
+   ],
+   [
+    "Ethena USDe",
+    "USDe"
+   ],
+   [
+    "PayPal USD",
+    "PYUSD"
+   ],
+   [
+    "Lido Staked Ether",
+    "stETH"
+   ],
+   [
+    "Pepe",
+    "PEPE"
+   ],
+   [
+    "Bonk",
+    "BONK"
+   ],
+   [
+    "Cronos",
+    "CRO"
+   ],
+   [
+    "Kaspa",
+    "KAS"
+   ],
+   [
+    "Hyperliquid",
+    "HYPE"
+   ],
+   [
+    "Ondo",
+    "ONDO"
+   ],
+   [
+    "Maker",
+    "MKR"
+   ],
+   [
+    "The Graph",
+    "GRT"
+   ],
+   [
+    "Sei",
+    "SEI"
+   ],
+   [
+    "Tezos",
+    "XTZ"
+   ],
+   [
+    "Immutable",
+    "IMX"
+   ],
+   [
+    "Quant",
+    "QNT"
+   ],
+   [
+    "Stacks",
+    "STX"
+   ],
+   [
+    "Celestia",
+    "TIA"
+   ],
+   [
+    "Jupiter",
+    "JUP"
+   ],
+   [
+    "Worldcoin",
+    "WLD"
+   ],
+   [
+    "First Digital USD",
+    "FDUSD"
+   ]
+  ],
+  "whereTypes": [
+   [
+    "exchange",
+    "On an exchange",
+    "A company platform such as Binance or Coinbase. You hold a login, and the platform holds the keys."
+   ],
+   [
+    "wallet",
+    "In a wallet app I control",
+    "An app on your phone or computer, such as MetaMask or Phantom. You hold the keys and the seed phrase, and nobody can reset it for you."
+   ],
+   [
+    "hardware",
+    "On a hardware wallet",
+    "A small device kept offline, such as a Ledger or Trezor. You hold the keys, and the seed phrase is the way back in."
+   ],
+   [
+    "unsure",
+    "I am not sure",
+    "That is a fine answer. It is the first thing the guide will help you find out."
+   ]
+  ],
+  "venues": {
+   "exchange": [
+    "Binance",
+    "Coinbase",
+    "Kraken",
+    "Bybit",
+    "OKX",
+    "Crypto.com",
+    "CoinSpot",
+    "Swyftx",
+    "Independent Reserve",
+    "BTC Markets",
+    "Gemini",
+    "Bitget",
+    "KuCoin"
+   ],
+   "wallet": [
+    "MetaMask",
+    "Phantom",
+    "Trust Wallet",
+    "Exodus",
+    "Coinbase Wallet",
+    "Rabby",
+    "Solflare"
+   ],
+   "hardware": [
+    "Ledger",
+    "Trezor",
+    "Tangem",
+    "Keystone",
+    "BitBox"
+   ]
+  },
+  "blockCards": [
+   [
+    "SEED Block™",
+    "Base of value",
+    "Stablecoins, the reserve. Nothing has to be reduced in a hurry."
+   ],
+   [
+    "CORE Block™",
+    "Conviction",
+    "Proven coins held for years, such as Bitcoin and Ethereum."
+   ],
+   [
+    "YIELD Block™",
+    "Working in place",
+    "Coins that earn rewards while they stay put, such as staked Ethereum."
+   ],
+   [
+    "INNOVATION Block™",
+    "Measured bets",
+    "Newer or smaller projects, kept small, with a written reason to enter and to leave."
+   ],
+   [
+    "Not sure yet",
+    "Not sure yet",
+    "A fine answer. You can place it later."
+   ]
+  ],
+  "suggest": {
+   "USDT": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "USDC": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "DAI": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "USDe": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "PYUSD": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "FDUSD": [
+    "SEED Block™",
+    "It is a stablecoin, designed to hold a steady value."
+   ],
+   "BTC": [
+    "CORE Block™",
+    "Proven over many years."
+   ],
+   "ETH": [
+    "CORE Block™",
+    "Proven over many years."
+   ],
+   "stETH": [
+    "YIELD Block™",
+    "It is Ethereum that earns staking rewards while it stays in place."
+   ]
+  },
+  "suggestDefault": [
+   "INNOVATION Block™",
+   "Coins outside Bitcoin, Ethereum and the stablecoins are usually placed here, kept small."
+  ],
+  "why": [
+   "A long-term holding for my family",
+   "A reserve I can reach quickly",
+   "I want it to earn rewards",
+   "A small bet on something new",
+   "Someone recommended it",
+   "I am not sure any more"
+  ],
+  "family": {
+   "trusted": [
+    "My partner",
+    "A parent",
+    "A brother or sister",
+    "An adult child",
+    "A close friend",
+    "A lawyer or accountant",
+    "No one yet"
+   ],
+   "helper": [
+    "My partner",
+    "A relative who knows crypto",
+    "A friend who knows crypto",
+    "My lawyer or accountant",
+    "No one yet"
+   ],
+   "page": [
+    "A home safe",
+    "A locked drawer or filing cabinet",
+    "A bank safe deposit box",
+    "With my lawyer",
+    "I have not written it yet"
+   ],
+   "seed": [
+    "A home safe",
+    "A bank safe deposit box",
+    "Split between two safe places",
+    "I am not sure where it is"
+   ]
+  },
+  "review": [
+   [
+    "In 3 months",
+    3
+   ],
+   [
+    "In 6 months",
+    6
+   ],
+   [
+    "In 12 months",
+    12
    ]
   ]
  }

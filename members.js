@@ -34,16 +34,16 @@
     api('/api/members/guide/' + slug).then(function (r) {
       if (!r.ok) { if (r.error === 'session') return show('gate'); return alert('This guide is not available right now. Please try again.'); }
       state.slug = slug; state.unlocked = !!r.unlocked;
-      $('form').innerHTML = r.guide.html;
-      $('out').hidden = true;
+      $('out').hidden = true; $('wiz').hidden = false;
       show('guide');
       window.BCGuide.start(r.guide, {
+        name: r.name, answers: r.answers,
         unlocked: function () { return state.unlocked; },
         code: function () { return api('/api/members/code/' + slug, {}).then(function (c) { if (!c.ok) throw new Error('code'); return c.code; }); },
-        refresh: function () { return api('/api/members/me').then(function (m) { var w = (m.workshops || []).filter(function (x) { return x.slug === slug; })[0]; state.unlocked = !!(w && w.unlocked); return state.unlocked; }); }
+        refresh: function () { return api('/api/members/me').then(function (m) { var w = (m.workshops || []).filter(function (x) { return x.slug === slug; })[0]; state.unlocked = !!(w && w.unlocked); return state.unlocked; }); },
+        save: function (answers) { return api('/api/members/save/' + slug, { consent: true, answers: answers }).then(function (x) { if (!x.ok) throw new Error('save'); }); },
+        event: function (type) { var k = 'bc-ev-' + slug + type; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {} api('/api/members/event/' + slug, { type: type }); }
       });
-      // coming back from the Quick Check: look again at once
-      if (location.hash === '#done') { $('lockrefresh').click(); }
     });
   }
 
