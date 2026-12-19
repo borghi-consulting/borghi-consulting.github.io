@@ -11,6 +11,7 @@ PAGES = {  # page -> label shown in answers (services_pricing.html is unlisted: 
     'what-does-diversification-mean-in-crypto.html': 'Article: diversification',
     'how-is-crypto-taxed-in-australia.html': 'Article: crypto tax',
     'what-happens-to-your-crypto-if-something-happens-to-you.html': 'Article: crypto and your family',
+    'why-would-a-bank-block-a-payment-to-a-crypto-exchange.html': 'Article: bank blocks on crypto payments',
     'terms_UtC.html': 'Terms: Uncrypto The Crypto™', 'terms_MtM.html': 'Terms: Managing The Management™',
 }
 def url(page):  # clean URLs: about.html -> about, index.html -> /
