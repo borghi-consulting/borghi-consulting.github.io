@@ -80,12 +80,16 @@ function tellHbm(env, p, ctx) {
     for (let i = 0; i < 3; i++) {
       let retry = false;
       try {
-        const r = await fetch(env.HBM_EVENTS_URL, { method: 'POST', redirect: 'follow', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(8000) });
+        const r = await fetch(env.HBM_EVENTS_URL, { method: 'POST', redirect: 'follow', headers: { 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(Number(env.HBM_TIMEOUT_MS ?? 25000)) });
         let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
         if (j && j.ok === true) return;
         if (j && (j.error === 'busy' || j.error === 'server_error')) retry = true;
         else { console.log('hbm events: not accepted' + (j && j.error ? ' (' + j.error + (j.detail ? ': ' + j.detail : '') + ')' : '') + (j && j.error === 'refused' ? ', CONFIG ERROR: check HBM_EVENTS_KEY' : '')); return; }
-      } catch (e) { retry = true; console.log('hbm events: network error'); }
+      } catch (e) {
+        // A timeout is never retried: HBM may still be working on it (a draft takes about 15 s), and a second call would make a second draft.
+        if (e && e.name === 'TimeoutError') { console.log('hbm events: no answer in time, not retried'); return; }
+        retry = true; console.log('hbm events: network error');
+      }
       if (retry && i < 2) await wait(gap * (i + 1)); else return;
     }
   };
