@@ -2,7 +2,6 @@
 (function () {
   'use strict';
   var KEY = 'bc-workshop-guide-v1';
-  var BOOK = [['Book with Alessandro', 'https://calendar.app.google/3esCHEhRyxo4A9hN7'], ['Book with Giulia', 'https://calendar.app.google/DDAH687Z8kctR2Ve6']];
   var WHERE = ['', 'Exchange account', 'My own wallet', 'Both', 'Not sure yet'];
   var BLOCKS = ['', 'SEED Block™', 'CORE Block™', 'YIELD Block™', 'INNOVATION Block™', 'Not sure yet'];
   var BLOCK_HINT = {
@@ -181,7 +180,7 @@
     h += '<h2>My family map</h2><div class="kv"><b>The person who knows this map exists</b><span>' + esc(m.trusted) + '</span><b>The person who can help with the technical side</b><span>' + esc(m.helper) + '</span><b>Where the written page is kept</b><span>' + esc(m.page) + '</span><b>Where the seed phrase backup is kept</b><span>' + esc(m.seed) + '</span><b>I will review this map on</b><span>' + esc(fmtDate(m.review)) + '</span></div>';
     h += '<div class="note"><b>Never on this page.</b> Seed phrases, passwords, private keys and recovery codes. The map only points to where things are and who can help.</div>';
     h += '<h2>My first steps</h2><ul>' + STEPS.map(function (s) { var d = S.steps[s[0]] || {}; return '<li class="' + (d.done ? 'on' : '') + '"><b>' + esc(s[2]) + '.</b> ' + esc(s[1]) + (d.date ? ' <i>By ' + esc(fmtDate(d.date)) + '.</i>' : '') + '</li>'; }).join('') + '</ul>';
-    h += '<div class="note"><b>Where to go from here.</b> The free 2-minute Quick Check at borghiconsulting.com/check, or a free 30 minute call with Alessandro or Giulia. There is no obligation.</div>';
+    h += '<div class="note"><b>Where to go from here.</b> The free 2-minute Quick Check at borghiconsulting.com/check. At the end you can book a free 30 minute call with Alessandro or Giulia. There is no obligation.</div>';
     h += '<p class="script">We take our clients by the hand. Not by the wallet.</p>';
     h += '<p class="foot">Educational information only. Not financial, legal or tax advice. Nothing in this guide is a recommendation about any asset. Uncrypto The Crypto™ by Borghi Consulting™.</p>';
     $('doc').innerHTML = h;
@@ -189,8 +188,7 @@
   function ctaLinks() {
     var s6 = $('s6'), box = el('div', { 'class': 'links', style: 'margin-top:1rem' });
     box.appendChild(el('a', { 'class': 'btn ghost', href: '/check' }, 'Take the 2-minute Quick Check'));
-    BOOK.forEach(function (b) { box.appendChild(el('a', { 'class': 'btn ghost', href: b[1], rel: 'noopener', target: '_blank' }, esc(b[0]))); });
-    s6.appendChild(el('p', { 'class': 'small', style: 'margin-top:1.2rem' }, 'When you are ready for the next step, both are free and there is no obligation.')); s6.appendChild(box);
+    s6.appendChild(el('p', { 'class': 'small', style: 'margin-top:1.2rem' }, 'When you are ready for the next step. It is free, takes about two minutes, and at the end you can book a free 30 minute call.')); s6.appendChild(box);
   }
 
   $('build').addEventListener('click', function () { compose(); $('form').hidden = true; $('out').hidden = false; window.scrollTo(0, 0); });
