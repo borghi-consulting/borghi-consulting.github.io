@@ -16,5 +16,9 @@
   // Required by Worker Previews: non-production branches are built with `npx wrangler preview`,
   // which refuses to run without this block. It can stay empty: assets and compatibility settings
   // above apply to previews too. Production (`wrangler deploy` on main) is not affected.
-  "previews": {}
+  "previews": {
+    // Previews do not inherit production settings: they use their own KV namespace (borghi-members-preview) with a test record.
+    // The MEMBERS_SECRET of a Preview is set on the Preview itself, never in this file.
+    "kv_namespaces": [{ "binding": "MEMBERS", "id": "3739ca56fed1476188b9749f37bf12f3" }]
+  }
 }
