@@ -75,9 +75,9 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 - Rollback: branch `backup-main-2026-12-19-pre-phase1b` = `main` before this change; `git revert <commit>`.
 
 ### 2026-12-19: review added (Alan Quinton, Google)
-- `index.html`: new first card in `#rv-rail`, Google, 5 stars, text copied in full from the Google Business Profile (Reviews panel, read 19 Dec 2026, posted that day). Label "Client" per the standing rule; whether he is a client is not stated in the review, to confirm. The profile now shows 4 reviews (Alan Quinton, Sonia, Giulia Palombi, Dave Kitchen), still 5.0. Badge "5.0 on Google" unchanged. `verify.py`: 0 problems.
+- `index.html`: new first card in `#rv-rail`, Google, 5 stars, text copied in full from the Google Business Profile (Reviews panel, read 19 Dec 2026, posted that day). Label "Client" confirmed by Alessandro (19 Dec). The profile now shows 4 reviews (Alan Quinton, Sonia, Giulia Palombi, Dave Kitchen), still 5.0. Badge "5.0 on Google" unchanged. `verify.py`: 0 problems.
 - Routine: when the profile shows "new review", add one card at the start of `#rv-rail` with the same markup; Facebook reviews at facebook.com/uncryptothecrypto/reviews.
-- Still OPEN: "Paul H." labelled Google is not on the profile.
+- "Paul H." confirmed a client by Alessandro (19 Dec). Still OPEN: the card is labelled Google but is not on the Google profile; the platform it came from is to confirm.
 - Rollback: `git revert <commit>`.
 
 ### 2026-12-19: home, reviews moved up and a second Quick Check button (branch `home-front-door-2026-12-19`, not on `main` until approved)
