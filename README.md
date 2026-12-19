@@ -68,3 +68,10 @@ Plan agreed with the owner: (1) navigation fixes, (2) coherence fixes (info icon
 ### 2026-12-19: home meta description
 - `index.html`: the description repeated "Take the 2-minute Quick Check" twice (198 characters). The repeat is removed; nothing else in the sentence changed (wording is the owner's).
 - Rollback: `git revert <commit>`; branch `backup-main-2026-12-19-pre-phase1-2` = `main` before this change.
+
+### 2026-12-19: Quick Check funnel events (Microsoft Clarity)
+- `check.js?v=20261219a`: `track()` sends `clarity("event", name)` and `tag()` sends `clarity("set", key, value)`. Both do nothing unless Clarity is loaded, and `site-nav.js` loads it only after the Statistics opt-in. Events carry no answers.
+- Events: `qc_start` (Start pressed), `qc_screen_01` ... `qc_screen_NN` (screen reached, once per visit), `qc_consent_screen`, `qc_complete`, `qc_booking_offered`, `qc_submit_error`. Custom tag `qc_last_question` = key of the last question reached (the drop-off point). Screen numbers differ by path; the tag gives the question.
+- Source: Microsoft Clarity API page (event and set calls; no documented limits), read 19 Dec 2026.
+- Checked: `node --check`, `tools/verify.py` (0 problems), `tools/check_lists_vs_hbm.mjs` (24 lists identical, HBM d58c3a6). Answers, entry ids and the Worker are untouched.
+- Rollback: branch `backup-main-2026-12-19-pre-phase1-2` = `main` before this change (978c830). `git revert <commit>`, or restore `check.js` and the version in `check.html`.
