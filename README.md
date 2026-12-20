@@ -125,3 +125,11 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - `/check` (WebPage) and `/contact` (ContactPage) now carry JSON-LD linked to the home `#website` and `#org` nodes. Both stay `index,follow`; the visible intro already exists in the static HTML.
 - `services_pricing.html` (not in the sitemap) still has a 61-character title; left as is.
 - Rollback: branch `backup-main-2026-12-19-pre-titles` (main before this change), or revert the merge commit.
+
+## 2026-12-21: blog article published after a sitemap merge conflict
+- Article "Why would a bank block a payment to a crypto exchange?" (`why-would-a-bank-block-a-payment-to-a-crypto-exchange.html`) is live. Its first automated merge (branch `approved-blog-2026-12-21`, commit 8b741b2) was stopped: conflict only in `sitemap.xml`, because `main` had changed every `<lastmod>` (11 to 19 Dec) after the branch was prepared. Nothing was pushed by the automation.
+- Fix: `main` merged into `blog-2026-12-21` (merge commit 19e78f2). `sitemap.xml` = the version on `main` plus the new article line and `insights` lastmod 2026-12-21; all other lastmod values untouched. Then `main` fast-forwarded to 19e78f2. Pages build, "Verify the site" and live check OK (article 200, present in sitemap and /insights).
+- Stacked branches updated the same way, no conflicts left: `blog-2026-12-28` (94ead6e), `blog-2027-01-04` (a724908), `blog-2027-01-11` (da3a355); `approved-blog-2026-12-21` = `blog-2026-12-21`.
+- Do NOT run `tools/sitemap_lastmod.py` while resolving such a conflict: it rewrites the dates of all pages from git history and gives different values than the ones on `main`.
+- How to resolve this conflict next time: take `sitemap.xml` from `main`, add only the new `<url>` lines of the branch and set the `insights` lastmod to the publication date. Each weekly branch will hit it again while `main` and the branch both change `sitemap.xml`.
+- Rollback: branch `backup-main-2026-12-21` = `main` before the merge (e61f7ab). `git revert -m 1 19e78f2`.
