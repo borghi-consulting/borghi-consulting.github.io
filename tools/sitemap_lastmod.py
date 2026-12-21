@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Set every <lastmod> in sitemap.xml to the date of the last git commit that touched that page.
+"""NOT USED IN THE RELEASE FLOW since 2026-12-21: .github/workflows/update-sitemap.yml (tools/update_sitemap.py) maintains sitemap.xml. Do not run this while resolving merges: it rewrites every date.
+Set every <lastmod> in sitemap.xml to the date of the last git commit that touched that page.
 Usage: python3 tools/sitemap_lastmod.py [repo_root]   (needs full git history, not a shallow clone)
 Commits listed in tools/lastmod_ignore.txt (meta-only bulk edits) are skipped. Run it before a release; it only rewrites dates, never URLs or priorities."""
 import pathlib, re, subprocess, sys
