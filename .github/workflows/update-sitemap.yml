@@ -32,7 +32,10 @@ jobs:
 
       - name: Update sitemap.xml
         working-directory: site
-        run: python3 -I tools/update_sitemap.py .
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ]; then python3 -I tools/update_sitemap.py . --since "$BEFORE"; else python3 -I tools/update_sitemap.py .; fi
 
       - name: Check the XML and commit if it changed
         working-directory: site
