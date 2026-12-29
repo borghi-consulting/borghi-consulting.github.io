@@ -144,3 +144,10 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Tested before release: the bot after each of three consecutive articles on a copy (entries in the right place, insights lastmod forward, second run no-op, XML valid, `tools/verify.py` 0 problems); a bulk edit of 7 pages leaves existing dates untouched; the first run of the workflow on `main` was a no-op (success).
 - Rollback: branch `backup-main-2026-12-21-pre-sitemap-bot` = `main` before this change (755d0cc). To switch the bot off: delete `.github/workflows/update-sitemap.yml` (sitemap goes back to manual edits). The branch changes can be undone from the `backup-<branch>-2026-12-21` branches.
 
+
+## 2026-12-29: "Update sitemap" failed on the 28 Dec publish (push race)
+- Symptom: merge 5323fc5 reached `main` at 23:13:43 UTC on 27 Dec (07:13 Perth, 28 Dec). "Update sitemap" attempt 1 failed; the article was live but missing from `sitemap.xml`.
+- Cause: "Update search index" runs on the same push and pushed first (7dc0ffa). The sitemap commit was then rejected: `cannot lock ref 'refs/heads/main': is at 7dc0ffa but expected 5323fc5`. The script and the XML were correct. It was not a merge conflict.
+- Recovery: attempt 2 on 29 Dec 11:14 Perth succeeded (295ecec). Because a re-run dates entries with the day it runs, the article and `/insights` show lastmod 2026-12-29, not 2026-12-28. Left as is.
+- Fix, on `main` since 29 Dec 11:16 Perth (45b9fa8): `update-sitemap.yml` retries pull + push up to 5 times with a growing wait. Verified by local simulation: the old step fails after 1 rejected push; the new one succeeds after 1 or 4 and fails after 5. Rollback: `git revert 45b9fa8`.
+- Open, waiting for approval: (1) "Update search index", "Update blog feed" and "Update YouTube feed" still push only once and can lose the same race; (2) "Notify IndexNow" ran before the article was in the sitemap (19 URLs, 27 Dec 23:18 UTC) and has not run since, because a commit made by a workflow does not trigger other workflows.
