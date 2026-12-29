@@ -150,4 +150,12 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Cause: "Update search index" runs on the same push and pushed first (7dc0ffa). The sitemap commit was then rejected: `cannot lock ref 'refs/heads/main': is at 7dc0ffa but expected 5323fc5`. The script and the XML were correct. It was not a merge conflict.
 - Recovery: attempt 2 on 29 Dec 11:14 Perth succeeded (295ecec). Because a re-run dates entries with the day it runs, the article and `/insights` show lastmod 2026-12-29, not 2026-12-28. Left as is.
 - Fix, on `main` since 29 Dec 11:16 Perth (45b9fa8): `update-sitemap.yml` retries pull + push up to 5 times with a growing wait. Verified by local simulation: the old step fails after 1 rejected push; the new one succeeds after 1 or 4 and fails after 5. Rollback: `git revert 45b9fa8`.
-- Open, waiting for approval: (1) "Update search index", "Update blog feed" and "Update YouTube feed" still push only once and can lose the same race; (2) "Notify IndexNow" ran before the article was in the sitemap (19 URLs, 27 Dec 23:18 UTC) and has not run since, because a commit made by a workflow does not trigger other workflows.
+- The two points left open at first (single-push workflows, IndexNow) are closed by the section below.
+
+## 2026-12-29: automations heal themselves
+- Approved by Alessandro on 29 Dec. "Update search index", "Update blog feed" and "Update YouTube feed" now retry pull + push up to 5 times, like "Update sitemap".
+- New `.github/workflows/self-heal.yml`: when "Update sitemap", "Update search index", "Update blog feed", "Update YouTube feed" or "Notify IndexNow" fails or times out, it re-runs the failed jobs up to 2 more times. GitHub still emails the first failure; if "Self-heal" fails too, a person is needed.
+- "Update sitemap" now starts "Notify IndexNow" itself after every successful run (a commit made by a workflow does not trigger other workflows).
+- Not covered: a run that stays "queued" on GitHub's side (seen once on 29 Dec, run 52446451938; a new manual run worked), and failures of checks ("Verify the site", Quick Check sync), which mean something to fix by hand.
+- Tested: actionlint; simulated rejected pushes (1 and 4 recover, 5 fails); live self-heal test with a temporary workflow that failed on attempt 1 and passed on the automatic re-run; all four update workflows run green; IndexNow sent 20 URLs, HTTP 200.
+- Rollback: branch `backup-main-2026-12-29-pre-selfheal`; or `git revert 79061a2 565b7d8` (newest first).
