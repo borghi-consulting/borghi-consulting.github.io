@@ -159,3 +159,19 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Not covered: a run that stays "queued" on GitHub's side (seen once on 29 Dec, run 52446451938; a new manual run worked), and failures of checks ("Verify the site", Quick Check sync), which mean something to fix by hand.
 - Tested: actionlint; simulated rejected pushes (1 and 4 recover, 5 fails); live self-heal test with a temporary workflow that failed on attempt 1 and passed on the automatic re-run; all four update workflows run green; IndexNow sent 20 URLs, HTTP 200.
 - Rollback: branch `backup-main-2026-12-29-pre-selfheal`; or `git revert 79061a2 565b7d8` (newest first).
+
+## 2026-12-30: Google Analytics 4 activated
+Activated by Muse on 30 Dec 2026.
+
+| Item | Value |
+|---|---|
+| GA4 property | Borghi Consulting (timezone Australia/Perth, currency AUD) |
+| Measurement ID | `G-26KJBMTHX4` |
+| Web stream | `https://borghiconsulting.com` |
+| Installation | Cloudflare Zaraz, tool "Google Analytics 4", Pageview trigger |
+| Google Search Console | Domain property `sc-domain:borghiconsulting.com`, already accessible |
+| Cloudflare zone | `borghiconsulting.com`, active, Free plan |
+
+- The GA4 tag is **not** hardcoded in the site code. **Do not add a second GA tag to the codebase** (it would count every visit twice).
+- To change or switch off the tag: Cloudflare dashboard, zone `borghiconsulting.com`, Zaraz.
+- Documentation only: no change to site code, articles, sitemap or publishing schedule.
