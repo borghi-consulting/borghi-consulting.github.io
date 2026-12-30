@@ -177,5 +177,15 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - `/check` and `/contact` forms carry `data-clarity-mask="true"`: Clarity must never show answers. Keep it.
 - Zaraz: GA4 "pageview" action fires on trigger "Statistics pageview" (*Event Name* equals `bc_pageview`). **Never set it back to "Pageview"**: that ignores consent.
 - Tested: every page, five consent cases (110/110, jsdom); Chrome on `/check`, `/contact` and an article: nothing statistical before the opt-in.
-- Live check 30 Dec 2026 (GA4 enabled in Zaraz): without the opt-in only Zaraz "Pageview" runs, no GA4 trigger, no Clarity or Cloudflare analytics; with it, trigger "Statistics pageview" runs. Still to check by hand: GA4 Realtime shows the visit.
+- Live check 30 Dec 2026 (GA4 enabled in Zaraz): without the opt-in only Zaraz "Pageview" runs, no GA4 trigger, no Clarity or Cloudflare analytics; with it, trigger "Statistics pageview" runs. That check stopped at the Zaraz trigger and did not prove delivery to Google (see the fix below).
 - Rollback: disable the GA4 tool in Zaraz (Zaraz History holds the earlier configurations); for the site, branch `backup-main-2026-12-30-pre-consent-everywhere` (before this step) or `backup-main-2026-12-30-pre-ga4-consent` (before any change today). A revert needs a new `?v=`.
+
+### Fix, 30 Dec 2026 (about 13:50 Perth): GA4 received nothing
+
+- Symptom: with Accept all, GA4 Realtime stayed at 0. Zaraz debug showed the trigger and the action running, but Zaraz fetch analytics had no request to Google for the whole day.
+- Cause: the Zaraz tool was incomplete. `permissions` was empty and `settings` had no `tid` (the Measurement ID was only in `defaultFields`).
+- Fix (Zaraz configuration only, no site code): `settings.tid` and `defaultFields.tid` = `G-26KJBMTHX4`; `permissions` = `access_client_kv`, `server_network_requests`; stray `measurementId` field removed. Trigger and action unchanged.
+- Evidence: `google-analytics.com/g/collect` returns 204 from 13:51 Perth. GA4 Realtime shows `page_view`, `session_start`, `first_visit` with page titles.
+- Consent off, re-tested after the fix: a visit to `/about` with Statistics refused did not appear in GA4 Realtime; a consented visit just before did.
+- A "0 in Realtime with Necessary only" result obtained before this fix proves nothing: GA4 could not receive anything then.
+- Rollback: Zaraz History, or restore the previous tool values: `permissions: []`, `settings: {}`, `defaultFields: {measurementId, tid}` both `G-26KJBMTHX4`.
