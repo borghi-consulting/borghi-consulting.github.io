@@ -172,11 +172,9 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 
 - History: activated by Muse on 30 Dec with a Pageview trigger, which fired without the opt-in; disabled by Muse the same day. Data already collected stays in GA4.
 - Site side: after the Statistics opt-in (`bc-consent`, `stats: true`), `site-nav.js` calls `zaraz.track('bc_pageview')`, once per page view. Without the opt-in nothing is sent.
-- Banner and `terms_UtC.html` section 36 list Google Analytics under Statistics. `site-nav.js?v=20261230a` on 15 pages; the 5 articles were not edited, so a returning visitor's browser may keep the old script there (it sends nothing to GA4).
-- **Zaraz, still to do (the tool is disabled):**
-  1. Triggers, create "Statistics pageview": Match rule, *Event Name* equals `bc_pageview`.
-  2. GA4 tool, "pageview" action: firing trigger = "Statistics pageview" only. **Remove "Pageview"**.
-  3. Enable the tool.
-  4. Check in GA4 Realtime: nothing with "Necessary only", one `page_view` after "Accept all".
-- `/check` and `/contact` do not load `site-nav.js`: no statistics are collected there (GA4, Cloudflare, Clarity).
-- Rollback: disable the GA4 tool in Zaraz; for the site, `git revert` this commit, or use branch `backup-main-2026-12-30-pre-ga4-consent` (`ae1a6fb`). A revert needs a new `?v=` so browsers fetch the old script again. Do not restore the "Pageview" trigger: it ignores consent.
+- Banner and `terms_UtC.html` section 36 list Google Analytics under Statistics.
+- **One file for every page: `consent.js`** (banner, Cookie settings, all statistics). `site-nav.js` loads it, so new pages get it automatically; a page without `site-nav.js` (`/check`, `/contact`) must include `<script src="/consent.js?v=..." defer>`. On a change, bump `?v=` in `site-nav.js`, `check.html` and `contact.html`, and the `site-nav.js?v=` on the pages.
+- `/check` and `/contact` forms carry `data-clarity-mask="true"`: Clarity must never show answers. Keep it.
+- Zaraz: GA4 "pageview" action fires on trigger "Statistics pageview" (*Event Name* equals `bc_pageview`). **Never set it back to "Pageview"**: that ignores consent.
+- Tested: every page, five consent cases (110/110, jsdom); Chrome on `/check`, `/contact` and an article: nothing statistical before the opt-in.
+- Rollback: disable the GA4 tool in Zaraz (Zaraz History holds the earlier configurations); for the site, branch `backup-main-2026-12-30-pre-consent-everywhere` (before this step) or `backup-main-2026-12-30-pre-ga4-consent` (before any change today). A revert needs a new `?v=`.
