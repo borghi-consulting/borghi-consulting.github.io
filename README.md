@@ -160,18 +160,23 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Tested: actionlint; simulated rejected pushes (1 and 4 recover, 5 fails); live self-heal test with a temporary workflow that failed on attempt 1 and passed on the automatic re-run; all four update workflows run green; IndexNow sent 20 URLs, HTTP 200.
 - Rollback: branch `backup-main-2026-12-29-pre-selfheal`; or `git revert 79061a2 565b7d8` (newest first).
 
-## 2026-12-30: Google Analytics 4 activated
-Activated by Muse on 30 Dec 2026.
-
+## 2026-12-30: Google Analytics 4, only after the Statistics opt-in
 | Item | Value |
 |---|---|
 | GA4 property | Borghi Consulting (timezone Australia/Perth, currency AUD) |
 | Measurement ID | `G-26KJBMTHX4` |
 | Web stream | `https://borghiconsulting.com` |
-| Installation | Cloudflare Zaraz, tool "Google Analytics 4", Pageview trigger |
+| Installation | Cloudflare Zaraz, tool "Google Analytics 4". **Not** hardcoded in the site code: never add a second GA tag |
 | Google Search Console | Domain property `sc-domain:borghiconsulting.com`, already accessible |
 | Cloudflare zone | `borghiconsulting.com`, active, Free plan |
 
-- The GA4 tag is **not** hardcoded in the site code. **Do not add a second GA tag to the codebase** (it would count every visit twice).
-- To change or switch off the tag: Cloudflare dashboard, zone `borghiconsulting.com`, Zaraz.
-- Documentation only: no change to site code, articles, sitemap or publishing schedule.
+- History: activated by Muse on 30 Dec with a Pageview trigger, which fired without the opt-in; disabled by Muse the same day. Data already collected stays in GA4.
+- Site side: after the Statistics opt-in (`bc-consent`, `stats: true`), `site-nav.js` calls `zaraz.track('bc_pageview')`, once per page view. Without the opt-in nothing is sent.
+- Banner and `terms_UtC.html` section 36 list Google Analytics under Statistics. `site-nav.js?v=20261230a` on 15 pages; the 5 articles were not edited, so a returning visitor's browser may keep the old script there (it sends nothing to GA4).
+- **Zaraz, still to do (the tool is disabled):**
+  1. Triggers, create "Statistics pageview": Match rule, *Event Name* equals `bc_pageview`.
+  2. GA4 tool, "pageview" action: firing trigger = "Statistics pageview" only. **Remove "Pageview"**.
+  3. Enable the tool.
+  4. Check in GA4 Realtime: nothing with "Necessary only", one `page_view` after "Accept all".
+- `/check` and `/contact` do not load `site-nav.js`: no statistics are collected there (GA4, Cloudflare, Clarity).
+- Rollback: disable the GA4 tool in Zaraz; for the site, `git revert` this commit, or use branch `backup-main-2026-12-30-pre-ga4-consent` (`ae1a6fb`). A revert needs a new `?v=` so browsers fetch the old script again. Do not restore the "Pageview" trigger: it ignores consent.

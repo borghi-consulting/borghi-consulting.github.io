@@ -3,7 +3,8 @@
    2. Highlights the section you are in.
    3. "Back" returns to the exact point before an in-page jump.
    4. Cookie consent: a first-visit banner and a "Cookie settings" panel. Visit statistics
-      (Cloudflare Web Analytics) load only after an opt-in; remembering invitations for
+      (Cloudflare Web Analytics, Google Analytics,
+      Microsoft Clarity) load only after an opt-in; remembering invitations for
       30 days needs the "preferences" opt-in. The choice is kept 12 months.
    6. v3 header: dropdown groups, mobile menu, carousels, scrolled state, back-to-top.
    5. One invitation per page view, chosen by the page: newsletter, Quick Check,
@@ -13,6 +14,7 @@
   /* ---- settings ---- */
   var CF_TOKEN = '5a4a93a41f68414b8f08f4e0ef65087a';
   var CLARITY_ID = 'zqw43ja75y';                                               /* Microsoft Clarity project (borghiconsulting.com): loaded only with the Statistics consent */                       /* Cloudflare Web Analytics site token (borghiconsulting.com); automatic injection must stay OFF so consent is respected */
+  var GA_EVENT = 'bc_pageview';            /* Google Analytics 4 (tag in Cloudflare Zaraz): its trigger must be this event, never "Pageview" */
   var USED_DAYS = 30;                      /* an invitation someone used rests this many days */
   var NUDGE_DEPTH = 0.5;                   /* share of the page read before it shows */
   var NUDGE_MIN_SECONDS = 10;              /* and at least this long on the page */
@@ -127,8 +129,14 @@
   try { consent = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); } catch (e) {}
   if (consent && !(consent.v === 1 && Date.now() < consent.until)) consent = null;
   var cfLoaded = false;
+  function sendGA(tries) {                       /* waits up to 10 s for the Zaraz script */
+    if (!(consent && consent.stats)) return;
+    if (window.zaraz && typeof window.zaraz.track === 'function') window.zaraz.track(GA_EVENT);
+    else if (tries < 50) setTimeout(function () { sendGA(tries + 1); }, 200);
+  }
   function loadStats() {
     if (cfLoaded || !CF_TOKEN) return; cfLoaded = true;
+    sendGA(0);
     var cf = d.createElement('script');
     cf.type = 'module'; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
@@ -157,11 +165,11 @@
     box.className = 'cc' + (open ? ' cc-open' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'cc-t');
     var st = consent ? consent.stats : false, pr = consent ? consent.prefs : false;
     box.innerHTML = '<p class="cc-t" id="cc-t">Cookies and your privacy</p>' +
-      '<p class="cc-p">We use what the site needs to work. With your OK we also count visits (Cloudflare Web Analytics), see how pages are used (Microsoft Clarity: clicks and scrolling, with what you type hidden), and remember the invitations you have used. No advertising. ' +
+      '<p class="cc-p">We use what the site needs to work. With your OK we also count visits (Cloudflare Web Analytics, Google Analytics), see how pages are used (Microsoft Clarity: clicks and scrolling, with what you type hidden), and remember the invitations you have used. No advertising. ' +
       '<a href="/terms_UtC#s36">Privacy Policy, section 36</a>.</p>' +
       '<div class="cc-opts">' +
       '<label class="cc-o"><input type="checkbox" checked disabled><span><b>Necessary</b> Always on: your cookie choice and the site assistant.</span></label>' +
-      '<label class="cc-o"><input type="checkbox" name="stats"' + (st ? ' checked' : '') + '><span><b>Statistics</b> Visit counts and how pages are used (Cloudflare Web Analytics, Microsoft Clarity).</span></label>' +
+      '<label class="cc-o"><input type="checkbox" name="stats"' + (st ? ' checked' : '') + '><span><b>Statistics</b> Visit counts and how pages are used (Cloudflare Web Analytics, Google Analytics, Microsoft Clarity).</span></label>' +
       '<label class="cc-o"><input type="checkbox" name="prefs"' + (pr ? ' checked' : '') + '><span><b>Preferences</b> Remember invitations you used for 30 days.</span></label></div>' +
       '<div class="cc-b"><button type="button" class="cc-btn cc-all">Accept all</button><button type="button" class="cc-btn cc-min">Necessary only</button>' +
       '<button type="button" class="cc-btn cc-save">Save my choice</button><button type="button" class="cc-link cc-more" aria-expanded="false">Choose</button></div>';
