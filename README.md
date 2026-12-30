@@ -177,4 +177,5 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - `/check` and `/contact` forms carry `data-clarity-mask="true"`: Clarity must never show answers. Keep it.
 - Zaraz: GA4 "pageview" action fires on trigger "Statistics pageview" (*Event Name* equals `bc_pageview`). **Never set it back to "Pageview"**: that ignores consent.
 - Tested: every page, five consent cases (110/110, jsdom); Chrome on `/check`, `/contact` and an article: nothing statistical before the opt-in.
+- Live check 30 Dec 2026 (GA4 enabled in Zaraz): without the opt-in only Zaraz "Pageview" runs, no GA4 trigger, no Clarity or Cloudflare analytics; with it, trigger "Statistics pageview" runs. Still to check by hand: GA4 Realtime shows the visit.
 - Rollback: disable the GA4 tool in Zaraz (Zaraz History holds the earlier configurations); for the site, branch `backup-main-2026-12-30-pre-consent-everywhere` (before this step) or `backup-main-2026-12-30-pre-ga4-consent` (before any change today). A revert needs a new `?v=`.
