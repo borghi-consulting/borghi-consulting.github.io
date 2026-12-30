@@ -12,6 +12,9 @@
 /site-nav.css
   Cache-Control: public, max-age=31536000, immutable
 
+/consent.js
+  Cache-Control: public, max-age=31536000, immutable
+
 /site-nav.js
   Cache-Control: public, max-age=31536000, immutable
 
