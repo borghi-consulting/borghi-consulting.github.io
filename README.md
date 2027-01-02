@@ -189,3 +189,12 @@ A Content-Security-Policy was planned in report-only mode. Not shipped: with Ale
 - Consent off, re-tested after the fix: a visit to `/about` with Statistics refused did not appear in GA4 Realtime; a consented visit just before did.
 - A "0 in Realtime with Necessary only" result obtained before this fix proves nothing: GA4 could not receive anything then.
 - Rollback: Zaraz History, or restore the previous tool values: `permissions: []`, `settings: {}`, `defaultFields: {measurementId, tid}` both `G-26KJBMTHX4`.
+
+## 2027-01-02: technical SEO check, related articles, titles preview
+- Already in place, no change: sitemap bot (only writer of `sitemap.xml`), IndexNow with key file, self-heal, one canonical per indexable page, www -> root 301 (Cloudflare rule), Organization/ProfessionalService with Perth address, Article with author and dates, FAQPage, Breadcrumb.
+- Published: the "Related" line of the five articles now lists three other articles (existing links kept). Rollback: `git revert 72d9a93`, or branch `backup-main-2027-01-02-pre-related`.
+- NOT published: branch `seo-perth-titles` (title, description, Open Graph and Twitter tags of home and services with "Perth"). Waiting for Alessandro. Publish = merge into `main`.
+- Articles of 4 and 11 January: add three related article links after they are published (their approved branches were not edited). Both still merge cleanly and `tools/verify.py` reports 0 problems.
+- Not done on purpose: per-article share images (design decision), blog cluster hubs (one list with topic tags was approved 17 Dec), removing FAQPage (Google stopped showing FAQ rich results on 7 May 2026; the markup is harmless).
+- Keyword map: bank block = bank article; crypto scam check Australia = scam article; exchange check AUSTRAC = 4 Jan; stablecoin risk = 11 Jan; wallet and family access = family article and 18 Jan.
+- Not checked: Search Console (needs the Mac). Bing: 10 URLs submitted 2 Jan, weekly task reads it on Saturdays.
